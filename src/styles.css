@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, 'Söhne', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.ambient-lights {
+  background:
+    radial-gradient(50rem 35rem at 5% -5%, rgba(16, 185, 129, 0.28), transparent),
+    radial-gradient(40rem 30rem at 90% 0%, rgba(6, 182, 212, 0.25), transparent),
+    radial-gradient(20rem 20rem at 60% 80%, rgba(34, 197, 94, 0.2), transparent);
+}
+
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+}
+
+.pitch-lines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.82);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pitch-panel {
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 52%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 44px,
+      rgba(255, 255, 255, 0.06) 44px,
+      rgba(255, 255, 255, 0.06) 88px
+    ),
+    linear-gradient(160deg, #0a4f31 0%, #0f6b43 60%, #073a25 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 26px 60px rgba(0, 0, 0, 0.35);
+}
+
+.project-card {
+  transition: transform 180ms ease, box-shadow 200ms ease;
+}
+
+.project-card:hover {
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+
+.staggered-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .staggered-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .staggered-grid > *:nth-child(1) {
+    grid-column: span 4;
+  }
+
+  .staggered-grid > *:nth-child(2) {
+    grid-column: span 2;
+  }
+
+  .staggered-grid > *:nth-child(3) {
+    grid-column: span 6;
+  }
+}
+
+.goal-card {
+  background:
+    linear-gradient(130deg, rgba(17, 24, 39, 0.93), rgba(6, 78, 59, 0.82)),
+    radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.26), transparent 35%);
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
