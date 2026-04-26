@@ -5,13 +5,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        pitch: '#0c5c36',
-        'pitch-dark': '#083623',
-        accent: '#1ea7ff',
-        night: '#061321',
-      },
-      boxShadow: {
-        glow: '0 0 0 1px rgba(255,255,255,0.2), 0 12px 30px rgba(0,0,0,0.25)',
+        pitch: '#0d6b40',
+        charcoal: '#050b14',
+        accent: '#38bdf8',
       },
     },
   },
