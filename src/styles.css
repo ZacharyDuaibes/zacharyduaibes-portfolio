@@ -16,6 +16,22 @@ body {
   background: #050b14;
 }
 
+.pitch {
+  background-image:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 58%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 0,
+      rgba(255, 255, 255, 0.04) 34px,
+      rgba(255, 255, 255, 0.06) 34px,
+      rgba(255, 255, 255, 0.06) 68px
+    );
+}
+
+.field-line {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+}
+
 @layer utilities {
   .shadow-soft {
     box-shadow:
