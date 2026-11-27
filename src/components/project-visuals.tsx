@@ -101,7 +101,7 @@ export function DashboardMock() {
         </span>
       </div>
 
-      <svg viewBox="0 0 200 48" className="h-14 w-full" preserveAspectRatio="none">
+      <svg viewBox="0 0 200 48" className="dash-spark h-14 w-full" preserveAspectRatio="none">
         <path
           d="M0 30 L25 26 L50 28 L75 20 L100 22 L125 14 L150 30 L175 34 L200 31"
           fill="none"
