@@ -73,19 +73,3 @@ export function MoonIcon(props: IconProps) {
     </svg>
   );
 }
-
-/** Stylised football: white panel ball with a navy centre pentagon. */
-export function Ball({ className, ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden {...props}>
-      <circle cx="16" cy="16" r="15" fill="#fff" stroke="#0a1a3f" strokeWidth="1.5" />
-      <path d="m16 10.2 5.5 4-2.1 6.5h-6.8l-2.1-6.5z" fill="#0a1a3f" />
-      <path
-        d="M16 10.2V3.4M21.5 14.2l6.4-2.1M19.4 20.7l4 5.5M12.6 20.7l-4 5.5M10.5 14.2l-6.4-2.1"
-        stroke="#0a1a3f"
-        strokeWidth="1.4"
-        fill="none"
-      />
-    </svg>
-  );
-}

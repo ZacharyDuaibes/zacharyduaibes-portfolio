@@ -65,7 +65,7 @@ export function Contact() {
             <a
               href={profile.links.resume}
               download
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-[#0a1a3f] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-110"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-rm-navy transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-110"
             >
               <DownloadIcon /> Download résumé
             </a>

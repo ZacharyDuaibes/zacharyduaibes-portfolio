@@ -52,9 +52,9 @@ export function About() {
             <aside
               data-fade
               aria-label="Outside of code"
-              className="group relative overflow-hidden rounded-2xl bg-band p-6 text-band-ink"
+              className="group relative overflow-hidden rounded-2xl bg-rm-blue p-6 text-white"
             >
-              <div className="pitch-bg absolute inset-0 opacity-60 [--pitch-line:rgb(244_241_232/0.08)]" aria-hidden />
+              <div className="pitch-bg absolute inset-0 opacity-60 [--pitch-line:rgb(255_255_255/0.09)]" aria-hidden />
               <div className="relative">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
                   When the laptop closes

@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0a1a3f",
-          color: "#f4f1e8",
+          background: "#002a57",
+          color: "#ffffff",
           position: "relative",
         }}
       >
@@ -28,15 +28,15 @@ export default function OpengraphImage() {
             top: -60,
             fontSize: 560,
             fontWeight: 900,
-            color: "transparent",
-            WebkitTextStroke: "3px #c9a23a",
+            color: "#febe10",
+            WebkitTextStroke: "6px #00529f",
             lineHeight: 1,
             display: "flex",
           }}
         >
-          {profile.education.gradYear}
+          {profile.shirtNumber}
         </div>
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#c9a23a" }}>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#febe10" }}>
           CARLETON CS · AI/ML
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -46,7 +46,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 0.9, letterSpacing: -2 }}>
             DUAIBES
           </div>
-          <div style={{ marginTop: 28, fontSize: 34, color: "#b6bfd3", maxWidth: 820 }}>
+          <div style={{ marginTop: 28, fontSize: 34, color: "#b9cbe3", maxWidth: 820 }}>
             {profile.headline}
           </div>
         </div>

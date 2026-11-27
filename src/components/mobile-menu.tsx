@@ -54,7 +54,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
                 onClick={() => setOpen(false)}
                 className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-extrabold uppercase tracking-tight"
               >
-                <span className="font-mono text-xs font-normal text-gold-ink">
+                <span className="font-mono text-xs font-normal text-accent-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {link.label}
@@ -65,7 +65,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
         <a
           href={profile.links.resume}
           download
-          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-ink text-sm font-semibold text-bg"
+          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-rm-blue text-sm font-semibold text-white"
         >
           Download résumé
         </a>

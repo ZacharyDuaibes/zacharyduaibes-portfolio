@@ -1,6 +1,7 @@
 import { experience } from "@/content/profile";
-import { ArrowUpRightIcon, Ball } from "./icons";
+import { ArrowUpRightIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
+import { SoccerBall } from "./soccer-ball";
 
 export function Season() {
   return (
@@ -32,11 +33,16 @@ export function Season() {
         <ol data-season-track className="season-track mt-12 lg:mt-14">
           {experience.map((role, i) => (
             <li key={`${role.org}-${role.period}`} data-season-card className="season-card">
-              <article className="group relative flex h-full flex-col rounded-2xl border border-band-line bg-white/[0.03] p-6 transition-[border-color,background-color] duration-300 hover:border-gold/70 hover:bg-white/[0.05] sm:p-7">
+              <article className="group relative flex h-full flex-col rounded-2xl border border-band-line bg-white/[0.04] p-6 transition-[border-color,background-color] duration-300 hover:border-gold/70 hover:bg-white/[0.05] sm:p-7">
                 <header className="flex items-start justify-between gap-4">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-band-muted">
                     Matchday {String(i + 1).padStart(2, "0")}
-                    <span className="mt-1 block text-gold">{role.period}</span>
+                    <span className="mt-1 flex items-center gap-2 text-gold">
+                      {role.period}
+                      {role.period.includes("Present") ? (
+                        <span className="live-dot size-1.5 rounded-full bg-rm-red" role="img" aria-label="Current role" />
+                      ) : null}
+                    </span>
                   </p>
                   <span
                     className="font-display text-5xl font-black leading-none text-transparent [-webkit-text-stroke:1px_var(--gold)] transition-transform duration-300 group-hover:-translate-y-1"
@@ -95,8 +101,8 @@ export function Season() {
         <div className="season-touchline mx-auto mt-10 w-full max-w-7xl px-8" aria-hidden>
           <div className="relative h-px bg-band-line">
             <div data-season-progress className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-gold" />
-            <div data-season-ball className="absolute -top-[9px] left-0">
-              <Ball className="size-[18px]" />
+            <div data-season-ball className="absolute -top-[14px] left-0 drop-shadow-[0_3px_3px_rgb(0_0_0/0.35)]">
+              <SoccerBall id="season" className="size-7" />
             </div>
           </div>
           <div className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-band-muted">
