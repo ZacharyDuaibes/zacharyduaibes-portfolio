@@ -148,6 +148,7 @@ export const projects: Project[] = [
       "Multi-company routing, a charging-node marketplace, and simulated Solana usage fees, tying the AeroPitch business case to a live product demo.",
       "Built a fleet dashboard with 4 API integrations, tracking 150+ drones.",
     ],
+    // TODO: the résumé links the `fix/local-auth-sim-map` branch; confirm whether the repo root is the right target.
     href: "https://github.com/ZacharyDuaibes/Polaris",
     badge: "Top 3 · McGill AeroHacks",
   },

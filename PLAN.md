@@ -17,7 +17,7 @@ Real Madrid shows up through palette, rhythm, and small football details, not lo
 | `--ink`      | `#0A1A3F` navy       | `#F4F1E8` ivory      | Primary text (30%)               |
 | `--muted`    | `#4F5B76`            | `#9AA5BD`            | Secondary text (≥ 4.5:1)         |
 | `--gold`     | `#C9A23A`            | `#E0B84C`            | Decorative accents (10%)         |
-| `--gold-ink` | `#7A5C0E`            | `#E0B84C`            | Gold used as small text (AA)     |
+| `--gold-ink` | `#8A6914`            | `#E0B84C`            | Gold used as small text (AA)     |
 | `--band`     | `#0A1A3F` navy band  | `#0B1630`            | Inverted "night" section (career)|
 
 Dark mode follows the system by default, with a toggle that persists to `localStorage`.
@@ -42,7 +42,7 @@ An inline head script sets the class before first paint, so there's no flash.
 ### Where football shows up
 
 - A faint pitch-line grid (halfway line, centre circle, boxes) behind the hero and contact sections.
-- The jersey-number accent ("28") and kit-number section indices (01–06).
+- The jersey-number accent ("28") and kit-number section indices (01–05).
 - Career shown as a season of matchdays, plus a touchline progress bar.
 - A ball-roll scroll indicator: a fixed top progress line where the ball rotates as it travels.
 - "Hala Madrid" in About. No crests, logos, or club marks anywhere.
@@ -69,26 +69,46 @@ Key rules followed: 8px spacing grid, 60-30-10 colour, ≥ 4.5:1 contrast, 44px 
 
 ## Build checklist
 
-- [ ] Clean up: remove previously created site files (already removed in the earlier session; only README/.gitignore remained)
-- [ ] Import skills into `.cursor/skills/`
-- [ ] Scaffold Next.js + TS + Tailwind, install GSAP + Lenis
-- [ ] Content module from résumé (`src/content/profile.ts`), with TODOs for gaps
-- [ ] Design tokens, fonts, dark mode (no-flash script + toggle)
-- [ ] Nav + skip link + scroll progress ball
-- [ ] Hero (CSS reveal, scroll scrub, pitch background, jersey accent)
-- [ ] About (word-by-word scrub)
-- [ ] Career season timeline (pinned horizontal on desktop, vertical on mobile)
-- [ ] Projects stacked pinned cards
-- [ ] Skills squad sheet
-- [ ] Contact + footer
-- [ ] Reduced-motion fallbacks
-- [ ] SEO: metadata, OG image, robots, sitemap, JSON-LD
-- [ ] Résumé PDF in `public/`
-- [ ] `npm run build` + `npm run lint` pass
-- [ ] Check mobile (375px) and desktop (1440px) layouts, light and dark
-- [ ] Lighthouse check (perf + a11y ≥ 90)
-- [ ] README, commit, push, open PR
+- [x] Clean up: remove previously created site files (already removed in the earlier session; only README/.gitignore remained)
+- [x] Import skills into `.cursor/skills/`
+- [x] Scaffold Next.js + TS + Tailwind, install GSAP + Lenis
+- [x] Content module from résumé (`src/content/profile.ts`), with TODOs for gaps
+- [x] Design tokens, fonts, dark mode (no-flash script + toggle)
+- [x] Nav + skip link + scroll progress ball
+- [x] Hero (CSS reveal, scroll scrub, pitch background, jersey accent)
+- [x] About (word-by-word scrub)
+- [x] Career season timeline (pinned horizontal on desktop, vertical on mobile)
+- [x] Projects stacked pinned cards
+- [x] Skills squad sheet
+- [x] Contact + footer
+- [x] Reduced-motion fallbacks
+- [x] SEO: metadata, OG image, robots, sitemap, JSON-LD
+- [x] Résumé PDF in `public/`
+- [x] `npm run build` + `npm run lint` pass
+- [x] Check mobile (375px) and desktop (1440px) layouts, light and dark
+- [x] Lighthouse check (perf + a11y ≥ 90)
+- [x] README, commit, push, open PR
+
+## Status
+
+Everything in the checklist is done. `npm run lint` and `npm run build` both pass with no errors.
+
+Lighthouse on the production build (`next start`):
+
+| Preset  | Performance | Accessibility | Best practices | SEO |
+| ------- | ----------- | ------------- | -------------- | --- |
+| Mobile  | 94–98       | 100           | 100            | 100 |
+| Desktop | 100         | 100           | 100            | 100 |
+
+Mobile LCP is about 2.3–2.9 s, TBT about 120 ms, and CLS 0. GSAP and Lenis load lazily after first paint.
+
+Layouts checked at 390×844 and 1440×900, in light and dark, with reduced motion, and with keyboard focus order. Nothing overflows horizontally and the console shows no errors.
 
 ## TODOs (content not in the résumé)
 
-_Filled in as the build progresses._
+- [ ] **ZMWebdevs start month**: the résumé only says "2026 – Present" (`src/content/profile.ts`).
+- [ ] **Production domain**: `siteUrl` is a placeholder (`https://zacharyduaibes.vercel.app`). Update it after deploying so canonical, OG, and sitemap URLs are correct.
+- [ ] **Polaris link**: the résumé links the `fix/local-auth-sim-map` branch. The site links the repo root.
+- [ ] **Stock Decision Engine**: shown as "In progress" with FastAPI as planned, because the résumé gives no date.
+- [ ] Optional: a headshot or project screenshots. None were provided, so the site uses only type and SVG.
+- [ ] Known build notice: Next can't compute fallback metrics for Big Shoulders. This is harmless; CLS is 0.
