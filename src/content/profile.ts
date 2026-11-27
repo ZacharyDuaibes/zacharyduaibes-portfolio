@@ -15,6 +15,7 @@ export const profile = {
   },
   // TODO: replace with the production domain once the site is deployed.
   siteUrl: "https://zacharyduaibes.vercel.app",
+  shirtNumber: "16",
   education: {
     school: "Carleton University",
     degree: "Honours BSc Computer Science",
@@ -22,8 +23,8 @@ export const profile = {
     gpa: "3.90/4.00",
     coop: true,
     standing: "Fourth-Year Standing",
-    period: "Sep 2023 – Apr 2028",
-    gradYear: "28",
+    // TODO: the résumé PDF in public/ still lists "Apr 2028"; replace it with an updated copy.
+    period: "Sep 2023 – Dec 2027",
     location: "Ottawa, ON",
   },
 } as const;
@@ -111,6 +112,7 @@ export type Project = {
   tagline: string;
   date: string;
   stack: string[];
+  planned?: string[];
   points: string[];
   href: string;
   badge?: string;
@@ -129,10 +131,11 @@ export const projects: Project[] = [
     href: "https://github.com/ZacharyDuaibes/ai-terminal-assistant",
   },
   {
-    name: "Portfolio Decision Engine",
+    name: "Stock Decision Engine",
     tagline: "A Python CLI for reasoning about portfolio weights and price shocks.",
     date: "In progress",
-    stack: ["Python", "Planned: FastAPI", "GraphQL", "SQLite", "Redis"],
+    stack: ["Python"],
+    planned: ["FastAPI", "PostgreSQL", "Redis", "Docker", "Go/gRPC"],
     points: [
       "Imports CSV holdings, merges duplicate tickers, and ranks positions by portfolio weight.",
       "Simulates simultaneous price shocks, showing changes in position weights and each holding's contribution to portfolio gains or losses.",
