@@ -7,14 +7,27 @@ Anything the resume doesn't cover is marked `TODO` in code instead of being inve
 
 Goal: the same content in two views, switched from the nav ("Pitch / Dressing room", key D). The Pitch is the scrolling match story; the Dressing Room is a calm grid a recruiter can scan in seconds. Keep the copy, Lenis + GSAP, the match-minute counter, the career timeline, and the contact section.
 
-- [ ] **Design system**: one blue (`#00529F`) plus one navy derived from it (`#00274C`; `#00182E` only as the dark-theme page background), gold as an accent only, red only for live dots. One card surface (white with a thin border on light sections, navy on dark). Labels are at least 12px and darker, and everything passes WCAG AA.
-- [ ] **Hero**: the giant 16 sits behind the name and is never clipped or covered. The player card is lighter (white with a navy border). The realistic SVG ball is the full stop of "DUAIBES". "Kick off" (or K) rolls it down into the nav, where it becomes the scroll-progress ball. A "Next fixture" strip fills the bottom third.
-- [ ] **Season**: keep the pinned horizontal timeline. The ball passes from stop to stop as each card becomes active, with a one-line commentary caption built from résumé facts. Cards size to their content.
-- [ ] **Highlights**: a larger pitch in a two-column pinned layout, and one card style for all three projects. Each project's dots are its real components, labelled and grouped by layer, with the gold 16 as "me: my role". Dots and the card's chips and bullets highlight each other. Dots glide between formations. Tabs use short names. Each mini-visual sits inside its card, all at one size and tone.
-- [ ] **Squad**: bigger shirt icons, one colour per line, and the hover cards stay. **Contact**: the email sizes with `clamp()` so it never touches the edge.
-- [ ] **Dressing Room**: shirts on pegs (roles) and trophies on a shelf (projects), with About, Skills, and Contact also present. Clicking opens a focus-trapped side panel (native `<dialog>`) that closes with Esc. Shirts flip with F. Deep links like `/?view=room&item=ross-video` work. The view switch uses the View Transitions API, with no reload, and is instant under reduced motion. The room is lazy-loaded, so the Pitch view pays nothing for it.
-- [ ] **Controls**: K kick off, D switch view, 1–5 jump to sections (in either view), F flip, Esc close, ? shortcut list. A Ctrl/Cmd+K command palette lists sections, projects, roles, and links. Every action also has a visible button, and shortcuts appear only as subtle hints.
-- [ ] Verify lint and build; desktop at 1024, 1440, and 1920; mobile; reduced motion; keyboard; Lighthouse 90+. Then commit and push.
+- [x] **Design system**: one blue (`#00529F`) plus one navy derived from it (`#00274C`; `#00182E` only as the dark-theme page background), gold as an accent only, red only for live dots. One card surface (white with a thin border on light sections, navy on dark). Labels are at least 12px and darker, and everything passes WCAG AA.
+- [x] **Hero**: the giant 16 sits behind the name and is never clipped or covered. The player card is lighter (white with a navy border). The realistic SVG ball is the full stop of "DUAIBES". "Kick off" (or K) sends it up into the nav, where it becomes the scroll-progress ball. A "Next fixture" strip fills the bottom third.
+- [x] **Season**: keep the pinned horizontal timeline. The ball passes from stop to stop as each card becomes active, with a one-line commentary caption built from résumé facts. Cards size to their content.
+- [x] **Highlights**: a larger pitch in a two-column layout where the pitch stays in view (sticky), and one card style for all three projects. Each project's dots are its real components, labelled and grouped by layer, with the gold 16 as "me: my role". Dots and the card's chips and bullets highlight each other. Dots glide between formations. Tabs use short names. Each mini-visual sits inside its card, all at one size and tone.
+- [x] **Squad**: bigger shirt icons, one colour per line, and the hover cards stay. **Contact**: the email sizes with `clamp()` so it never touches the edge.
+- [x] **Dressing Room**: shirts on pegs (roles) and trophies on a shelf (projects), with About, Skills, and Contact also present. Clicking opens a focus-trapped side panel (native `<dialog>`) that closes with Esc. Shirts flip with F. Deep links like `/?view=room&item=ross-video` work. The view switch uses the View Transitions API, with no reload, and is instant under reduced motion. The room is lazy-loaded, so the Pitch view pays nothing for it.
+- [x] **Controls**: K kick off, D switch view, 1–5 jump to sections (in either view), F flip, Esc close, ? shortcut list. A Ctrl/Cmd+K command palette lists sections, projects, roles, and links. Every action also has a visible button, and shortcuts appear only as subtle hints.
+- [x] Verify lint and build; desktop at 1024, 1440, and 1920; mobile; reduced motion; keyboard; Lighthouse 90+. Then commit and push.
+
+v4 results: `npm run lint` and `npm run build` pass. I checked 1024×768, 1440×900, 1920×1080, and 390×844 in both views, plus dark mode, reduced motion, and the deep links `?view=room&item=ross-video` and `?view=room&item=polaris`. Nothing overflows horizontally and the console shows no errors. A scripted keyboard pass covered K, 1–5, D, F, ?, Ctrl+K, Esc with focus return, Tab staying inside panels, and the browser Back button.
+
+| Preset (v4) | Performance | Accessibility | Best practices | SEO |
+| ----------- | ----------- | ------------- | -------------- | --- |
+| Mobile      | 93          | 100           | 100            | 100 |
+| Desktop     | 100         | 100           | 100            | 100 |
+
+Notes:
+
+- **Season pin:** the horizontal season pin needs a viewport at least 1024×800. Shorter laptop screens get the vertical timeline with inline commentary, so the cards and caption always fit.
+- **Highlights:** the pitch uses CSS `position: sticky` rather than a GSAP pin. Every dot holds its position in all three formations as CSS variables and glides with a composited transform, so no element crossfades. On phones the pitch turns portrait (attacking upward).
+- **Lazy loading:** the Dressing Room, command palette, and shortcut sheet are separate chunks. The Room starts loading when you hover the toggle. The ball renderer loads on kick-off (or after idle) for the hero ball.
 
 ## v3 plan: the theme drives navigation and interaction
 
@@ -50,13 +63,13 @@ Brand tokens live as CSS variables (`--rm-white`, `--rm-gold`, `--rm-blue`, `--r
 
 | Token          | Light                | Dark                   | Use                                              |
 | -------------- | -------------------- | ---------------------- | ------------------------------------------------ |
-| `--bg`         | `#FFFFFF` white      | `#001630` deep navy    | Page background (Madrid home kit)                |
+| `--bg`         | `#FFFFFF` white      | `#00182E` deep navy    | Page background (Madrid home kit)                |
 | `--heading`    | `#00529F` blue       | `#FFFFFF`              | Headings, name, monogram                         |
-| `--ink`        | `#002A57` navy       | `#FFFFFF`              | Body text                                        |
-| `--muted`      | `#4A5E7A` (6.6:1)    | `#9FB3CC` (8.5:1)      | Secondary text                                   |
+| `--ink`        | `#00274C` navy       | `#FFFFFF`              | Body text                                        |
+| `--muted`      | `#324D67` (8.8:1)    | `#A9C3DA` (9.8:1)      | Secondary text                                   |
 | `--gold`       | `#FEBE10`            | `#FEBE10`              | Accents: dots, underlines, numbers, progress bar |
 | `--accent-ink` | `#00529F` blue       | `#FEBE10` gold         | Small accent text (gold text never sits on white)|
-| `--band`       | `#002A57` navy       | `#002A57`              | Dark sections (season, contact)                  |
+| `--band`       | `#00274C` navy       | `#00274C`              | Dark sections (season, contact)                  |
 | `--rm-red`     | `#EE324E`            | `#EE324E`              | Tiny details only: live dot, terminal light      |
 
 Buttons are blue with white text (7.8:1). Gold text appears only on navy (8.6:1) or blue (4.7:1) backgrounds; on white, gold is decorative and outlined in navy.
