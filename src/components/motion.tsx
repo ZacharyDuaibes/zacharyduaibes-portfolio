@@ -80,6 +80,8 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
   // Ball-roll progress indicator in the nav: one CSS variable plus a repaint
   // of the ball so it rolls (distance / radius) as it travels.
   const progress = $("[data-scroll-progress]");
+  const clock = $("[data-match-clock]");
+  let minute = 0;
   const rollNavBall = reduceMotion ? () => {} : ballRoller(ball, $<SVGSVGElement>("[data-ball='nav']"));
   const progressTrigger = progress
     ? ScrollTrigger.create({
@@ -88,6 +90,11 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         onUpdate: (self) => {
           progress.style.setProperty("--p", self.progress.toFixed(4));
           rollNavBall((self.progress * (progress.offsetWidth - 22)) / 11);
+          const m = Math.round(self.progress * 90);
+          if (clock && m !== minute) {
+            minute = m;
+            clock.textContent = `${m}'`;
+          }
         },
       })
     : null;
@@ -111,7 +118,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
 
   // Kit card hover: tilt toward the cursor and move the highlight with it.
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const tiltCards = finePointer && !reduceMotion ? $$("[data-kit-card]") : [];
+  const tiltCards = finePointer && !reduceMotion ? $$("[data-tilt]") : [];
   const onTiltMove = (e: PointerEvent) => {
     const card = e.currentTarget as HTMLElement;
     const r = card.getBoundingClientRect();
@@ -139,9 +146,10 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
       motion: "(prefers-reduced-motion: no-preference)",
       reduce: "(prefers-reduced-motion: reduce)",
       wide: "(min-width: 1024px) and (min-height: 720px)",
+      tall: "(min-width: 1024px) and (min-height: 760px)",
     },
     (ctx) => {
-      const { motion, reduce, wide } = ctx.conditions as Record<string, boolean>;
+      const { motion, reduce, wide, tall } = ctx.conditions as Record<string, boolean>;
 
       // Fallback: plain opacity fades, no transforms, pinning or scrubbing.
       if (reduce) {
@@ -170,7 +178,19 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           })
           .to("[data-hero-name]", { yPercent: -22, scale: 0.86, opacity: 0.15 }, 0)
           .to("[data-hero-numeral]", { yPercent: 30, rotate: -4 }, 0)
-          .to("[data-hero-pitch]", { yPercent: 14 }, 0);
+          .to("[data-hero-pitch]", { yPercent: 14 }, 0)
+          .to("[data-hero-card]", { yPercent: -8 }, 0);
+
+        // The player-card shirt turns to show the name and number as you leave the hero.
+        gsap.fromTo(
+          "[data-shirt-3d]",
+          { "--scroll-flip": "0deg" },
+          {
+            "--scroll-flip": "180deg",
+            ease: "none",
+            scrollTrigger: { trigger: hero, start: "top top", end: "45% top", scrub: 0.5 },
+          }
+        );
       }
 
       // Scroll cue: the ball rolls down its track, spinning as it travels.
@@ -222,16 +242,25 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           ),
       });
 
-      // Moment 2 — career season: pin and scrub horizontally on large screens.
+      // Moment 2 — career path: pin and scrub horizontally on large screens
+      // while the ball dribbles from club stop to club stop.
       const season = $("[data-season]");
       const pin = $("[data-season-pin]");
       const track = $("[data-season-track]");
-      if (wide && season && pin && track) {
+      const stops = $$("[data-stop]");
+      const markStops = (reached: number, active: number) =>
+        stops.forEach((stop, i) => {
+          stop.dataset.reached = String(i <= reached);
+          stop.dataset.active = String(i === active);
+        });
+      if (wide && season && pin && track && stops.length > 1) {
         season.dataset.horizontal = "true";
         const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-        const progressBar = $("[data-season-progress]");
-        const ballTravel = () => (progressBar?.offsetWidth ?? 0) - 28;
-        const rollSeasonBall = ballRoller(ball, $<SVGSVGElement>("[data-ball='season']"));
+        const pathLength = () => stops[stops.length - 1].offsetLeft - stops[0].offsetLeft;
+        const pathBall = $("[data-path-ball]");
+        const rollPathBall = ballRoller(ball, $<SVGSVGElement>("[data-ball='season']"));
+        const last = stops.length - 1;
+        let lastActive = -1;
 
         const seasonTl = gsap.timeline({
           defaults: { ease: "none" },
@@ -245,18 +274,24 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             anticipatePin: 1,
           },
           onUpdate() {
-            rollSeasonBall((this.progress() * ballTravel()) / 14);
+            const p = this.progress();
+            rollPathBall((p * pathLength()) / 14);
+            const active = Math.min(last, Math.floor(p * last + 0.15));
+            if (active !== lastActive) {
+              lastActive = active;
+              markStops(active, active);
+            }
           },
         });
 
         seasonTl
           .to(track, { x: () => -distance() }, 0)
-          .to(progressBar, { scaleX: 1 }, 0)
-          .fromTo("[data-season-ball]", { x: 0 }, { x: ballTravel }, 0);
+          .to("[data-season-progress]", { scaleX: 1 }, 0)
+          .fromTo(pathBall, { x: 0 }, { x: pathLength }, 0);
 
         $$("[data-season-card]", track).forEach((card) => {
           gsap.fromTo(
-            card,
+            $(".career-card", card),
             { scale: 0.9, yPercent: 6 },
             {
               scale: 1,
@@ -272,61 +307,139 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             }
           );
         });
+      } else {
+        stops.forEach((stop, i) =>
+          ScrollTrigger.create({
+            trigger: stop,
+            start: "top 70%",
+            end: "bottom 70%",
+            onToggle: (self) => {
+              if (self.isActive) markStops(i, i);
+              else if (self.direction < 0) markStops(i - 1, i - 1);
+            },
+          })
+        );
       }
 
-      // Moment 3 — highlights: pin the section and deal the kit cards on top
-      // of each other; the card underneath recedes and dims.
+      // Moment 3 — highlights: pin the board; the team shifts shape into each
+      // project's formation while that project's card swaps in.
       const highlights = $("[data-highlights]");
       const stackPin = $("[data-highlights-pin]");
-      const cards = $$("[data-stack-card]");
-      if (wide && highlights && stackPin && cards.length > 1) {
-        highlights.dataset.pinned = "true";
-        gsap.set(cards.slice(1), { yPercent: 112 });
+      const boardGrid = $(".pitch-board");
+      const pitchCol = $(".pitch-col");
+      const slots = $$("[data-stack-card]");
+      const tabs = $$<HTMLAnchorElement>("[data-formation-tab]");
+      const setTab = (i: number) =>
+        tabs.forEach((tab, j) => (j === i ? tab.setAttribute("aria-current", "true") : tab.removeAttribute("aria-current")));
+      let removeTabs = () => {};
+      let removeSizing = () => {};
 
-        const stackTl = gsap.timeline({
+      if (tall && highlights && stackPin && boardGrid && pitchCol && slots.length > 1) {
+        highlights.dataset.pinned = "true";
+        const n = slots.length;
+        const dots = $$("[data-dot]");
+        const labels = $$("[data-formation-label]");
+        const spots = dots.map((dot) =>
+          (dot.dataset.spots ?? "").split(" ").map((pair) => pair.split(",").map(Number))
+        );
+
+        const sizeVisual = () =>
+          boardGrid.style.setProperty(
+            "--visual-h",
+            `${Math.max(150, boardGrid.clientHeight - pitchCol.offsetHeight - 20)}px`
+          );
+        sizeVisual();
+        ScrollTrigger.addEventListener("refreshInit", sizeVisual);
+        removeSizing = () => {
+          ScrollTrigger.removeEventListener("refreshInit", sizeVisual);
+          boardGrid.style.removeProperty("--visual-h");
+        };
+
+        gsap.set(slots.slice(1), { autoAlpha: 0 });
+        gsap.set(labels.slice(1), { autoAlpha: 0 });
+        let active = 0;
+        const boardTl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: stackPin,
             start: "top top",
-            end: () => `+=${(cards.length - 1) * window.innerHeight * 0.95}`,
+            end: () => `+=${(n - 1) * window.innerHeight * 0.9}`,
             pin: true,
-            scrub: 0.8,
+            scrub: 0.6,
             invalidateOnRefresh: true,
             anticipatePin: 1,
           },
+          onUpdate() {
+            const i = Math.min(n - 1, Math.max(0, Math.floor(this.time() + 0.25)));
+            if (i !== active) setTab((active = i));
+          },
         });
 
-        cards.forEach((card, i) => {
-          if (i === 0) return;
-          const prev = cards[i - 1];
-          const at = i - 1;
-          stackTl
-            .to(card, { yPercent: 0, ease: "power1.out" }, at)
-            .fromTo($("[data-kit-number]", card), { yPercent: 60 }, { yPercent: 0 }, at)
-            .fromTo($("[data-kit-visual]", card), { y: 80 }, { y: 0, ease: "power1.out" }, at)
-            .to($("[data-card-inner]", prev), { scale: 0.92, yPercent: -3 }, at)
-            .to($("[data-card-shade]", prev), { opacity: 0.28, ease: "power1.in" }, at);
-        });
-        stackTl.to({}, { duration: 0.25 });
+        for (let i = 1; i < n; i++) {
+          const at = i - 0.5;
+          const f = i % (spots[0]?.length || 1);
+          boardTl
+            .to(slots[i - 1], { autoAlpha: 0, y: -28, duration: 0.25 }, at)
+            .fromTo(slots[i], { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, at + 0.2)
+            .fromTo($("[data-kit-number]", slots[i]), { yPercent: 70 }, { yPercent: 0, duration: 0.3 }, at + 0.2)
+            .to(labels[i - 1], { autoAlpha: 0, duration: 0.15 }, at)
+            .to(labels[i], { autoAlpha: 1, duration: 0.15 }, at + 0.3);
+          dots.forEach((dot, d) =>
+            boardTl.to(
+              dot,
+              { left: `${spots[d][f][0]}%`, top: `${spots[d][f][1]}%`, duration: 0.5, ease: "power2.inOut" },
+              at
+            )
+          );
+        }
+        boardTl.to({}, { duration: 0.5 });
+
+        // Tabs jump to the point in the pin where that formation is set.
+        const onTab = (e: MouseEvent) => {
+          const st = boardTl.scrollTrigger;
+          if (!st) return;
+          // Keep Lenis's own anchor handling from scrolling to the hidden card.
+          e.preventDefault();
+          e.stopPropagation();
+          const i = Number((e.currentTarget as HTMLElement).dataset.formationTab);
+          const y = st.start + (i / boardTl.duration()) * (st.end - st.start) + 2;
+          if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+          else window.scrollTo({ top: y, behavior: "auto" });
+        };
+        tabs.forEach((tab) => tab.addEventListener("click", onTab));
+        removeTabs = () => tabs.forEach((tab) => tab.removeEventListener("click", onTab));
       } else {
-        cards.forEach((card) => {
+        slots.forEach((slot, i) => {
           gsap.fromTo(
-            card,
+            slot,
             { opacity: 0, y: 48 },
             {
               opacity: 1,
               y: 0,
               duration: 0.9,
               ease: "expo.out",
-              scrollTrigger: { trigger: card, start: "top 88%", once: true },
+              scrollTrigger: { trigger: slot, start: "top 88%", once: true },
             }
           );
+          ScrollTrigger.create({
+            trigger: slot,
+            start: "top 60%",
+            end: "bottom 60%",
+            onToggle: (self) => self.isActive && setTab(i),
+          });
         });
       }
 
       return () => {
         if (season) delete season.dataset.horizontal;
         if (highlights) delete highlights.dataset.pinned;
+        stops.forEach((stop) => {
+          delete stop.dataset.reached;
+          delete stop.dataset.active;
+        });
+        removeTabs();
+        removeSizing();
+        setTab(0);
         root.classList.remove("motion-ready");
       };
     }
@@ -345,6 +458,20 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     });
   }
 
+  // Scrollspy: the nav marks the section currently on screen.
+  const spyLinks = $$("[data-nav-link]");
+  const spyTriggers = Array.from(new Set(spyLinks.map((a) => a.dataset.navLink!))).flatMap((id) => {
+    const section = document.getElementById(id);
+    if (!section) return [];
+    const mark = (on: boolean) =>
+      spyLinks
+        .filter((a) => a.dataset.navLink === id)
+        .forEach((a) => (on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    return [
+      ScrollTrigger.create({ trigger: section, start: "top 45%", end: "bottom 45%", onToggle: (self) => mark(self.isActive) }),
+    ];
+  });
+
   // Layout settles once web fonts load; re-measure pinned distances.
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
@@ -352,6 +479,8 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     mm.revert();
     progressTrigger?.kill();
     bandTriggers.forEach((t) => t.kill());
+    spyTriggers.forEach((t) => t.kill());
+    spyLinks.forEach((a) => a.removeAttribute("aria-current"));
     visibility.disconnect();
     tiltCards.forEach((card) => {
       card.removeEventListener("pointermove", onTiltMove);
