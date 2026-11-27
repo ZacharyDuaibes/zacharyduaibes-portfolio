@@ -2,7 +2,7 @@
 
 Personal portfolio for Zachary Duaibes: backend, infrastructure, and ML engineer studying Computer Science at Carleton.
 
-The theme is a matchday programme in white, gold, and navy, with pitch-line grids, a career "season" timeline, a jersey-number accent, and a ball-roll scroll indicator. The site uses no club logos or crests.
+The theme uses the official Real Madrid colours (white `#FFFFFF`, gold `#FEBE10`, blue `#00529F`, with red `#EE324E` for tiny details), pitch-line grids, a career "season" timeline, a No. 16 shirt-back accent, and a realistic rolling soccer ball as the scroll indicator. The site uses no club logos or crests.
 
 All content lives in `src/content/profile.ts` and comes from the résumé in `public/Zachary_Duaibes_Resume.pdf`. See `PLAN.md` for the design concept, build checklist, and open TODOs.
 

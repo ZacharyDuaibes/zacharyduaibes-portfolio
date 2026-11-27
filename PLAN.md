@@ -8,17 +8,22 @@ Anything the resume doesn't cover is marked `TODO` in code instead of being inve
 A bold, editorial portfolio that reads like a club's season programme, without any club marks.
 Real Madrid shows up through palette, rhythm, and small football details, not logos or crests.
 
-### Palette (white / gold / navy)
+### Palette (official Real Madrid colours, v2)
 
-| Token        | Light ("home kit")   | Dark ("night match") | Use                              |
-| ------------ | -------------------- | -------------------- | -------------------------------- |
-| `--bg`       | `#F6F3EA` ivory      | `#060D1F` deep navy  | Page background (60%)            |
-| `--surface`  | `#FFFFFF`            | `#0B1630`            | Cards                            |
-| `--ink`      | `#0A1A3F` navy       | `#F4F1E8` ivory      | Primary text (30%)               |
-| `--muted`    | `#4F5B76`            | `#9AA5BD`            | Secondary text (≥ 4.5:1)         |
-| `--gold`     | `#C9A23A`            | `#E0B84C`            | Decorative accents (10%)         |
-| `--gold-ink` | `#8A6914`            | `#E0B84C`            | Gold used as small text (AA)     |
-| `--band`     | `#0A1A3F` navy band  | `#0B1630`            | Inverted "night" section (career)|
+Brand tokens live as CSS variables (`--rm-white`, `--rm-gold`, `--rm-blue`, `--rm-red`, `--rm-navy`, `--rm-navy-deep`) and are exposed to Tailwind via `@theme inline` (`bg-rm-blue`, `text-rm-gold`, …).
+
+| Token          | Light                | Dark                   | Use                                              |
+| -------------- | -------------------- | ---------------------- | ------------------------------------------------ |
+| `--bg`         | `#FFFFFF` white      | `#001630` deep navy    | Page background (Madrid home kit)                |
+| `--heading`    | `#00529F` blue       | `#FFFFFF`              | Headings, name, monogram                         |
+| `--ink`        | `#002A57` navy       | `#FFFFFF`              | Body text                                        |
+| `--muted`      | `#4A5E7A` (6.6:1)    | `#9FB3CC` (8.5:1)      | Secondary text                                   |
+| `--gold`       | `#FEBE10`            | `#FEBE10`              | Accents: dots, underlines, numbers, progress bar |
+| `--accent-ink` | `#00529F` blue       | `#FEBE10` gold         | Small accent text (gold text never sits on white)|
+| `--band`       | `#002A57` navy       | `#002A57`              | Dark sections (season, contact)                  |
+| `--rm-red`     | `#EE324E`            | `#EE324E`              | Tiny details only: live dot, terminal light      |
+
+Buttons are blue with white text (7.8:1). Gold text appears only on navy (8.6:1) or blue (4.7:1) backgrounds; on white, gold is decorative and outlined in navy.
 
 Dark mode follows the system by default, with a toggle that persists to `localStorage`.
 An inline head script sets the class before first paint, so there's no flash.
@@ -32,27 +37,27 @@ An inline head script sets the class before first paint, so there's no flash.
 ### Section layout
 
 1. **Nav**: "ZD" monogram, section links, résumé link, theme toggle. Fixed, blurred background.
-2. **Hero**: giant name revealed line by line, a headline (backend/infrastructure + ML engineer, Carleton CS), and links (GitHub, LinkedIn, email, résumé). A jersey-back accent reads "DUAIBES 28" (Class of 2028, from the résumé) with an outline "28" numeral behind it. A pitch-line SVG background moves with parallax. The scroll cue is a rolling ball.
+2. **Hero**: giant name revealed line by line, a headline (backend/infrastructure + ML engineer, Carleton CS), and links (GitHub, LinkedIn, email, résumé). A subtle kit-style shirt-back reads "DUAIBES" over a gold "16" (navy outline), and the badge reads "DUAIBES · 16". A pitch-line SVG background moves with parallax. The scroll cue is a rolling ball.
 3. **About**: short and personal, including Carleton facts and Real Madrid. The paragraph highlights word by word as you scroll.
 4. **Career, "The Season"** (navy band): five matchdays in chronological order, Gov. of Canada → Ribbon → ZMWebdevs → Ross Video → COMP 2404 TA. On desktop the section pins and scrolls sideways, while a ball rolls along a "touchline" progress bar. On mobile it becomes a vertical timeline.
-5. **Projects, "Highlights"**: three stacked cards that pin and slide over each other one at a time. Each card scales down a little as the next one arrives. Cards show the tech stack, description, and GitHub link.
+5. **Projects, "Highlights"**: a pinned section where three full-width kit cards (Home white, Away blue, Third gold) slide up and stack one at a time. Each card has an outlined number, a kit tag, title, one-line pitch, two bullets, tech chips (planned tech is dashed), a GitHub link, and a CSS/SVG visual: a terminal mockup, a holdings/price-shock dashboard, and a drone fleet map. Hover adds tilt, lift, gold glow, and a cursor-follow highlight. Mobile is a plain vertical stack.
 6. **Skills, "Squad sheet"**: the four résumé categories as numbered squad lists with hover micro-interactions.
 7. **Contact, "Final whistle"**: large CTA with email, LinkedIn, GitHub, and résumé, then the footer.
 
 ### Where football shows up
 
 - A faint pitch-line grid (halfway line, centre circle, boxes) behind the hero and contact sections.
-- The jersey-number accent ("28") and kit-number section indices (01–05).
+- The shirt-number accent (16) and kit-number section indices (01–05).
 - Career shown as a season of matchdays, plus a touchline progress bar.
-- A ball-roll scroll indicator: a fixed top progress line where the ball rotates as it travels.
+- A realistic 32-panel ball (truncated icosahedron projected onto a sphere, per-panel lighting) in the nav progress line, the hero scroll cue, and the season touchline. It is server-rendered SVG (static fallback, no JS) and the lazy motion bundle repaints it so it rolls with scroll.
 - "Hala Madrid" in About. No crests, logos, or club marks anywhere.
 
 ### Animation plan (Refokus-quality motion, applied selectively)
 
 - **Lenis** smooth scrolling, synced to the GSAP ticker so ScrollTrigger stays in step.
-- **Standout moment 1, Hero**: a CSS keyframe line reveal on load, so it runs at first paint and doesn't wait for JS (good for LCP). On scroll, a scrubbed timeline scales and lifts the name, the "28" numeral parallaxes, and the pitch grid drifts.
+- **Standout moment 1, Hero**: a CSS keyframe line reveal on load, so it runs at first paint and doesn't wait for JS (good for LCP). On scroll, a scrubbed timeline scales and lifts the name, the shirt-back parallaxes, and the pitch grid drifts.
 - **Standout moment 2, Career**: a pinned horizontal scrub on desktop (`gsap.matchMedia`, min-width 1024px). The touchline ball rolls with progress.
-- **Standout moment 3, Projects**: a CSS-sticky stack (works without JS). A GSAP scrub scales and dims each previous card.
+- **Standout moment 3, Projects**: a pinned GSAP card stack on desktop. Each kit card slides up over the previous one, which scales down and dims. Visual mockups only animate while on screen.
 - **Supporting motion**: word-by-word scrub in About, batch fade-ups for headings, 150–300 ms hover micro-interactions.
 - **`prefers-reduced-motion`**: no Lenis, no pinning, no scrubbing. Simple opacity fades only, and the hero shows instantly.
 - **Performance**: animate only transforms and opacity, ship no images except the favicon, self-host fonts via `next/font`, keep the content server-rendered, and keep the animation code in one small client island.
@@ -97,10 +102,10 @@ Lighthouse on the production build (`next start`):
 
 | Preset  | Performance | Accessibility | Best practices | SEO |
 | ------- | ----------- | ------------- | -------------- | --- |
-| Mobile  | 94–98       | 100           | 100            | 100 |
+| Mobile  | 93–98       | 100           | 100            | 100 |
 | Desktop | 100         | 100           | 100            | 100 |
 
-Mobile LCP is about 2.3–2.9 s, TBT about 120 ms, and CLS 0. GSAP and Lenis load lazily after first paint.
+Mobile LCP is about 2.3–2.9 s, TBT about 120–190 ms, and CLS 0. GSAP, Lenis, and the ball renderer load lazily after first paint. Re-measured after the v2 palette, ball, and Highlights changes.
 
 Layouts checked at 390×844 and 1440×900, in light and dark, with reduced motion, and with keyboard focus order. Nothing overflows horizontally and the console shows no errors.
 
@@ -109,6 +114,8 @@ Layouts checked at 390×844 and 1440×900, in light and dark, with reduced motio
 - [ ] **ZMWebdevs start month**: the résumé only says "2026 – Present" (`src/content/profile.ts`).
 - [ ] **Production domain**: `siteUrl` is a placeholder (`https://zacharyduaibes.vercel.app`). Update it after deploying so canonical, OG, and sitemap URLs are correct.
 - [ ] **Polaris link**: the résumé links the `fix/local-auth-sim-map` branch. The site links the repo root.
-- [ ] **Stock Decision Engine**: shown as "In progress" with FastAPI as planned, because the résumé gives no date.
+- [ ] **Stock Decision Engine**: shown as "In progress" because no date is known. Current stack is Python; planned stack is FastAPI, PostgreSQL, Redis, Docker, and Go/gRPC.
+- [ ] **Résumé PDF**: the site shows graduation as Sep 2023 – Dec 2027, but `public/Zachary_Duaibes_Resume.pdf` still says Apr 2028. Replace the PDF with an updated copy.
+- [ ] **Dashboard mockup data**: the Stock Decision Engine visual uses clearly labelled sample data, not real holdings.
 - [ ] Optional: a headshot or project screenshots. None were provided, so the site uses only type and SVG.
 - [ ] Known build notice: Next can't compute fallback metrics for Big Shoulders. This is harmless; CLS is 0.
