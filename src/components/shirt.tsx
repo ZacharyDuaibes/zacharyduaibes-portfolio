@@ -1,5 +1,3 @@
-import { profile } from "@/content/profile";
-
 const SHIRT_PATH =
   "M41 8 Q60 15 79 8 L101 17 L116 42 L101 50 L96 44 L97 114 Q60 119 23 114 L24 44 L19 50 L4 42 L19 17 Z";
 
@@ -35,7 +33,7 @@ export function MiniKit({ kit, number, className }: { kit: KitName; number: stri
 }
 
 /** Generic white home kit, front view. No crests or club marks. */
-export function ShirtFront({ id }: { id: string }) {
+export function ShirtFront({ id, number }: { id: string; number: string }) {
   return (
     <svg viewBox="0 0 120 120" className="size-full" aria-hidden>
       <defs>
@@ -69,7 +67,7 @@ export function ShirtFront({ id }: { id: string }) {
         strokeWidth="0.6"
         paintOrder="stroke"
       >
-        {profile.shirtNumber}
+        {number}
       </text>
       <path d={SHIRT_PATH} fill="none" stroke="#002a57" strokeOpacity="0.25" strokeWidth="0.8" />
     </svg>
@@ -77,7 +75,7 @@ export function ShirtFront({ id }: { id: string }) {
 }
 
 /** Back of the shirt: name arched over the number, kit-print style. */
-export function ShirtBackPrint({ id }: { id: string }) {
+export function ShirtBackPrint({ id, name, number }: { id: string; name: string; number: string }) {
   return (
     <svg viewBox="0 0 120 120" className="size-full" aria-hidden>
       <defs>
@@ -93,7 +91,7 @@ export function ShirtBackPrint({ id }: { id: string }) {
       <path d="M41 8 Q60 15 79 8" fill="none" stroke="#00529f" strokeWidth="3" />
       <text className="font-display" fontSize="9.5" fontWeight="800" letterSpacing="2.4" fill="#00529f">
         <textPath href={`#${id}-arc`} startOffset="50%" textAnchor="middle">
-          {profile.lastName.toUpperCase()}
+          {name.toUpperCase()}
         </textPath>
       </text>
       <text
@@ -109,7 +107,7 @@ export function ShirtBackPrint({ id }: { id: string }) {
         strokeLinejoin="round"
         paintOrder="stroke"
       >
-        {profile.shirtNumber}
+        {number}
       </text>
       <path d={SHIRT_PATH} fill="none" stroke="#002a57" strokeOpacity="0.25" strokeWidth="0.8" />
     </svg>

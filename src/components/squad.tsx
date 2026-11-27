@@ -1,8 +1,8 @@
 import { experience, projects, skills } from "@/content/profile";
 import { SectionHeading } from "./section-heading";
-import { KIT_ROTATION, MiniKit } from "./shirt";
 
 const positions = ["Attack", "Midfield", "Defence", "Keeper"];
+const badgeKits = ["home", "away", "third", "home"];
 
 const offsets = skills.map((_, gi) =>
   skills.slice(0, gi).reduce((sum, group) => sum + group.items.length, 0)
@@ -49,39 +49,23 @@ export function Squad() {
                   return (
                     <li
                       key={item}
+                      data-seen={seen.length ? seen.join(" · ") : undefined}
+                      data-planned={planned.length ? planned.join(" · ") : undefined}
                       className="squad-row group relative flex items-center gap-3 border-b border-line py-2 last:border-b-0"
                     >
-                      <MiniKit
-                        kit={KIT_ROTATION[gi % KIT_ROTATION.length]}
-                        number={number}
-                        className="size-8 shrink-0 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
-                      />
+                      <span className={`squad-badge squad-badge--${badgeKits[gi]}`} aria-hidden>
+                        {number}
+                      </span>
                       <span className="min-w-0 flex-1 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-1">
                         {item}
                       </span>
-                      <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                        {seen.length ? `${seen.length} cap${seen.length > 1 ? "s" : ""}` : ""}
-                      </span>
-                      <span className="sr-only">
-                        {seen.length ? `Used at ${seen.join(", ")}.` : ""}
-                        {planned.length ? ` Planned for ${planned.join(", ")}.` : ""}
-                      </span>
-                      {seen.length || planned.length ? (
-                        <span
-                          aria-hidden
-                          className="squad-card pointer-events-none absolute bottom-[calc(100%-0.25rem)] left-9 z-20 w-max max-w-[15rem] translate-y-1 rounded-xl bg-rm-navy px-3 py-2 text-xs leading-relaxed text-white opacity-0 shadow-[0_16px_30px_-12px_rgb(0_22_48/0.6)] ring-1 ring-white/10 transition-[opacity,transform] duration-200 group-hover:translate-y-0 group-hover:opacity-100"
-                        >
-                          {seen.length ? (
-                            <>
-                              <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-rm-gold">Seen at</span>
-                              {seen.join(" · ")}
-                            </>
-                          ) : null}
-                          {planned.length ? (
-                            <span className="mt-1 block text-[#b9cbe3]">Planned: {planned.join(" · ")}</span>
-                          ) : null}
+                      {seen.length ? (
+                        <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                          {seen.length} cap{seen.length > 1 ? "s" : ""}
+                          <span className="sr-only">: used at {seen.join(", ")}.</span>
                         </span>
                       ) : null}
+                      {planned.length ? <span className="sr-only">Planned for {planned.join(", ")}.</span> : null}
                     </li>
                   );
                 })}

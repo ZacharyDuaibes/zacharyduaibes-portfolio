@@ -39,10 +39,13 @@ export function Motion() {
     const schedule =
       window.requestIdleCallback?.bind(window) ??
       ((cb: () => void) => window.setTimeout(cb, 200));
-    schedule(() => void start(), { timeout: 1200 });
+    const onLoad = () => schedule(() => void start(), { timeout: 1500 });
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
 
     return () => {
       cancelled = true;
+      window.removeEventListener("load", onLoad);
       cleanup?.();
     };
   }, []);

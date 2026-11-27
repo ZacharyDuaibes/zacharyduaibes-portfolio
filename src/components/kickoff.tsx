@@ -2,10 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BASE_POSE, axisRotation, multiply, paintBall } from "@/lib/soccer-ball";
-import { KICKOFF_GOAL_EVENT } from "./shirt-flip";
+import { KICKOFF_GOAL_EVENT, KICKOFF_STORAGE_KEY } from "@/lib/kickoff";
 import { SoccerBall } from "./soccer-ball";
 
-const STORAGE_KEY = "zd-kickoff";
 const BALL = 40;
 
 type Phase = "idle" | "prompt" | "kicking" | "done";
@@ -32,7 +31,7 @@ export function Kickoff() {
 
   const finish = useCallback(() => {
     try {
-      sessionStorage.setItem(STORAGE_KEY, "1");
+      sessionStorage.setItem(KICKOFF_STORAGE_KEY, "1");
     } catch {}
     setPhase("done");
   }, []);
@@ -89,15 +88,9 @@ export function Kickoff() {
   }, [finish]);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return;
-    } catch {
-      return;
-    }
     const id = window.setTimeout(() => {
       if (scrollY < 40) setPhase("prompt");
-    }, 1400);
+    }, 300);
     return () => clearTimeout(id);
   }, []);
 

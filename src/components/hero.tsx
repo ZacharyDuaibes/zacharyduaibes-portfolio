@@ -23,26 +23,20 @@ export function Hero() {
         aria-hidden
       />
 
-      {/* Giant shirt number. SVG text keeps it out of LCP. */}
+      {/* Giant outlined shirt number, drawn as paths so it never waits on a web font. */}
       <svg
         data-hero-numeral
         aria-hidden
         viewBox="0 0 100 80"
         className="pointer-events-none absolute -right-[10vw] top-[8vh] -z-10 w-[min(110vw,56rem)] select-none opacity-80 lg:-right-[2vw] lg:top-[6vh]"
       >
-        <text
-          x="50"
-          y="72"
-          textAnchor="middle"
-          className="font-display"
-          fontSize="92"
-          fontWeight="900"
+        <path
+          d="M13 15 L30 5 H41 V75 H26 V23 L13 28 Z M62 5 H75 Q88 5 88 18 V25 H73 V21 Q73 19 71 19 H67 Q65 19 65 21 V35 Q69 32 75 32 Q88 32 88 45 V62 Q88 75 75 75 H62 Q49 75 49 62 V18 Q49 5 62 5 Z M65 47 V59 Q65 61 67 61 H71 Q73 61 73 59 V47 Q73 45 71 45 H67 Q65 45 65 47 Z"
           fill="none"
           stroke="var(--rm-gold)"
           strokeWidth="0.3"
-        >
-          {profile.shirtNumber}
-        </text>
+          strokeLinejoin="round"
+        />
       </svg>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-10">
@@ -67,7 +61,7 @@ export function Hero() {
                     {profile.firstName}
                   </span>
                 </span>
-                <span className="reveal-line" style={{ "--i": 2 } as React.CSSProperties}>
+                <span className="reveal-line" style={{ "--i": 1 } as React.CSSProperties}>
                   <span className="flex items-end gap-[0.05em] whitespace-nowrap text-[clamp(4.75rem,28vw,17rem)] leading-[0.8] tracking-[-0.02em] lg:text-[min(19vw,17rem)]">
                     {profile.lastName}
                     <span

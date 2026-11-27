@@ -528,6 +528,69 @@ html.lenis body {
   }
 }
 
+/* Squad: shirt-number badges and a "Seen at" hover card drawn from data attributes. */
+.squad-badge {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  padding-top: 0.3rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  line-height: 1;
+  clip-path: polygon(32% 4%, 50% 12%, 68% 4%, 96% 20%, 86% 40%, 78% 35%, 78% 96%, 22% 96%, 22% 35%, 14% 40%, 4% 20%);
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.squad-badge--home {
+  background: linear-gradient(var(--rm-blue) 0 12%, #e6eef8 12%);
+  color: var(--rm-blue);
+}
+.squad-badge--away {
+  background: var(--rm-blue);
+  color: var(--rm-gold);
+}
+.squad-badge--third {
+  background: var(--rm-gold);
+  color: var(--rm-navy);
+}
+.squad-row:hover .squad-badge {
+  transform: rotate(-6deg) scale(1.1);
+}
+.squad-row[data-seen]::after,
+.squad-row[data-planned]::after {
+  position: absolute;
+  bottom: calc(100% - 0.25rem);
+  left: 2.25rem;
+  z-index: 20;
+  max-width: 15rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--rm-navy);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  box-shadow: 0 16px 30px -12px rgb(0 22 48 / 0.6);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.squad-row[data-seen]::after {
+  content: "Seen at\A" attr(data-seen);
+}
+.squad-row[data-planned]:not([data-seen])::after {
+  content: "Planned\A" attr(data-planned);
+}
+.squad-row:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* Visual mockups animate only while their card is on screen. */
 .mock-anim {
   animation-play-state: paused !important;

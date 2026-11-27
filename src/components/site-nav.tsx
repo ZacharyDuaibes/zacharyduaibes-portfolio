@@ -26,8 +26,9 @@ export function SiteNav() {
           aria-label="Primary"
           className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
         >
-          <a href="#top" className="group flex items-center gap-3" aria-label="Zachary Duaibes, back to top">
-            <span className="grid size-10 place-items-center rounded-full border-2 border-heading font-display text-lg font-extrabold leading-none tracking-tight text-heading transition-colors duration-200 group-hover:border-gold">
+          <a href="#top" className="group flex items-center gap-3">
+            <span className="sr-only">Zachary Duaibes, back to top</span>
+            <span aria-hidden className="grid size-10 place-items-center rounded-full border-2 border-heading font-display text-lg font-extrabold leading-none tracking-tight text-heading transition-colors duration-200 group-hover:border-gold">
               ZD
             </span>
             <span className="hidden items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted sm:flex">

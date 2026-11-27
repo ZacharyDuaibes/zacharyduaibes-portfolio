@@ -27,7 +27,11 @@ export function PlayerCard() {
             data-kickoff-target
             className="relative aspect-square rounded-2xl bg-gradient-to-b from-rm-blue to-rm-navy p-2 ring-1 ring-white/10 sm:mx-auto sm:w-44"
           >
-            <ShirtFlip />
+            <ShirtFlip
+              label={`Flip shirt to see the back: ${profile.lastName}, number ${profile.shirtNumber}`}
+              name={profile.lastName}
+              number={profile.shirtNumber}
+            />
           </div>
 
           <div className="sm:mt-4">

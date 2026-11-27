@@ -28,7 +28,7 @@ export function TerminalMock() {
         <div>
           <p className="truncate">
             <span className="text-rm-gold">❯</span> git ch
-            <span className="text-white/35">eckout -b feature/</span>
+            <span className="text-white/55">eckout -b feature/</span>
             <span className="mock-caret mock-anim ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-[#c9d6e8]" />
           </p>
           <ul className="mt-3 flex flex-col gap-1.5 text-[#8195b3]">
