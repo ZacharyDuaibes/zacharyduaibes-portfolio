@@ -3,6 +3,7 @@ import { DownloadIcon } from "./icons";
 import { MobileMenu } from "./mobile-menu";
 import { SoccerBall } from "./soccer-ball";
 import { ThemeToggle } from "./theme-toggle";
+import { PaletteButton, ViewToggle } from "./view-toggle";
 
 export const navLinks = [
   { href: "#about", label: "About" },
@@ -24,15 +25,15 @@ export function SiteNav() {
       <div className="border-b border-line bg-bg/85 backdrop-blur-md transition-colors duration-300 supports-[backdrop-filter]:bg-bg/70">
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8"
+          className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8"
         >
           <a href="#top" className="group flex items-center gap-3">
             <span className="sr-only">Zachary Duaibes, back to top</span>
             <span aria-hidden className="grid size-10 place-items-center rounded-full border-2 border-heading font-display text-lg font-extrabold leading-none tracking-tight text-heading transition-colors duration-200 group-hover:border-gold">
               ZD
             </span>
-            <span className="hidden items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted sm:flex">
-              No. {profile.shirtNumber}
+            <span className="hidden items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted sm:flex">
+              <span className="hidden xl:inline">No. {profile.shirtNumber}</span>
               <span
                 data-match-clock
                 className="match-clock min-w-[3.25rem] rounded-full border border-line px-2 py-0.5 text-center tabular-nums tracking-[0.08em] text-heading"
@@ -43,13 +44,13 @@ export function SiteNav() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center lg:flex xl:gap-1">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   data-nav-link={link.href.slice(1)}
-                  className="nav-link relative rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-heading after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  className="nav-link relative rounded-full px-2.5 py-2 xl:px-3 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-heading after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
                   {link.label}
                 </a>
@@ -57,14 +58,16 @@ export function SiteNav() {
             ))}
           </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <ViewToggle />
+            <PaletteButton />
             <a
               href={profile.links.resume}
               download
-              className="hidden h-11 items-center gap-2 rounded-full bg-rm-blue px-4 text-sm font-semibold text-white ring-gold transition-[transform,box-shadow] duration-200 hover:ring-2 active:scale-95 sm:inline-flex"
+              className="hidden h-10 items-center gap-2 rounded-full bg-rm-blue px-3 text-sm font-semibold text-white ring-gold transition-[transform,box-shadow] duration-200 hover:ring-2 active:scale-95 sm:inline-flex xl:px-4"
             >
               <DownloadIcon width={16} height={16} />
-              Résumé
+              <span className="sr-only xl:not-sr-only">Résumé</span>
             </a>
             <ThemeToggle />
             <MobileMenu links={navLinks} />

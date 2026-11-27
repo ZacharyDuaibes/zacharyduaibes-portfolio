@@ -4,17 +4,16 @@ const SHIRT_PATH =
 export const KITS = {
   home: { label: "Home kit", body: "#ffffff", trim: "#00529f", number: "#00529f" },
   away: { label: "Away kit", body: "#00529f", trim: "#febe10", number: "#febe10" },
-  third: { label: "Third kit", body: "#febe10", trim: "#001630", number: "#001630" },
+  third: { label: "Third kit", body: "#febe10", trim: "#00274c", number: "#00274c" },
 } as const;
 export type KitName = keyof typeof KITS;
-export const KIT_ROTATION: KitName[] = ["home", "away", "third"];
 
 /** Small back-of-shirt badge in one of the three kits. */
 export function MiniKit({ kit, number, className }: { kit: KitName; number: string; className?: string }) {
   const k = KITS[kit];
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden>
-      <path d={SHIRT_PATH} fill={k.body} stroke="#001630" strokeOpacity="0.55" strokeWidth="3" />
+      <path d={SHIRT_PATH} fill={k.body} stroke="#00274c" strokeOpacity="0.55" strokeWidth="3" />
       <path d="M41 8 Q60 15 79 8" fill="none" stroke={k.trim} strokeWidth="5" />
       <path d="M4 42 L19 50 M116 42 L101 50" stroke={k.trim} strokeWidth="5" />
       <text
@@ -41,9 +40,9 @@ export function ShirtFront({ id, number }: { id: string; number: string }) {
           <path d={SHIRT_PATH} />
         </clipPath>
         <linearGradient id={`${id}-shade`} x1="0" x2="1">
-          <stop offset="0" stopColor="#001630" stopOpacity="0.1" />
-          <stop offset="0.5" stopColor="#001630" stopOpacity="0" />
-          <stop offset="1" stopColor="#001630" stopOpacity="0.14" />
+          <stop offset="0" stopColor="#00274c" stopOpacity="0.1" />
+          <stop offset="0.5" stopColor="#00274c" stopOpacity="0" />
+          <stop offset="1" stopColor="#00274c" stopOpacity="0.14" />
         </linearGradient>
       </defs>
       <path d={SHIRT_PATH} fill="#fff" />
@@ -63,13 +62,13 @@ export function ShirtFront({ id, number }: { id: string; number: string }) {
         fontSize="13"
         fontWeight="900"
         fill="#febe10"
-        stroke="#002a57"
+        stroke="#00274c"
         strokeWidth="0.6"
         paintOrder="stroke"
       >
         {number}
       </text>
-      <path d={SHIRT_PATH} fill="none" stroke="#002a57" strokeOpacity="0.25" strokeWidth="0.8" />
+      <path d={SHIRT_PATH} fill="none" stroke="#00274c" strokeOpacity="0.25" strokeWidth="0.8" />
     </svg>
   );
 }
@@ -102,14 +101,14 @@ export function ShirtBackPrint({ id, name, number }: { id: string; name: string;
         fontSize="64"
         fontWeight="900"
         fill="#febe10"
-        stroke="#002a57"
+        stroke="#00274c"
         strokeWidth="1.1"
         strokeLinejoin="round"
         paintOrder="stroke"
       >
         {number}
       </text>
-      <path d={SHIRT_PATH} fill="none" stroke="#002a57" strokeOpacity="0.25" strokeWidth="0.8" />
+      <path d={SHIRT_PATH} fill="none" stroke="#00274c" strokeOpacity="0.25" strokeWidth="0.8" />
     </svg>
   );
 }

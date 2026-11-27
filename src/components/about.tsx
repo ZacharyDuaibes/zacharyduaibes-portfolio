@@ -41,7 +41,7 @@ export function About() {
             <dl data-fade className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6">
               {facts.map((fact) => (
                 <div key={fact.label}>
-                  <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+                  <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
                     {fact.label}
                   </dt>
                   <dd className="mt-1 font-medium leading-snug">{fact.value}</dd>
@@ -49,24 +49,15 @@ export function About() {
               ))}
             </dl>
 
-            <aside
-              data-fade
-              aria-label="Outside of code"
-              className="group relative overflow-hidden rounded-2xl bg-rm-blue p-6 text-white"
-            >
-              <div className="pitch-bg absolute inset-0 opacity-60 [--pitch-line:rgb(255_255_255/0.09)]" aria-hidden />
-              <div className="relative">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-                  When the laptop closes
-                </p>
-                <p className="mt-3 text-lg leading-relaxed">
-                  I&apos;m a huge soccer fan and a Madridista through and through. If Real Madrid
-                  is playing, I&apos;m watching.
-                </p>
-                <p className="mt-4 font-display text-3xl font-extrabold uppercase tracking-tight text-gold transition-transform duration-300 group-hover:translate-x-1">
-                  Hala Madrid.
-                </p>
-              </div>
+            <aside data-fade aria-label="Outside of code" className="card group relative rounded-2xl p-6">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">When the laptop closes</p>
+              <p className="mt-3 text-lg leading-relaxed">
+                I&apos;m a huge soccer fan and a Madridista through and through. If Real Madrid is playing,
+                I&apos;m watching.
+              </p>
+              <p className="mt-4 w-fit font-display text-3xl font-extrabold uppercase tracking-tight text-heading underline decoration-gold decoration-4 underline-offset-[6px] transition-transform duration-300 group-hover:translate-x-1">
+                Hala Madrid.
+              </p>
             </aside>
           </div>
         </div>

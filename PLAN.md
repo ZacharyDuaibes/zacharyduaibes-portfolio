@@ -3,6 +3,19 @@
 Single source of truth for content: `Zachary_Duaibes_Resume.pdf` (copied to `public/` for download).
 Anything the resume doesn't cover is marked `TODO` in code instead of being invented.
 
+## v4 plan: two views, "The Pitch" and "The Dressing Room"
+
+Goal: the same content in two views, switched from the nav ("Pitch / Dressing room", key D). The Pitch is the scrolling match story; the Dressing Room is a calm grid a recruiter can scan in seconds. Keep the copy, Lenis + GSAP, the match-minute counter, the career timeline, and the contact section.
+
+- [ ] **Design system**: one blue (`#00529F`) plus one navy derived from it (`#00274C`; `#00182E` only as the dark-theme page background), gold as an accent only, red only for live dots. One card surface (white with a thin border on light sections, navy on dark). Labels are at least 12px and darker, and everything passes WCAG AA.
+- [ ] **Hero**: the giant 16 sits behind the name and is never clipped or covered. The player card is lighter (white with a navy border). The realistic SVG ball is the full stop of "DUAIBES". "Kick off" (or K) rolls it down into the nav, where it becomes the scroll-progress ball. A "Next fixture" strip fills the bottom third.
+- [ ] **Season**: keep the pinned horizontal timeline. The ball passes from stop to stop as each card becomes active, with a one-line commentary caption built from résumé facts. Cards size to their content.
+- [ ] **Highlights**: a larger pitch in a two-column pinned layout, and one card style for all three projects. Each project's dots are its real components, labelled and grouped by layer, with the gold 16 as "me: my role". Dots and the card's chips and bullets highlight each other. Dots glide between formations. Tabs use short names. Each mini-visual sits inside its card, all at one size and tone.
+- [ ] **Squad**: bigger shirt icons, one colour per line, and the hover cards stay. **Contact**: the email sizes with `clamp()` so it never touches the edge.
+- [ ] **Dressing Room**: shirts on pegs (roles) and trophies on a shelf (projects), with About, Skills, and Contact also present. Clicking opens a focus-trapped side panel (native `<dialog>`) that closes with Esc. Shirts flip with F. Deep links like `/?view=room&item=ross-video` work. The view switch uses the View Transitions API, with no reload, and is instant under reduced motion. The room is lazy-loaded, so the Pitch view pays nothing for it.
+- [ ] **Controls**: K kick off, D switch view, 1–5 jump to sections (in either view), F flip, Esc close, ? shortcut list. A Ctrl/Cmd+K command palette lists sections, projects, roles, and links. Every action also has a visible button, and shortcuts appear only as subtle hints.
+- [ ] Verify lint and build; desktop at 1024, 1440, and 1920; mobile; reduced motion; keyboard; Lighthouse 90+. Then commit and push.
+
 ## v3 plan: the theme drives navigation and interaction
 
 Goal: keep the structure, copy, and existing Lenis + GSAP motion, and make the football theme something you navigate and play with. A recruiter must still find experience and projects within 5 seconds, so the nav stays plain-language and nothing blocks the content.

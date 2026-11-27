@@ -12,7 +12,7 @@ export function Contact() {
       aria-labelledby="contact-title"
       className="relative isolate overflow-hidden bg-band px-5 py-24 text-band-ink sm:px-8 sm:py-32 lg:py-40"
     >
-      <div className="pitch-bg absolute inset-0 -z-10 [--pitch-line:rgb(244_241_232/0.07)]" aria-hidden />
+      <div className="pitch-bg absolute inset-0 -z-10 [--pitch-line:rgb(255_255_255/0.07)]" aria-hidden />
 
       <div className="mx-auto max-w-7xl">
         <SectionHeading tone="band" index="05" label="Contact" title="Final whistle" id="contact-title" />
@@ -24,9 +24,9 @@ export function Contact() {
         <a
           data-fade
           href={`mailto:${profile.email}`}
-          className="group mt-12 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.75rem,6.4vw,5.5rem)] font-black uppercase leading-none tracking-[-0.01em] text-band-ink"
+          className="group mt-12 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.5rem,6.2vw,5.5rem)] font-black uppercase leading-none tracking-[-0.01em] text-band-ink [overflow-wrap:anywhere]"
         >
-          <span className="relative">
+          <span className="relative min-w-0">
             {emailUser}
             <wbr />@{emailDomain}
             <span
@@ -83,7 +83,7 @@ export function SiteFooter() {
         <p>
           {profile.name} · {profile.location}
         </p>
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em]">Hala Madrid y nada más</p>
+        <p className="font-mono text-xs uppercase tracking-[0.16em]">Hala Madrid y nada más</p>
         <a href="#top" className="inline-flex min-h-11 items-center hover:text-band-ink">
           Back to top ↑
         </a>

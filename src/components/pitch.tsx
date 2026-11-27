@@ -1,56 +1,64 @@
-import { profile } from "@/content/profile";
+import { profile, projects, type Component, type Project } from "@/content/profile";
 
-/** [x, y] as % of a 105 × 68 m pitch, attacking left → right. */
-type Spot = [number, number];
+type Line = Component["line"];
 
-/**
- * Dot i moves from formation to formation, so each list is ordered to keep
- * paths short. Index 6 is number 16, the central midfielder in all three.
- */
-export const FORMATIONS: { name: string; spots: Spot[] }[] = [
-  {
-    name: "4-3-3",
-    spots: [
-      [5, 50],
-      [22, 14], [19, 37], [19, 63], [22, 86],
-      [40, 27], [36, 50], [40, 73],
-      [62, 17], [68, 50], [62, 83],
-    ],
-  },
-  {
-    name: "4-4-2",
-    spots: [
-      [5, 50],
-      [22, 14], [19, 37], [19, 63], [22, 86],
-      [43, 13], [38, 38], [38, 62],
-      [64, 40], [64, 60], [43, 87],
-    ],
-  },
-  {
-    name: "3-5-2",
-    spots: [
-      [5, 50],
-      [47, 10], [20, 27], [18, 50], [20, 73],
-      [38, 31], [42, 50], [38, 69],
-      [65, 38], [65, 62], [47, 90],
-    ],
-  },
+/** One player on the board: a real component of the project, or "me" (the gold 16). */
+type Slot = { label: string; ref: string; line: Line; planned?: boolean; me?: boolean };
+
+const DEPTH: Record<Line, number> = { keeper: 6, defence: 27, midfield: 50, attack: 73 };
+const LINE_ORDER: Line[] = ["keeper", "defence", "midfield", "attack"];
+
+export const LINE_LEGEND: { line: Line; label: string }[] = [
+  { line: "keeper", label: "Foundation" },
+  { line: "defence", label: "Data & reliability" },
+  { line: "midfield", label: "Core logic" },
+  { line: "attack", label: "Interfaces" },
 ];
 
-export const STAR_INDEX = 6;
+/** Each line's players across the pitch, with me in the middle of midfield. */
+function arrange(project: Project, me: Slot) {
+  return LINE_ORDER.map((line) => {
+    const players: Slot[] = project.lineup.filter((c) => c.line === line);
+    if (line === "midfield") players.splice(Math.floor(players.length / 2), 0, me);
+    return players;
+  });
+}
 
-const LINE = "rgb(255 255 255 / 0.72)";
+/** Outfield count per line, e.g. "4-3-3". */
+export const formationName = (project: Project) =>
+  (["defence", "midfield", "attack"] as Line[])
+    .map((line) => project.lineup.filter((c) => c.line === line).length + (line === "midfield" ? 1 : 0))
+    .join("-");
 
-/** Regulation markings: 16.5 m boxes, 5.5 m boxes, 9.15 m circle and arcs. */
-function PitchLines() {
-  const stripes = Array.from({ length: 10 }, (_, i) => i);
+/**
+ * depth/width (0–100) per slot: depth runs goal → attack, width across the pitch.
+ * Components keep their lineup order so dot i is the same element in every
+ * formation; me is always the last slot.
+ */
+function positions(project: Project) {
+  const me: Slot = { label: `Me: ${project.role}`, ref: "role", line: "midfield", me: true };
+  const lines = arrange(project, me);
+  const place = (slot: Slot) => {
+    const line = lines[LINE_ORDER.indexOf(slot.line)];
+    const k = line.indexOf(slot);
+    return { ...slot, d: DEPTH[slot.line], w: 10 + ((k + 0.5) / line.length) * 80 };
+  };
+  return [...lines.flat().filter((s) => !s.me), me].map(place);
+}
+
+const boards = projects.map(positions);
+const SLOT_COUNT = boards[0].length;
+
+const LINE = "rgb(255 255 255 / 0.7)";
+
+/** Regulation markings on a 105 × 68 m pitch, landscape. */
+function Markings() {
   return (
-    <svg viewBox="-4 -4 113 76" className="absolute inset-0 size-full" aria-hidden>
-      <rect x="-4" y="-4" width="113" height="76" fill="#001c3d" />
-      {stripes.map((i) => (
-        <rect key={i} x={i * 10.5} y="0" width="10.5" height="68" fill={i % 2 ? "#00264f" : "#002b59"} />
+    <>
+      {Array.from({ length: 10 }, (_, i) => (
+        <rect key={i} x={i * 10.5} y="0" width="10.5" height="68" fill={i % 2 ? "rgb(255 255 255 / 0.035)" : "transparent"} />
       ))}
-      <g fill="none" stroke={LINE} strokeWidth="0.35">
+      <g fill="none" stroke={LINE} strokeWidth="0.3">
         <rect x="0" y="0" width="105" height="68" />
         <line x1="52.5" y1="0" x2="52.5" y2="68" />
         <circle cx="52.5" cy="34" r="9.15" />
@@ -67,39 +75,62 @@ function PitchLines() {
         <circle cx="11" cy="34" r="0.4" />
         <circle cx="94" cy="34" r="0.4" />
       </g>
-      <g fill="none" stroke="var(--rm-gold)" strokeWidth="0.45">
-        <rect x="-1.8" y="30.34" width="1.8" height="7.32" />
-        <rect x="105" y="30.34" width="1.8" height="7.32" />
-      </g>
-    </svg>
+    </>
   );
 }
 
-/** Top-down pitch. Dots carry every formation in data-spots for the motion layer. */
-export function Pitch({ className = "" }: { className?: string }) {
+/**
+ * Top-down pitch whose players are the active project's real components.
+ * Every dot carries its position in all three formations as CSS variables, so
+ * switching projects glides each dot (one element, no crossfade) to its new spot.
+ * Landscape on wide screens, portrait (attacking upward) on phones.
+ */
+export function Pitch() {
   return (
-    <div data-pitch className={`relative aspect-[113/76] overflow-hidden rounded-2xl ring-1 ring-white/10 ${className}`}>
-      <PitchLines />
-      <div className="absolute inset-[5.26%_3.54%] [contain:layout]" aria-hidden>
-        {FORMATIONS[0].spots.map(([x, y], i) => {
-          const star = i === STAR_INDEX;
+    <div data-pitch data-active="0" className="pitch relative overflow-hidden rounded-2xl bg-rm-navy ring-1 ring-rm-navy">
+      <svg viewBox="-3 -3 111 74" preserveAspectRatio="none" className="pitch-lines pitch-lines--land absolute inset-0 size-full" aria-hidden>
+        <Markings />
+      </svg>
+      <svg viewBox="-3 -3 74 111" preserveAspectRatio="none" className="pitch-lines pitch-lines--port absolute inset-0 size-full" aria-hidden>
+        <g transform="translate(0 105) rotate(-90)">
+          <Markings />
+        </g>
+      </svg>
+
+      <ul className="pitch-field" aria-label="Lineup: what the project is built from">
+        {Array.from({ length: SLOT_COUNT }, (_, i) => {
+          const vars: Record<string, string> = {};
+          boards.forEach((board, p) => {
+            vars[`--d${p}`] = String(board[i].d);
+            vars[`--w${p}`] = String(board[i].w);
+          });
+          const me = boards[0][i].me;
           return (
-            <span
-              key={i}
-              data-dot
-              data-spots={FORMATIONS.map((f) => f.spots[i].join(",")).join(" ")}
-              className={`pitch-dot absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-display font-black leading-none ${
-                star
-                  ? "z-10 size-[clamp(1.4rem,2.6vw,2rem)] bg-rm-gold text-[clamp(0.7rem,1.2vw,0.95rem)] text-rm-navy shadow-[0_0_0_4px_rgb(254_190_16/0.25)]"
-                  : "size-[clamp(0.7rem,1.3vw,0.95rem)] bg-white shadow-[0_2px_6px_rgb(0_0_0/0.4)] ring-2 ring-rm-blue"
-              }`}
-              style={{ left: `${x}%`, top: `${y}%` }}
-            >
-              {star ? profile.shirtNumber : null}
-            </span>
+            <li key={i} className="pitch-slot" style={vars as React.CSSProperties}>
+              <button
+                type="button"
+                data-dot
+                data-refs={boards.map((b) => b[i].ref).join("|")}
+                className={`pitch-dot ${me ? "pitch-dot--me" : ""}`}
+              >
+                <span className="pitch-dot__mark" aria-hidden>
+                  {me ? profile.shirtNumber : null}
+                </span>
+                {boards.map((board, p) => (
+                  <span
+                    key={p}
+                    data-p={p}
+                    className={`pitch-dot__label pitch-dot__label--${board[i].line} ${board[i].planned ? "is-planned" : ""}`}
+                  >
+                    {board[i].label}
+                    {board[i].planned ? <span className="sr-only"> (planned)</span> : null}
+                  </span>
+                ))}
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }

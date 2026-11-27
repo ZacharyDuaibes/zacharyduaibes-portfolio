@@ -48,12 +48,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#001630" },
+    { media: "(prefers-color-scheme: dark)", color: "#00182e" },
   ],
 };
 
-// Runs before first paint: applies the saved/system theme and flags motion support.
-const bootScript = `(function(){try{var c=document.documentElement.classList;var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)c.add('dark');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('js-motion');}catch(e){}})();`;
+// Runs before first paint: applies the saved/system theme, flags motion support and
+// opens the Dressing Room for ?view=room deep links (the page itself is static).
+const bootScript = `(function(){try{var c=document.documentElement.classList;var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)c.add('dark');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('js-motion');if(new URLSearchParams(location.search).get('view')==='room')document.documentElement.dataset.view='room';}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",

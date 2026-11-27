@@ -21,7 +21,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={buttonRef}
         type="button"
@@ -29,7 +29,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
         aria-controls={id}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-gold active:scale-95"
+        className="grid size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-200 hover:border-gold active:scale-95"
       >
         <span className="relative block h-3 w-4" aria-hidden>
           <span
@@ -44,7 +44,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
       <div
         id={id}
         hidden={!open}
-        className="absolute inset-x-0 top-16 border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(10_26_63/0.35)]"
+        className="absolute inset-x-0 top-16 border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(0_39_76/0.35)]"
       >
         <ul className="flex flex-col">
           {links.map((link, i) => (
