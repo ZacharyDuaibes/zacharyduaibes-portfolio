@@ -8,10 +8,11 @@ type Props = {
 
 export function SectionHeading({ index, label, title, tone = "default", id }: Props) {
   const muted = tone === "band" ? "text-band-muted" : "text-muted";
+  const accent = tone === "band" ? "text-gold" : "text-gold-ink";
   return (
     <div data-fade className="flex flex-col gap-4">
       <p className={`flex items-center gap-3 font-mono text-xs uppercase tracking-[0.24em] ${muted}`}>
-        <span className="font-display text-2xl font-extrabold leading-none tracking-normal text-gold">
+        <span className={`font-display text-2xl font-extrabold leading-none tracking-normal ${accent}`}>
           {index}
         </span>
         <span className="h-px w-8 bg-current opacity-50" aria-hidden />

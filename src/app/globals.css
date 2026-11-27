@@ -11,12 +11,13 @@
   --line: rgb(10 26 63 / 0.12);
   --line-strong: rgb(10 26 63 / 0.22);
   --gold: #c9a23a;
-  --gold-ink: #7a5c0e;
+  --gold-ink: #8a6914;
   --band: #0a1a3f;
   --band-ink: #f4f1e8;
   --band-muted: #b6bfd3;
   --band-line: rgb(244 241 232 / 0.14);
   --pitch-line: rgb(10 26 63 / 0.07);
+  --scrub-start: #626c86;
   color-scheme: light;
 }
 
@@ -35,6 +36,7 @@
   --band-muted: #9aa5bd;
   --band-line: rgb(244 241 232 / 0.12);
   --pitch-line: rgb(244 241 232 / 0.06);
+  --scrub-start: #7a849c;
   color-scheme: dark;
 }
 
@@ -270,14 +272,10 @@ html.lenis body {
   }
 }
 
-/* Words in the About paragraph start dim once motion JS is running; it scrubs them to full ink. */
+/* About paragraph: words start in the muted tone once motion JS runs and are
+   scrubbed to full ink (--lit 0 → 1). Both ends pass AA contrast. */
 .motion-ready .scrub-word {
-  opacity: 0.2;
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--gold);
+  color: color-mix(in oklab, var(--ink) calc(var(--lit, 0) * 100%), var(--scrub-start));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -294,6 +292,6 @@ html.lenis body {
     animation: none;
   }
   .motion-ready .scrub-word {
-    opacity: 1;
+    color: inherit;
   }
 }

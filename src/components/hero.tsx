@@ -21,14 +21,27 @@ export function Hero() {
         aria-hidden
       />
 
-      {/* Jersey-number accent: Class of 2028 */}
-      <div
+      {/* Jersey-number accent: Class of 2028. SVG text keeps it out of LCP. */}
+      <svg
         data-hero-numeral
         aria-hidden
-        className="text-outline pointer-events-none absolute -right-[4vw] top-[8vh] -z-10 select-none font-display text-[clamp(16rem,48vw,46rem)] font-black leading-none opacity-60 dark:opacity-50"
+        viewBox="0 0 100 80"
+        className="pointer-events-none absolute -right-[6vw] top-[9vh] -z-10 w-[min(92vw,58rem)] select-none opacity-70 dark:opacity-55"
       >
-        {profile.education.gradYear}
-      </div>
+        <text
+          x="50"
+          y="72"
+          textAnchor="middle"
+          className="font-display"
+          fontSize="92"
+          fontWeight="900"
+          fill="none"
+          stroke="var(--gold)"
+          strokeWidth="0.22"
+        >
+          {profile.education.gradYear}
+        </text>
+      </svg>
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between gap-12">
         <div

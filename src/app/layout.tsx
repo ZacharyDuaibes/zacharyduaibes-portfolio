@@ -6,7 +6,6 @@ import "./globals.css";
 const display = Big_Shoulders({
   variable: "--font-big-shoulders",
   subsets: ["latin"],
-  weight: ["600", "800", "900"],
   display: "swap",
 });
 
@@ -19,8 +18,8 @@ const sans = Instrument_Sans({
 const mono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 const title = "Zachary Duaibes — Backend, Infrastructure & ML Engineer";
