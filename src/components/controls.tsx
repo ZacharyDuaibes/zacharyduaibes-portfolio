@@ -41,6 +41,14 @@ export function Controls() {
         open("palette");
         return;
       }
+      if (e.key === "Escape") {
+        const dialogs = document.querySelectorAll<HTMLDialogElement>("dialog[open]");
+        if (dialogs.length) {
+          e.preventDefault();
+          dialogs.forEach((d) => d.close());
+        }
+        return;
+      }
       if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || isTyping(e.target)) return;
       if (document.querySelector("dialog[open]")) {
         if (e.key.toLowerCase() === "f") window.dispatchEvent(new Event(EVENTS.flip));

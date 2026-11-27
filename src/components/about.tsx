@@ -1,16 +1,14 @@
 import { profile } from "@/content/profile";
+import { PlayerCard } from "./player-card";
 import { SectionHeading } from "./section-heading";
 
 const intro =
-  "I'm a fourth-year Computer Science student at Carleton with an AI/ML concentration. I like the parts of software most people never see: transport layers, storage, and the infrastructure that keeps everything else running. I care about systems that behave the same way every time.";
+  "I'm a fourth-year Computer Science co-op student at Carleton with an AI/ML concentration. I like the parts of software most people never see: transport layers, storage, and the infrastructure that keeps everything else running. I care about systems that behave the same way every time.";
 
 const facts = [
-  { label: "School", value: profile.education.school },
-  { label: "Degree", value: profile.education.degree },
-  { label: "Concentration", value: profile.education.concentration },
   { label: "GPA", value: profile.education.gpa },
-  { label: "Standing", value: `${profile.education.standing} · Co-op` },
-  { label: "Season", value: profile.education.period },
+  { label: "Graduating", value: profile.education.period.split("–")[1].trim() },
+  { label: "Degree", value: "Honours BSc" },
 ];
 
 export function About() {
@@ -22,7 +20,7 @@ export function About() {
       className="relative px-5 py-24 sm:px-8 sm:py-32 lg:py-40"
     >
       <div className="mx-auto max-w-7xl">
-        <SectionHeading index="01" label="About" title="Off the ball" id="about-title" />
+        <SectionHeading title="Off the ball" subtitle="About" id="about-title" />
 
         <div className="mt-12 grid gap-16 lg:mt-20 lg:grid-cols-12 lg:gap-12">
           <p
@@ -37,8 +35,12 @@ export function About() {
             ))}
           </p>
 
-          <div className="flex flex-col gap-10 lg:col-span-4">
-            <dl data-fade className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6">
+          <div className="flex flex-col gap-8 lg:col-span-4">
+            <div data-fade>
+              <PlayerCard />
+            </div>
+
+            <dl data-fade className="grid grid-cols-3 gap-x-6 border-t border-line pt-6">
               {facts.map((fact) => (
                 <div key={fact.label}>
                   <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
