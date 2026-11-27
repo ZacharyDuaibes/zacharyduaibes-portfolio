@@ -127,7 +127,7 @@ export function Season() {
           <div className="flex items-center gap-3 text-band-ink">
             <span className="live-dot size-2 shrink-0 rounded-full bg-rm-red" />
             <span className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-gold">Commentary</span>
-            <p data-commentary className="truncate text-base">
+            <p data-caption className="truncate text-base">
               {experience[0].commentary}
             </p>
           </div>

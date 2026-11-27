@@ -97,7 +97,7 @@ export function HeroBall({ children }: { children: React.ReactNode }) {
       ref={ref}
       data-hero-ball
       onClick={() => void kick()}
-      className="hero-ball relative inline-block size-[0.2em] shrink-0 cursor-pointer will-change-transform"
+      className="hero-ball relative inline-block size-[0.22em] shrink-0 cursor-pointer will-change-transform"
       aria-hidden
     >
       {children}

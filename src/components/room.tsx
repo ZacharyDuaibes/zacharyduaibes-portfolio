@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { experience, nextFixture, profile, projects, skills, type Project, type Role } from "@/content/profile";
-import { EVENTS, markRoomRendered, setUrl } from "@/lib/view";
+import { EVENTS, markRoomRendered, setUrl, trapTab } from "@/lib/view";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { ProjectCardBody } from "./project-card-body";
 import { SectionHeading } from "./section-heading";
@@ -68,7 +68,9 @@ function Trophy({ tone }: { tone: "gold" | "silver" | "outline" }) {
       <path d="M45 70 H55 V86 H45 Z" fill={fill === "transparent" ? "#fff" : fill} stroke={stroke} strokeWidth="2.5" />
       <rect x="30" y="86" width="40" height="10" rx="2" fill="#00274c" />
       <rect x="24" y="96" width="52" height="16" rx="2" fill="#00529f" />
-      {tone === "gold" ? <path d="M44 28 L50 22 L56 28 M50 22 V48" fill="none" stroke="#00274c" strokeWidth="2.5" strokeLinecap="round" /> : null}
+      {tone === "gold" ? (
+        <path d="M50 24 L53.5 32.5 L62.5 33 L55.5 38.8 L57.8 47.5 L50 42.7 L42.2 47.5 L44.5 38.8 L37.5 33 L46.5 32.5 Z" fill="#00274c" />
+      ) : null}
     </svg>
   );
 }
@@ -115,6 +117,7 @@ export function Room() {
     const el = dialog.current;
     if (!el || !item || el.open) return;
     el.showModal();
+    el.querySelector<HTMLElement>("[data-panel-close]")?.focus();
     window.dispatchEvent(new Event(EVENTS.scrollLock));
   }, [item]);
 
@@ -285,6 +288,7 @@ export function Room() {
         ref={dialog}
         data-lenis-prevent
         aria-labelledby="room-panel-title"
+        onKeyDown={(e) => trapTab(e, dialog.current)}
         className="room-panel overlay-dialog bg-bg text-ink"
       >
         {item ? (
@@ -300,7 +304,13 @@ export function Room() {
                 <button type="button" onClick={() => step(1)} className="panel-btn" aria-label="Next">
                   ›
                 </button>
-                <button type="button" onClick={() => dialog.current?.close()} className="panel-btn" aria-label="Close panel">
+                <button
+                  type="button"
+                  data-panel-close
+                  onClick={() => dialog.current?.close()}
+                  className="panel-btn"
+                  aria-label="Close panel (Esc)"
+                >
                   <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
                     <path d="M6 6l12 12M18 6 6 18" />
                   </svg>

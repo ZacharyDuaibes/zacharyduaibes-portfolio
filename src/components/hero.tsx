@@ -63,7 +63,7 @@ export function Hero() {
                 <span className="reveal-line" style={{ "--i": 1 } as React.CSSProperties}>
                   <span className="flex items-end gap-[0.04em] whitespace-nowrap text-[clamp(4.25rem,24vw,15rem)] leading-[0.8] tracking-[-0.02em] lg:text-[min(15vw,15rem)]">
                     {profile.lastName}
-                    <span className="mb-[0.05em] flex">
+                    <span className="mb-[0.05em] inline-flex">
                       <HeroBall>
                         <SoccerBall id="hero" className="size-full drop-shadow-[0_6px_6px_rgb(0_39_76/0.3)]" />
                       </HeroBall>

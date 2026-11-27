@@ -48,12 +48,14 @@ export function sectionTarget(key: string): HTMLElement | null {
 
 export function scrollToTarget(target: HTMLElement | number, opts: { immediate?: boolean } = {}) {
   const immediate = opts.immediate || reducedMotion();
+  // Lenis honours scroll-margin-top itself; the native fallback applies it here.
   const lenis = window.__lenis;
   if (lenis) {
-    lenis.scrollTo(target, { offset: typeof target === "number" ? 0 : -64, immediate, duration: 1.1, force: true });
+    lenis.scrollTo(target, { immediate, duration: 1.1, force: true });
     return;
   }
-  const y = typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY - 64;
+  const margin = typeof target === "number" ? 0 : parseFloat(getComputedStyle(target).scrollMarginTop) || 64;
+  const y = typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY - margin;
   window.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" });
 }
 
@@ -142,4 +144,22 @@ export function goToItem(kind: "role" | "project", index: number, id: string) {
   window.dispatchEvent(
     new CustomEvent(kind === "role" ? EVENTS.seasonGoto : EVENTS.highlightsGoto, { detail: index })
   );
+}
+
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+/** Keeps Tab cycling inside an open modal instead of escaping to the browser UI. */
+export function trapTab(e: KeyboardEvent | React.KeyboardEvent, container: HTMLElement | null) {
+  if (e.key !== "Tab" || !container) return;
+  const items = [...container.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
 }

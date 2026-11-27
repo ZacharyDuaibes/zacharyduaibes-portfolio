@@ -143,7 +143,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
       {
         motion: "(prefers-reduced-motion: no-preference)",
         reduce: "(prefers-reduced-motion: reduce)",
-        wide: "(min-width: 1024px) and (min-height: 720px)",
+        wide: "(min-width: 1024px) and (min-height: 800px)",
       },
       (ctx) => {
         const { motion, reduce, wide } = ctx.conditions as Record<string, boolean>;
@@ -237,7 +237,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         const pin = $("[data-season-pin]");
         const track = $("[data-season-track]");
         const stops = $$("[data-stop]");
-        const caption = $("[data-commentary]");
+        const caption = $("[data-caption]");
         const markStops = (reached: number, active: number) =>
           stops.forEach((stop, i) => {
             stop.dataset.reached = String(i <= reached);

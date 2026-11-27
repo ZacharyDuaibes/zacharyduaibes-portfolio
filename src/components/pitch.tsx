@@ -41,7 +41,9 @@ function positions(project: Project) {
   const place = (slot: Slot) => {
     const line = lines[LINE_ORDER.indexOf(slot.line)];
     const k = line.indexOf(slot);
-    return { ...slot, d: DEPTH[slot.line], w: 10 + ((k + 0.5) / line.length) * 80 };
+    // Back fours (and wider) stagger slightly so neighbouring labels never collide.
+    const zigzag = line.length >= 4 ? (k % 2 ? 4 : -4) : 0;
+    return { ...slot, d: DEPTH[slot.line] + zigzag, w: 8 + ((k + 0.5) / line.length) * 84 };
   };
   return [...lines.flat().filter((s) => !s.me), me].map(place);
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { experience, profile, projects, sections } from "@/content/profile";
-import { EVENTS, getView, goToItem, jumpToSection, setView, toggleView } from "@/lib/view";
+import { EVENTS, getView, goToItem, jumpToSection, setView, toggleView, trapTab } from "@/lib/view";
 
 type Mode = "palette" | "shortcuts" | null;
 
@@ -143,6 +143,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
       ref={ref}
       aria-label="Command palette"
       data-lenis-prevent
+      onKeyDown={(e) => trapTab(e, ref.current)}
       className="overlay-dialog palette m-auto mt-[12vh] w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-card p-0 text-ink shadow-[0_40px_80px_-30px_rgb(0_39_76/0.6)]"
     >
       <div className="flex items-center gap-3 border-b border-line px-4">
@@ -210,6 +211,7 @@ function Shortcuts({ open, onClose }: { open: boolean; onClose: () => void }) {
       ref={ref}
       aria-labelledby="shortcuts-title"
       data-lenis-prevent
+      onKeyDown={(e) => trapTab(e, ref.current)}
       className="overlay-dialog m-auto w-[min(30rem,calc(100vw-2rem))] rounded-2xl border border-line bg-card p-6 text-ink shadow-[0_40px_80px_-30px_rgb(0_39_76/0.6)]"
     >
       <div className="flex items-start justify-between gap-4">

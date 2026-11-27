@@ -278,6 +278,7 @@ html.lenis body {
 .season-card {
   position: relative;
   padding-left: 2rem;
+  scroll-margin-top: 5rem;
 }
 .season-card::before {
   content: "";
