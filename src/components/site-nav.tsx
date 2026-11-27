@@ -6,8 +6,8 @@ import { ThemeToggle } from "./theme-toggle";
 
 export const navLinks = [
   { href: "#about", label: "About" },
-  { href: "#season", label: "Season" },
-  { href: "#highlights", label: "Highlights" },
+  { href: "#season", label: "Experience" },
+  { href: "#highlights", label: "Projects" },
   { href: "#squad", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];
@@ -30,8 +30,15 @@ export function SiteNav() {
             <span className="grid size-10 place-items-center rounded-full border-2 border-heading font-display text-lg font-extrabold leading-none tracking-tight text-heading transition-colors duration-200 group-hover:border-gold">
               ZD
             </span>
-            <span className="hidden font-mono text-xs uppercase tracking-[0.2em] text-muted sm:block">
+            <span className="hidden items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-muted sm:flex">
               No. {profile.shirtNumber}
+              <span
+                data-match-clock
+                className="match-clock min-w-[3.25rem] rounded-full border border-line px-2 py-0.5 text-center tabular-nums tracking-[0.08em] text-heading"
+                aria-hidden
+              >
+                0&apos;
+              </span>
             </span>
           </a>
 
@@ -40,7 +47,8 @@ export function SiteNav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="relative rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-heading after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  data-nav-link={link.href.slice(1)}
+                  className="nav-link relative rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-heading after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
                   {link.label}
                 </a>

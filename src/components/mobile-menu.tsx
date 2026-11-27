@@ -51,6 +51,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
             <li key={link.href}>
               <a
                 href={link.href}
+                data-nav-link={link.href.slice(1)}
                 onClick={() => setOpen(false)}
                 className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-extrabold uppercase tracking-tight"
               >
