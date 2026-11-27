@@ -167,5 +167,7 @@ Layouts checked at 390×844 and 1440×900, in light and dark, with reduced motio
 - [ ] **Résumé PDF**: the site shows graduation as Sep 2023 – Dec 2027, but `public/Zachary_Duaibes_Resume.pdf` still says Apr 2028. Replace the PDF with an updated copy.
 - [ ] **Player-card stats**: the brief mentioned "4 internships/roles", but the résumé lists 3 internships and 5 roles, so the card shows 3 and 5 (computed from `experience`).
 - [ ] **Dashboard mockup data**: the Stock Decision Engine visual uses clearly labelled sample data, not real holdings.
+- [ ] **Project roles (gold 16 dot)**: "Built it", "Building it", and "Built the fleet dashboard" are worded from the résumé bullets. Confirm or adjust them in `projects[].role`.
+- [ ] **Pitch lineups**: each project's dots (`projects[].lineup`) use only stack items and bullet facts from the résumé. Reorder or relabel them freely; formations are computed from the line counts.
 - [ ] Optional: a headshot or project screenshots. None were provided, so the site uses only type and SVG.
 - [ ] Known build notice: Next can't compute fallback metrics for Big Shoulders. This is harmless; CLS is 0.
