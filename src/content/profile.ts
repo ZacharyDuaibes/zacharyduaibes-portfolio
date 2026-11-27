@@ -16,6 +16,8 @@ export const profile = {
   // TODO: replace with the production domain once the site is deployed.
   siteUrl: "https://zacharyduaibes.vercel.app",
   shirtNumber: "16",
+  position: "Backend / Infra / ML",
+  club: "Carleton CS",
   education: {
     school: "Carleton University",
     degree: "Honours BSc Computer Science",
@@ -116,6 +118,8 @@ export type Project = {
   points: string[];
   href: string;
   badge?: string;
+  /** Qualitative "match rating" strip: résumé facts only, no invented scores. */
+  rating: { label: string; value: string }[];
 };
 
 export const projects: Project[] = [
@@ -129,6 +133,11 @@ export const projects: Project[] = [
       "Stores command history in SQLite and moves Groq requests to background jobs, with 77 pytest tests in macOS and Linux CI.",
     ],
     href: "https://github.com/ZacharyDuaibes/ai-terminal-assistant",
+    rating: [
+      { label: "Focus", value: "Developer tooling" },
+      { label: "Testing", value: "77 tests in CI" },
+      { label: "Platforms", value: "macOS + Linux" },
+    ],
   },
   {
     name: "Stock Decision Engine",
@@ -141,6 +150,11 @@ export const projects: Project[] = [
       "Simulates simultaneous price shocks, showing changes in position weights and each holding's contribution to portfolio gains or losses.",
     ],
     href: "https://github.com/ZacharyDuaibes/Stock-Decision-Engine",
+    rating: [
+      { label: "Stage", value: "In progress" },
+      { label: "Focus", value: "Price-shock simulation" },
+      { label: "Roadmap", value: "API + data services" },
+    ],
   },
   {
     name: "Polaris",
@@ -154,6 +168,11 @@ export const projects: Project[] = [
     // TODO: the résumé links the `fix/local-auth-sim-map` branch; confirm whether the repo root is the right target.
     href: "https://github.com/ZacharyDuaibes/Polaris",
     badge: "Top 3 · McGill AeroHacks",
+    rating: [
+      { label: "Result", value: "Top 3 · AeroHacks" },
+      { label: "Scale", value: "150+ drones" },
+      { label: "Integrations", value: "4 APIs" },
+    ],
   },
 ];
 
@@ -174,4 +193,15 @@ export const skills: { group: string; items: string[] }[] = [
     group: "Tools & Platforms",
     items: ["Git", "GitHub", "Linux", "Docker", "Vercel", "Apache", "Cursor"],
   },
+];
+
+const internships = experience.filter((role) => /intern/i.test(role.title)).length;
+
+// Player-card stats, all taken from the résumé.
+// TODO: the brief mentioned "4 internships/roles"; the résumé lists 3 internships and 5 roles, so the card shows those.
+export const playerStats = [
+  { label: "GPA", value: profile.education.gpa.split("/")[0] },
+  { label: "Internships", value: String(internships) },
+  { label: "Roles", value: String(experience.length) },
+  { label: "AeroHacks", value: "Top 3" },
 ];

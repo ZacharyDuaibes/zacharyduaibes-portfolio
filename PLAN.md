@@ -3,6 +3,20 @@
 Single source of truth for content: `Zachary_Duaibes_Resume.pdf` (copied to `public/` for download).
 Anything the resume doesn't cover is marked `TODO` in code instead of being invented.
 
+## v3 plan: the theme drives navigation and interaction
+
+Goal: keep the structure, copy, and existing Lenis + GSAP motion, and make the football theme something you navigate and play with. A recruiter must still find experience and projects within 5 seconds, so the nav stays plain-language and nothing blocks the content.
+
+Already done in v2: the Real Madrid palette tokens, the realistic rolling ball, and the content fixes (Dec 2027, Stock Decision Engine and its planned stack).
+
+- [ ] **Hero, player identity**: Mkhitaryan-style type with a small first name, a giant "DUAIBES", and a huge outlined 16. A shirt that flips from front to back ("DUAIBES 16") on hover, focus, click, and scroll. An F1-style player card shows the name, 16, position "Backend / Infra / ML", club "Carleton CS", and résumé-only stats (GPA 3.90, internships, Top 3 McGill AeroHacks).
+- [ ] **Kickoff ritual**: a small "Kick off" prompt after load. Pressing Space, Enter, or K, or clicking, kicks the ball into the player card and flips the shirt. It's skippable (Skip button, Escape, or just scrolling), shows once per session (sessionStorage), never appears with reduced motion, and never covers the content.
+- [ ] **Match clock nav**: scrollspy marks the current section (`aria-current`), and a match minute (0'–90') next to "No. 16" tracks page progress.
+- [ ] **Career path**: Season cards become club stops on a path. On desktop the path runs through the horizontal track and the ball dribbles along it. Each stop lights up as it's reached, and each card has a mini kit (home, away, or third) carrying the matchday number. On mobile it's a vertical timeline with nodes.
+- [ ] **Projects on the pitch**: an accurate top-down SVG pitch with thin white and gold lines on striped navy. A pinned scroll moves the player dots between 4-3-3, 4-4-2, and 3-5-2, with a gold 16 dot for me, while the project card swaps in. Cards keep the outlined number, kit tag, title, pitch, bullets, chips, and GitHub link, plus their visual and a qualitative "match rating" strip. Formation tabs (01/02/03) jump between projects from the keyboard. On mobile and with reduced motion, there's a small static pitch header above stacked cards and no pinning.
+- [ ] **Squad lineup**: skills as a lineup with shirt-number badges and hover cards listing where each skill appears on the résumé, derived from the role and project stacks.
+- [ ] Reduced motion, keyboard, and Lighthouse checks; build and lint; desktop and mobile screenshots; commit and push.
+
 ## Design concept: "Matchday at the Bernabéu"
 
 A bold, editorial portfolio that reads like a club's season programme, without any club marks.
