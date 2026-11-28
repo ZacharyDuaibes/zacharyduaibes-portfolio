@@ -44,8 +44,6 @@ export type Role = {
   stack: string[];
   points: string[];
   href?: string;
-  /** One-line match commentary for the pass-the-ball moment. Résumé facts only. */
-  commentary: string;
 };
 
 // Chronological order — the timeline reads as a "season".
@@ -53,7 +51,6 @@ export const experience: Role[] = [
   {
     id: "government-of-canada",
     short: "Gov. of Canada",
-    commentary: "Kick-off in Toronto: Duaibes opens at the Government of Canada and cuts document conversion time by 99%.",
     org: "Government of Canada",
     title: "Research Analyst Intern",
     team: "Data Automation & Analytics",
@@ -61,15 +58,14 @@ export const experience: Role[] = [
     location: "Toronto, ON",
     stack: ["HTML", "Power BI", "DAX"],
     points: [
-      "Automated document conversion using HTML processing in place of Word macros, cutting conversion time by 99%.",
-      "Built self-updating Power BI dashboards using DAX, delivering automated reporting for 15+ employees.",
-      "Prepared handoff documentation with a user guide for staff and inline code comments to guide future changes.",
+      "Replaced Word macros with HTML processing, cutting document conversion time by 99%.",
+      "Automated Power BI reporting for 15+ employees.",
+      "Wrote a staff guide and documented the code for handoff.",
     ],
   },
   {
     id: "ribbon",
     short: "Ribbon",
-    commentary: "Duaibes plays it into Ribbon Communications: 50+ KVM machines archived, 20+ TB of storage freed.",
     org: "Ribbon Communications",
     title: "Linux Systems Engineer Intern",
     team: "Cloud & Infrastructure Engineering",
@@ -77,15 +73,14 @@ export const experience: Role[] = [
     location: "Ottawa, ON",
     stack: ["Python", "Flask", "React", "MongoDB", "KVM"],
     points: [
-      "Built a full-stack Flask/React self-service platform for archiving and restoring 50+ KVM virtual machines that engineers use to reproduce customer issues.",
-      "Automated on-demand VM storage offloading with Python, SFTP, and rsync, freeing up 20+ TB of storage.",
-      "Standardized VM archive naming so 10+ engineers could locate them easily.",
+      "Built a self-service platform to archive and restore 50+ KVM VMs for debugging.",
+      "Automated VM offloading with Python and rsync, freeing 20+ TB.",
+      "Standardized archive names for 10+ engineers.",
     ],
   },
   {
     id: "zmwebdevs",
     short: "ZMWebdevs",
-    commentary: "A one-two with ZMWebdevs: co-founded, and client sites live with 5000+ views.",
     org: "ZMWebdevs",
     title: "Co-Founder & Web Consultant",
     // TODO: add the start month — the résumé only lists "2026 – Present".
@@ -93,15 +88,14 @@ export const experience: Role[] = [
     location: "Remote",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     points: [
-      "Built and launched client websites that generated 5000+ views and a reported 30% increase in leads after launch.",
-      "Led discussions with business owners to define scope, set priorities, and refine deliverables using client feedback.",
+      "Launched sites with 5,000+ views and a reported 30% lift in leads.",
+      "Set project priorities with clients and refined sites from feedback.",
     ],
     href: "https://zmwebdevs.vercel.app/",
   },
   {
     id: "ross-video",
     short: "Ross Video",
-    commentary: "Duaibes plays it into Ross Video: language packs land in the Catena Go SDK over REST and gRPC.",
     org: "Ross Video",
     title: "Software Engineer Intern",
     team: "R&D Operations Group",
@@ -109,15 +103,14 @@ export const experience: Role[] = [
     location: "Ottawa, ON",
     stack: ["Go", "REST", "gRPC", "Protocol Buffers"],
     points: [
-      "Added language-pack support to the Catena Go SDK, a distributed control system for broadcast devices, through 4 REST and 2 gRPC operations.",
-      "Made Catena's REST and gRPC transport layers compliant with SMPTE ST 2138 by standardizing 17 Go status codes so errors are handled the same way across services.",
-      "Hardened REST request parsing for empty, chunked, and unreadable bodies, and added 3 regression tests.",
+      "Added Catena language packs through 4 REST and 2 gRPC operations.",
+      "Standardized 17 status codes to meet SMPTE ST 2138.",
+      "Hardened REST body parsing and added 3 regression tests.",
     ],
   },
   {
     id: "carleton-ta",
     short: "Carleton TA",
-    commentary: "Back at Carleton: Duaibes runs C++ tutorials for 70 students in COMP 2404.",
     org: "Carleton University",
     title: "Teaching Assistant",
     team: "COMP 2404",
@@ -125,7 +118,8 @@ export const experience: Role[] = [
     location: "Ottawa, ON",
     stack: ["C++"],
     points: [
-      "Lead C++ tutorials for 70 students across 2 tutorial sections, hold office hours, and grade coursework.",
+      "Lead C++ tutorials for 70 students across 2 sections.",
+      "Hold office hours and grade coursework.",
     ],
   },
 ];
@@ -135,7 +129,7 @@ export type Component = {
   label: string;
   /** keeper = foundation, defence = data & reliability, midfield = core logic, attack = interfaces. */
   line: "keeper" | "defence" | "midfield" | "attack";
-  /** What it highlights in the card: "chip:<tech>", "bullet:<index>" or "tagline". */
+  /** What it highlights in the card: "chip:<tech>", "bullet:<index>", "stat:<label>", or "tagline". */
   ref: string;
   planned?: boolean;
 };
@@ -154,7 +148,7 @@ export type Project = {
   badge?: string;
   /** Qualitative "match rating" strip: résumé facts only, no invented scores. */
   rating: { label: string; value: string }[];
-  /** The gold 16 dot: my part in it, in résumé terms. */
+  /** The role highlighted by the gold 16 dot. */
   role: string;
   lineup: Component[];
 };
@@ -168,8 +162,8 @@ export const projects: Project[] = [
       { label: "Python", line: "keeper", ref: "chip:Python" },
       { label: "SQLite", line: "defence", ref: "chip:SQLite" },
       { label: "Background jobs", line: "defence", ref: "bullet:1" },
-      { label: "77 pytest tests", line: "defence", ref: "bullet:1" },
-      { label: "macOS + Linux CI", line: "defence", ref: "bullet:1" },
+      { label: "77 pytest tests", line: "defence", ref: "stat:Testing" },
+      { label: "macOS + Linux CI", line: "defence", ref: "stat:Platforms" },
       { label: "Groq API", line: "midfield", ref: "chip:Groq API" },
       { label: "Explain", line: "midfield", ref: "bullet:0" },
       { label: "Ranking", line: "midfield", ref: "bullet:0" },
@@ -177,18 +171,18 @@ export const projects: Project[] = [
       { label: "CLI", line: "attack", ref: "tagline" },
     ],
     name: "AI Terminal Assistant",
-    tagline: "A zsh plugin and CLI that explains commands and ranks autocomplete.",
+    tagline: "Command assistance inside the terminal.",
     date: "Sep 2026",
     stack: ["Python", "zsh", "SQLite", "Groq API"],
     points: [
-      "Uses Groq to explain commands and ranks inline autocomplete suggestions from 3 history sources.",
-      "Stores command history in SQLite and moves Groq requests to background jobs, with 77 pytest tests in macOS and Linux CI.",
+      "Explains shell commands and ranks autocomplete from 3 history sources.",
+      "Runs model requests in background jobs.",
     ],
     href: "https://github.com/ZacharyDuaibes/ai-terminal-assistant",
     rating: [
       { label: "Focus", value: "Developer tooling" },
-      { label: "Testing", value: "77 tests in CI" },
-      { label: "Platforms", value: "macOS + Linux" },
+      { label: "Testing", value: "77 pytest tests" },
+      { label: "Platforms", value: "macOS + Linux CI" },
     ],
   },
   {
@@ -202,19 +196,19 @@ export const projects: Project[] = [
       { label: "Redis", line: "defence", ref: "chip:Redis", planned: true },
       { label: "Docker", line: "defence", ref: "chip:Docker", planned: true },
       { label: "Weight ranking", line: "midfield", ref: "bullet:0" },
-      { label: "Shock simulation", line: "midfield", ref: "bullet:1" },
+      { label: "Shock simulation", line: "midfield", ref: "stat:Focus" },
       { label: "CLI", line: "attack", ref: "tagline" },
       { label: "FastAPI", line: "attack", ref: "chip:FastAPI", planned: true },
       { label: "Go/gRPC", line: "attack", ref: "chip:Go/gRPC", planned: true },
     ],
     name: "Stock Decision Engine",
-    tagline: "A Python CLI for reasoning about portfolio weights and price shocks.",
+    tagline: "Portfolio analysis from the command line.",
     date: "In progress",
     stack: ["Python"],
     planned: ["FastAPI", "PostgreSQL", "Redis", "Docker", "Go/gRPC"],
     points: [
-      "Imports CSV holdings, merges duplicate tickers, and ranks positions by portfolio weight.",
-      "Simulates simultaneous price shocks, showing changes in position weights and each holding's contribution to portfolio gains or losses.",
+      "Imports CSV holdings, merges duplicate tickers, and ranks positions by weight.",
+      "Shows how each holding contributes to gains or losses across a scenario.",
     ],
     href: "https://github.com/ZacharyDuaibes/Stock-Decision-Engine",
     rating: [
@@ -234,24 +228,24 @@ export const projects: Project[] = [
       { label: "Solana fees", line: "defence", ref: "bullet:0" },
       { label: "Routing", line: "midfield", ref: "bullet:0" },
       { label: "Charging nodes", line: "midfield", ref: "bullet:0" },
-      { label: "4 APIs", line: "midfield", ref: "bullet:1" },
+      { label: "4 APIs", line: "midfield", ref: "stat:Integrations" },
       { label: "React dashboard", line: "attack", ref: "chip:React" },
-      { label: "150+ drones", line: "attack", ref: "bullet:1" },
-      { label: "Live demo", line: "attack", ref: "tagline" },
+      { label: "150+ drones", line: "attack", ref: "stat:Scale" },
+      { label: "Live demo", line: "attack", ref: "bullet:1" },
     ],
     name: "Polaris",
-    tagline: "Shared “AWS for drone fleets” infrastructure, pitched and demoed live.",
+    tagline: "Shared infrastructure for commercial drone fleets.",
     date: "Mar 2026",
     stack: ["React", "TypeScript", "Express.js", "MongoDB"],
     points: [
-      "Multi-company routing, a charging-node marketplace, and simulated Solana usage fees, tying the AeroPitch business case to a live product demo.",
-      "Built a fleet dashboard with 4 API integrations, tracking 150+ drones.",
+      "Supports multi-company routing, a charging marketplace, and simulated Solana fees.",
+      "Presented the AeroPitch business case in a live demo.",
     ],
     // TODO: the résumé links the `fix/local-auth-sim-map` branch; confirm whether the repo root is the right target.
     href: "https://github.com/ZacharyDuaibes/Polaris",
     badge: "Top 3 · McGill AeroHacks",
     rating: [
-      { label: "Result", value: "Top 3 · AeroHacks" },
+      { label: "Result", value: "Top 3 · McGill AeroHacks" },
       { label: "Scale", value: "150+ drones" },
       { label: "Integrations", value: "4 APIs" },
     ],
@@ -280,25 +274,20 @@ export const skills: { group: string; items: string[] }[] = [
 const internships = experience.filter((role) => /intern/i.test(role.title)).length;
 
 // Player-card stats, all taken from the résumé.
-// TODO: the brief mentioned "4 internships/roles"; the résumé lists 3 internships and 5 roles, so the card shows those.
 export const playerStats = [
   { label: "GPA", value: profile.education.gpa.split("/")[0] },
   { label: "Internships", value: String(internships) },
-  { label: "Roles", value: String(experience.length) },
   { label: "AeroHacks", value: "Top 3" },
 ];
 
 const current = experience.filter((role) => role.period.includes("Present"));
 
-// "Next fixture" strip under the hero.
-export const nextFixture = [
+// Current roles for the Dressing Room fact grid.
+export const currentRoles = [
   ...[...current].reverse().map((role, i) => ({
     label: i === 0 ? "Now playing" : "Also on",
     value: `${role.title} · ${role.short}`,
-    live: true,
   })),
-  { label: "Next fixture", value: "Open to Summer 2027 internships", live: false },
-  { label: "Home ground", value: profile.location, live: false },
 ];
 
 export const sections = [

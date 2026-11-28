@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { experience, nextFixture, profile, projects, skills, type Project, type Role } from "@/content/profile";
+import { currentRoles, experience, profile, projects, skills, type Project, type Role } from "@/content/profile";
 import { EVENTS, markRoomRendered, setUrl, trapTab } from "@/lib/view";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { ProjectCardBody } from "./project-card-body";
@@ -155,7 +155,7 @@ export function Room() {
     { label: "School", value: profile.education.school },
     { label: "Degree", value: `${profile.education.degree} · ${profile.education.concentration}` },
     { label: "GPA", value: profile.education.gpa },
-    { label: "Season", value: profile.education.period },
+    { label: "Education dates", value: profile.education.period },
   ];
 
   return (
@@ -194,7 +194,7 @@ export function Room() {
             </ul>
           </div>
           <div className="card grid gap-px overflow-hidden rounded-2xl bg-line p-0 sm:grid-cols-2">
-            {[...facts, ...nextFixture.slice(0, 2).map((f) => ({ label: f.label, value: f.value }))].map((fact) => (
+            {[...facts, ...currentRoles].map((fact) => (
               <div key={fact.label} className="bg-card px-5 py-4">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{fact.label}</p>
                 <p className="mt-1 font-medium leading-snug">{fact.value}</p>
@@ -205,7 +205,7 @@ export function Room() {
 
         <section id="room-experience" aria-labelledby="room-experience-title">
           <SectionHeading index="02" label="Experience" title="The kit rail" id="room-experience-title" />
-          <p className="mt-4 max-w-xl text-ink-soft">One shirt per role, in order. Pick a shirt to read the role.</p>
+          <p className="mt-4 max-w-xl text-ink-soft">Choose a shirt to see the role.</p>
           <ol className="peg-rail mt-10">
             {experience.map((role, i) => (
               <li key={role.id} className="peg">
@@ -235,7 +235,7 @@ export function Room() {
 
         <section id="room-projects" aria-labelledby="room-projects-title">
           <SectionHeading index="03" label="Projects" title="The trophy shelf" id="room-projects-title" />
-          <p className="mt-4 max-w-xl text-ink-soft">Three builds. Pick one for the full write-up.</p>
+          <p className="mt-4 max-w-xl text-ink-soft">Choose a trophy to see the project.</p>
           <ol className="shelf mt-10">
             {projects.map((project) => (
               <li key={project.id} className="shelf__slot">
@@ -335,7 +335,7 @@ export function Room() {
 function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number; flipped: boolean; onFlip: () => void }) {
   return (
     <div>
-      <div className="grid grid-cols-[7.5rem_1fr] items-center gap-5 sm:grid-cols-[9rem_1fr]">
+      <div className="grid grid-cols-[minmax(4rem,1fr)_minmax(0,2fr)] items-center gap-4 sm:grid-cols-[9rem_1fr]">
         <div className="[perspective:900px]">
           <div className={`room-shirt relative aspect-square ${flipped ? "is-flipped" : ""}`}>
             <span className="room-shirt__face absolute inset-0">
@@ -363,12 +363,9 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
           </p>
           <button type="button" onClick={onFlip} aria-pressed={flipped} className="room-link mt-3 h-10 text-sm">
             Flip shirt
-            <kbd className="kbd-hint">F</kbd>
           </button>
         </div>
       </div>
-
-      <p className="mt-6 border-l-2 border-gold pl-3 text-sm italic leading-relaxed text-ink-soft">{role.commentary}</p>
 
       <ul className="mt-5 flex flex-col gap-3 text-[15px] leading-relaxed">
         {role.points.map((point) => (

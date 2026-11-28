@@ -107,7 +107,9 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         end: "max",
         onUpdate: (self) => {
           progress.style.setProperty("--p", self.progress.toFixed(4));
-          rollNavBall((self.progress * (progress.offsetWidth - 22)) / 11);
+          if (self.scroll() > 8) root.dataset.scrolled = "";
+          else delete root.dataset.scrolled;
+          rollNavBall((self.progress * (progress.offsetWidth - 46)) / 11);
           const m = Math.round(self.progress * 90);
           if (clock && m !== minute) {
             minute = m;
@@ -231,13 +233,11 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         );
 
         // Career path: pinned and scrubbed horizontally on large screens. Each
-        // time a new club becomes active the ball is passed to it, with a line
-        // of commentary.
+        // time a new club becomes active the ball is passed to it.
         const season = $("[data-season]");
         const pin = $("[data-season-pin]");
         const track = $("[data-season-track]");
         const stops = $$("[data-stop]");
-        const caption = $("[data-caption]");
         const markStops = (reached: number, active: number) =>
           stops.forEach((stop, i) => {
             stop.dataset.reached = String(i <= reached);
@@ -273,11 +273,6 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
                 .to(state, { x: stopX(i), duration: 0.8, ease: "power2.inOut" }, 0)
                 .to(state, { y: -38, duration: 0.4, ease: "power2.out" }, 0)
                 .to(state, { y: 0, duration: 0.4, ease: "power2.in" }, 0.4);
-            }
-            const line = stops[i].dataset.commentary;
-            if (caption && line && caption.textContent !== line) {
-              caption.textContent = line;
-              if (!instant) gsap.fromTo(caption, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" });
             }
           };
 
@@ -356,20 +351,11 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     return mm;
   };
 
-  // Nav swaps to navy tokens over band sections, and marks the section on
-  // screen. Rebuilt per view, after the pins so positions include pin spacers.
-  const nav = $("[data-nav]");
+  // Rebuild scrollspy after the pins have set the section positions.
   const spyLinks = $$("[data-nav-link]");
   let shared: ScrollTriggerInstance[] = [];
   const buildShared = () => {
-    const bands = $$("[data-band]").filter(visible);
     const triggers: ScrollTriggerInstance[] = [];
-    if (nav) {
-      const sync = () => nav.classList.toggle("nav-on-band", triggers.some((t) => bands.includes(t.trigger as HTMLElement) && t.isActive));
-      bands.forEach((el) =>
-        triggers.push(ScrollTrigger.create({ trigger: el, start: "top 64px", end: "bottom 64px", onToggle: sync }))
-      );
-    }
     new Set(spyLinks.map((a) => a.dataset.navLink!)).forEach((id) => {
       const section = sectionTarget(id);
       if (!section || !visible(section)) return;
@@ -390,7 +376,6 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     shared.forEach((t) => t.kill());
     shared = [];
     spyLinks.forEach((a) => a.removeAttribute("aria-current"));
-    nav?.classList.remove("nav-on-band");
   };
 
   let raf = 0;

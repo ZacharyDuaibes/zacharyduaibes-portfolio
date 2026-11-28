@@ -95,7 +95,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 4.5rem;
   }
 
   ::selection {
@@ -148,17 +148,13 @@ html.lenis body {
   background-position: center;
 }
 
-/* Nav over navy band sections. */
-.nav-on-band {
-  --bg: var(--band);
-  --ink: var(--band-ink);
-  --ink-soft: var(--band-ink);
-  --heading: var(--band-ink);
-  --muted: var(--band-muted);
-  --line: var(--band-line);
-  --line-strong: rgb(255 255 255 / 0.28);
-  --accent-ink: var(--gold);
-  --surface: rgb(255 255 255 / 0.08);
+/* The hero keeps just the pitch grid behind the name. */
+.hero-pitch-bg {
+  background-image:
+    linear-gradient(var(--pitch-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--pitch-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center;
 }
 
 /* Scrollspy: the section on screen keeps its gold underline. */
@@ -173,9 +169,19 @@ html.lenis body {
   text-underline-offset: 6px;
 }
 
-/* Ball-roll scroll indicator. JS writes --p (0–1). */
+.site-nav__bar {
+  transition: box-shadow 0.25s ease;
+}
+html[data-scrolled] .site-nav__bar {
+  box-shadow: 0 1px 0 var(--line), 0 10px 30px -18px rgb(0 39 76 / 0.35);
+}
+
+/* Ball-roll scroll indicator. JS writes --p (0–1). The rider (ball + minute)
+   travels inside a 12px inset on each side so it never clips at 0% or 100%. */
 .scroll-progress {
   --p: 0;
+  --ball: 22px;
+  --inset: 12px;
   position: relative;
   height: 0;
   container-type: inline-size;
@@ -188,15 +194,40 @@ html.lenis body {
   transform-origin: left;
   transform: scaleX(var(--p));
 }
-.scroll-progress__ball {
+.scroll-progress__rider {
   position: absolute;
-  top: -10px;
+  top: calc(var(--ball) / -2 + 1px);
   left: 0;
-  width: 22px;
-  height: 22px;
-  transform: translateX(calc(var(--p) * (100cqw - 22px)));
+  display: flex;
+  width: var(--ball);
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(calc(var(--inset) + var(--p) * (100cqw - var(--ball) - 2 * var(--inset))));
   will-change: transform;
+  opacity: 0;
+}
+.scroll-progress__ball {
+  width: var(--ball);
+  height: var(--ball);
+  flex-shrink: 0;
   filter: drop-shadow(0 2px 2px rgb(0 39 76 / 0.3));
+}
+.scroll-progress__minute {
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--rm-navy);
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ball-in-play .scroll-progress__rider,
+html[data-view="room"] .scroll-progress__rider {
+  opacity: 1;
 }
 
 /* Career "season": vertical timeline by default; JS switches to a pinned
@@ -220,7 +251,7 @@ html.lenis body {
     gap: 1.5rem;
   }
 }
-.season-caption {
+.season-meter {
   display: none;
 }
 .season[data-horizontal="true"] .season-pin {
@@ -248,17 +279,8 @@ html.lenis body {
   width: clamp(24rem, 31vw, 29rem);
   flex-shrink: 0;
 }
-.season[data-horizontal="true"] .season-caption {
+.season[data-horizontal="true"] .season-meter {
   display: block;
-}
-/* The live caption carries the commentary in pinned mode; keep the inline copy for screen readers. */
-.season[data-horizontal="true"] .season-commentary {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* Career path: each role is a club stop. Vertical timeline by default,
@@ -399,8 +421,7 @@ html.lenis body {
     border-style: dashed;
     color: var(--muted);
   }
-  .kbd,
-  .kbd-hint {
+  .kbd {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     line-height: 1;
@@ -414,22 +435,6 @@ html.lenis body {
     border-radius: 0.375rem;
     background: var(--surface);
     text-align: center;
-  }
-  /* Shortcut hints stay subtle and never show on touch screens. */
-  .kbd-hint {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.25rem;
-    height: 1.25rem;
-    padding-inline: 0.3rem;
-    border: 1px solid currentColor;
-    border-radius: 0.3rem;
-    opacity: 0.8;
-  }
-  @media (pointer: coarse) {
-    .kbd-hint {
-      display: none !important;
-    }
   }
   .room-link {
     display: inline-flex;
@@ -481,22 +486,34 @@ html:not([data-view="room"]) [data-view-room] {
   animation-duration: 0.35s;
 }
 
-/* Hero ball: the full stop in DUAIBES. Once kicked (or scrolled past) the nav
-   ball takes over as the scroll-progress ball. */
+/* Hero ball: rests on its spot in front of the 16. Once kicked (or scrolled
+   past) the nav ball takes over on the progress line. */
 .hero-ball {
+  filter: drop-shadow(0 8px 8px rgb(0 39 76 / 0.25));
+}
+.hero-spot__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -6%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 39 76 / 0.28), transparent);
   transition: opacity 0.2s ease;
 }
-.ball-in-play .hero-ball {
+.hero-ball-flight {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgb(0 39 76 / 0.25));
+  will-change: transform;
+}
+.ball-kicking .hero-ball,
+.ball-kicking .hero-spot__shadow,
+.ball-in-play .hero-ball,
+.ball-in-play .hero-spot__shadow {
   opacity: 0;
   pointer-events: none;
-}
-.scroll-progress__ball {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.ball-in-play .scroll-progress__ball,
-html[data-view="room"] .scroll-progress__ball {
-  opacity: 1;
 }
 
 /* Highlights: pitch above the cards on small screens; on large screens the
@@ -715,12 +732,6 @@ li.ref-target[data-hot]:not(.chip) {
 .legend-swatch--attack {
   background: var(--rm-blue);
 }
-.legend-swatch--me {
-  background: var(--rm-gold);
-  border-color: var(--rm-gold);
-  box-shadow: 0 0 0 2px rgb(254 190 16 / 0.35);
-}
-
 /* Player-card shirt: --scroll-flip comes from GSAP, hover/focus/press add a half turn. */
 .shirt-3d {
   --scroll-flip: 0deg;
@@ -1065,39 +1076,58 @@ html.scroll-locked {
   }
 }
 
-/* Hero line reveal runs in CSS so it paints without waiting for hydration. */
+/* The outlined number and wordmark share a stage sized to the name. */
+.hero-lockup {
+  container-type: inline-size;
+}
+.hero-wordmark {
+  font-size: clamp(2.75rem, 18cqw, 9rem);
+  line-height: 0.93;
+  letter-spacing: -0.025em;
+}
+.hero-numeral {
+  top: -11%;
+  right: 0;
+  width: min(68%, 31rem);
+  height: 126%;
+  opacity: 0.59;
+}
+@media (min-width: 1024px) {
+  .hero-numeral { right: 12%; }
+}
 .reveal-line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.04em;
+  overflow: clip;
+  padding-bottom: 0.055em;
 }
 .reveal-line > span {
   display: block;
-  animation: line-up 1.1s var(--ease-out-expo) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+  animation: line-up 0.68s var(--ease-out-expo) both;
 }
-.reveal-fade {
-  animation: fade-up 0.9s var(--ease-out-expo) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+.reveal-line + .reveal-line > span {
+  animation-delay: 0.11s;
 }
-
+.hero-numeral__outline {
+  transform-origin: center;
+  animation: numeral-in 0.85s var(--ease-out-expo) both;
+}
+.hero-card-entrance {
+  animation: card-in 0.57s var(--ease-out-expo) 0.42s both;
+}
+.hero-card-entrance:focus-within {
+  animation: none;
+}
 @keyframes line-up {
-  from {
-    transform: translate3d(0, 105%, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
 }
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes numeral-in {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 /* About paragraph: words start in the muted tone once motion JS runs and are
@@ -1115,6 +1145,11 @@ html.scroll-locked {
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal-line > span,
+  .hero-numeral__outline,
+  .hero-card-entrance {
+    animation: none;
   }
   .smil-drone {
     display: none;

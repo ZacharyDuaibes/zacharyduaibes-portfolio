@@ -18,7 +18,7 @@ export function TerminalMock() {
   return (
     <div className={frame}>
       <Bar
-        title="zsh · ai-terminal-assistant"
+        title="Terminal preview"
         aside={
           <span className="flex shrink-0 gap-1.5">
             <span className="size-2 rounded-full bg-white/25" />
@@ -27,16 +27,16 @@ export function TerminalMock() {
           </span>
         }
       />
-      <div className="flex min-h-0 flex-1 flex-col gap-2.5 px-4 py-3">
-        <p className="truncate text-white">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 px-4 py-2.5">
+        <p className="text-white">
           <span className="text-rm-gold">❯</span> tar -xzvf release.tar.gz
         </p>
-        <p className="line-clamp-2 border-l-2 border-rm-gold pl-3">
-          Extracts a gzip-compressed tar archive, listing each file as it unpacks.
+        <p className="border-l-2 border-rm-gold pl-3">
+          Extracts the archive and lists its files.
         </p>
-        <p className="truncate text-white">
+        <p className="text-white">
           <span className="text-rm-gold">❯</span> git ch
-          <span className="text-white/60">eckout -b feature/</span>
+          <span className="text-white/60">eckout -b demo</span>
           <span className="mock-caret mock-anim ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-[#bcd2e6]" />
         </p>
         <ul className="mt-auto flex items-center gap-2">
@@ -108,7 +108,7 @@ const nodes: [number, number][] = [
 export function FleetMapMock() {
   return (
     <div className={frame}>
-      <Bar title="Fleet view" aside={<span className="shrink-0 text-rm-gold">150+ drones</span>} />
+      <Bar title="Fleet view" />
       <div className="relative min-h-0 flex-1">
         <svg data-smil viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
           <defs>
@@ -147,7 +147,7 @@ export function FleetMapMock() {
         <span className="inline-flex items-center gap-2">
           <span className="size-2 rounded-sm bg-rm-gold" /> Charging nodes
         </span>
-        <span>4 API integrations</span>
+        <span>Telemetry</span>
       </div>
     </div>
   );

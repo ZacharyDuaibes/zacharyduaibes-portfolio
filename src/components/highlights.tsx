@@ -1,6 +1,6 @@
 import { projects } from "@/content/profile";
 import { HighlightsController } from "./highlights-controller";
-import { formationName, LINE_LEGEND, Pitch } from "./pitch";
+import { formationName, Pitch } from "./pitch";
 import { ProjectCardBody } from "./project-card-body";
 import { SectionHeading } from "./section-heading";
 
@@ -34,20 +34,6 @@ export function Highlights() {
             </div>
 
             <Pitch />
-
-            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-muted" aria-label="How to read the pitch">
-              {LINE_LEGEND.map(({ line, label }) => (
-                <li key={line} className="inline-flex items-center gap-2">
-                  <span className={`legend-swatch legend-swatch--${line}`} aria-hidden />
-                  <span className="capitalize">{line}</span>
-                  <span className="text-ink">{label}</span>
-                </li>
-              ))}
-              <li className="inline-flex items-center gap-2">
-                <span className="legend-swatch legend-swatch--me" aria-hidden />
-                <span className="text-ink">16 · Me</span>
-              </li>
-            </ul>
 
             <nav aria-label="Projects" className="mt-4">
               <ol className="grid grid-cols-3 gap-2">

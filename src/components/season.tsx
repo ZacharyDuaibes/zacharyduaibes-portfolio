@@ -41,7 +41,6 @@ export function Season() {
                 id={`role-${role.id}`}
                 data-season-card
                 data-stop
-                data-commentary={role.commentary}
                 className="season-card"
               >
                 <div className="career-stop" aria-hidden>
@@ -51,10 +50,6 @@ export function Season() {
                     <span className="text-band-muted/70"> · {role.org}</span>
                   </span>
                 </div>
-                <p className="season-commentary mb-3 text-sm italic leading-snug text-band-muted">
-                  <span className="not-italic font-mono text-xs uppercase tracking-[0.14em] text-gold">Commentary · </span>
-                  {role.commentary}
-                </p>
                 <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
                   <header className="flex items-start justify-between gap-4">
                     <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-muted">
@@ -122,16 +117,8 @@ export function Season() {
           </li>
         </ol>
 
-        {/* Live commentary: only in the pinned horizontal mode (the cards carry it inline otherwise). */}
-        <div className="season-caption mx-auto mt-6 w-full max-w-7xl px-8" aria-hidden>
-          <div className="flex items-center gap-3 text-band-ink">
-            <span className="live-dot size-2 shrink-0 rounded-full bg-rm-red" />
-            <span className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-gold">Commentary</span>
-            <p data-caption className="truncate text-base">
-              {experience[0].commentary}
-            </p>
-          </div>
-          <div className="relative mt-3 h-px bg-band-line">
+        <div className="season-meter mx-auto mt-6 w-full max-w-7xl px-8" aria-hidden>
+          <div className="relative h-px bg-band-line">
             <div data-season-progress className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-gold" />
           </div>
         </div>

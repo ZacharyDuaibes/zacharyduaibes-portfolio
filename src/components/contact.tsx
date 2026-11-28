@@ -18,7 +18,7 @@ export function Contact() {
         <SectionHeading tone="band" index="05" label="Contact" title="Final whistle" id="contact-title" />
 
         <p data-fade className="mt-8 max-w-xl text-lg leading-relaxed text-band-muted sm:text-xl">
-          Have a role, a project, or a match to talk about? My inbox is open.
+          Let’s talk roles, projects, or soccer.
         </p>
 
         <a

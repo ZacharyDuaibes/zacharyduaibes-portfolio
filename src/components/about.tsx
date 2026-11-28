@@ -2,7 +2,7 @@ import { profile } from "@/content/profile";
 import { SectionHeading } from "./section-heading";
 
 const intro =
-  "I'm a fourth-year Computer Science student at Carleton with an AI/ML concentration. I like the parts of software most people never see: transport layers, storage, and the infrastructure that keeps everything else running. I care about systems that behave the same way every time.";
+  "I study Computer Science at Carleton and specialize in AI/ML. I enjoy building the infrastructure behind software, from transport layers to storage. I care about systems that behave predictably.";
 
 const facts = [
   { label: "School", value: profile.education.school },
@@ -10,7 +10,7 @@ const facts = [
   { label: "Concentration", value: profile.education.concentration },
   { label: "GPA", value: profile.education.gpa },
   { label: "Standing", value: `${profile.education.standing} · Co-op` },
-  { label: "Season", value: profile.education.period },
+  { label: "Education dates", value: profile.education.period },
 ];
 
 export function About() {
@@ -52,8 +52,7 @@ export function About() {
             <aside data-fade aria-label="Outside of code" className="card group relative rounded-2xl p-6">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">When the laptop closes</p>
               <p className="mt-3 text-lg leading-relaxed">
-                I&apos;m a huge soccer fan and a Madridista through and through. If Real Madrid is playing,
-                I&apos;m watching.
+                I&apos;m a Madridista. If Real Madrid is playing, I&apos;m watching.
               </p>
               <p className="mt-4 w-fit font-display text-3xl font-extrabold uppercase tracking-tight text-heading underline decoration-gold decoration-4 underline-offset-[6px] transition-transform duration-300 group-hover:translate-x-1">
                 Hala Madrid.

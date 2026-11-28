@@ -30,14 +30,8 @@ export function ProjectCardBody({
     <div className="flex min-w-0 flex-col">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-          <span className="font-semibold text-ink">Project {number}</span>
           <span>{formationName(project)}</span>
-          <span>{project.date}</span>
-          {project.badge ? (
-            <span className="rounded-full bg-rm-navy px-2.5 py-1 font-semibold text-gold dark:bg-rm-gold dark:text-rm-navy">
-              {project.badge}
-            </span>
-          ) : null}
+          {project.rating.some((stat) => stat.value === project.date) ? null : <span>{project.date}</span>}
         </div>
         <span
           className="font-display text-5xl font-black leading-[0.75] text-transparent [-webkit-text-stroke:1.5px_var(--heading)]"
@@ -80,7 +74,7 @@ export function ProjectCardBody({
 
       <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-line py-3">
         {project.rating.map((r) => (
-          <div key={r.label} className="flex min-w-0 flex-col-reverse">
+          <div key={r.label} data-ref={`stat:${r.label}`} className="ref-target flex min-w-0 flex-col-reverse">
             <dt className="mt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-muted">{r.label}</dt>
             <dd className="font-display text-lg font-extrabold uppercase leading-tight tracking-wide text-ink">{r.value}</dd>
           </div>

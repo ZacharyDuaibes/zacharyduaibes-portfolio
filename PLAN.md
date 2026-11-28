@@ -1,3 +1,14 @@
+# Portfolio restoration
+
+1. Revert the subtractive commit and verify that its parent tree is restored.
+2. Bring back the replayable kickoff ball and cleaner navigation, and remove the caps, ticker, and button hints.
+3. Tighten copy, fix project visual labels, and rebuild only the hero around the name, number, and player card.
+4. Run the build and lint, check the production site at 1440, 1024, and 390 pixels, and commit to the existing work branch.
+
+Verified build and lint, layout at all three widths, kickoff replay, Room panels and shirt flip, keyboard shortcuts, and reduced motion.
+
+---
+
 # Portfolio build plan — Zachary Duaibes
 
 Single source of truth for content: `Zachary_Duaibes_Resume.pdf` (copied to `public/` for download).

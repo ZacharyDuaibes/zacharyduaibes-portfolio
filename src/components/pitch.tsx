@@ -8,13 +8,6 @@ type Slot = { label: string; ref: string; line: Line; planned?: boolean; me?: bo
 const DEPTH: Record<Line, number> = { keeper: 6, defence: 27, midfield: 50, attack: 73 };
 const LINE_ORDER: Line[] = ["keeper", "defence", "midfield", "attack"];
 
-export const LINE_LEGEND: { line: Line; label: string }[] = [
-  { line: "keeper", label: "Foundation" },
-  { line: "defence", label: "Data & reliability" },
-  { line: "midfield", label: "Core logic" },
-  { line: "attack", label: "Interfaces" },
-];
-
 /** Each line's players across the pitch, with me in the middle of midfield. */
 function arrange(project: Project, me: Slot) {
   return LINE_ORDER.map((line) => {

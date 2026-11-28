@@ -33,7 +33,7 @@ export function Squad() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading index="04" label="Skills" title="The squad" id="squad-title" />
         <p data-fade className="mt-6 max-w-2xl text-ink-soft">
-          Every skill from the résumé, numbered like a team sheet. Caps count the roles and projects that use it.
+          A team sheet of languages, frameworks, and tools.
         </p>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
@@ -61,12 +61,7 @@ export function Squad() {
                       <span className="min-w-0 flex-1 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-1">
                         {item}
                       </span>
-                      {seen.length ? (
-                        <span className="shrink-0 font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                          {seen.length} cap{seen.length > 1 ? "s" : ""}
-                          <span className="sr-only">: used at {seen.join(", ")}.</span>
-                        </span>
-                      ) : null}
+                      {seen.length ? <span className="sr-only">Used at {seen.join(", ")}.</span> : null}
                       {planned.length ? <span className="sr-only">Planned for {planned.join(", ")}.</span> : null}
                     </li>
                   );
