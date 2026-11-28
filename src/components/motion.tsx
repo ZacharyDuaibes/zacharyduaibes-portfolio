@@ -169,7 +169,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         root.classList.add("motion-ready");
 
         const hero = $("[data-hero]");
-        const clearWalkout = hero?.hasAttribute("data-intro-done") && heroDesktop ? buildWalkoutScroll(gsap, hero) : null;
+        const clearWalkout = hero?.hasAttribute("data-intro-done") ? buildWalkoutScroll(gsap, ScrollTrigger, hero, heroDesktop) : null;
         if (hero) {
           // The player-card shirt turns to show the name and number as you leave the hero.
           gsap.fromTo(

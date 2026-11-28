@@ -84,7 +84,7 @@
 .walkout-ground { position: absolute; width: 93%; height: 13%; bottom: -2.5%; left: 3%; background: radial-gradient(ellipse closest-side, #07294448, transparent); }
 .walkout[data-night] .walkout-launch img { filter: drop-shadow(1px 0 2px #febe10a8); }
 .walkout[data-night] .walkout-ground { background: radial-gradient(ellipse closest-side, #0009, transparent); }
-.walkout-launch { height: 100%; cursor: pointer; transform-origin: 50% 70%; }
+.walkout-launch { height: 100%; cursor: pointer; transform-origin: center; }
 .walkout-lower { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 .walkout-tagline { max-width: 37ch; font-size: clamp(1rem, 1.52vw, 1.65rem); line-height: 1.27; text-wrap: balance; }
 .walkout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.25rem; }
@@ -102,7 +102,6 @@
 .walkout .player-card dl { margin-top: .6rem; padding-top: .55rem; }
 .walkout .player-card__name, .walkout .player-card__stat { font-size: 1.15rem; }
 .walkout-foot { border-top: 1px solid var(--rule); margin-top: clamp(1.1rem, 3vh, 2.25rem); padding-top: .8rem; }
-.walkout-flash { position: fixed; inset: 0; pointer-events: none; background: white; opacity: 0; z-index: 72; }
 
 .walkout-intro { display: none; }
 .walkout-intro[open], html[data-walkout-first] .walkout-intro {
@@ -157,10 +156,6 @@
   html[data-walkout-first] .walkout-intro { display: none; }
   .walkout [class$="-depth"] { transform: none; }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .walkout-orb { will-change: transform; }
-  .ball-in-play .walkout-orb-depth { transform: none; }
-}
 
 .walkout:not([data-night]) .walkout-hud { color: rgb(0 39 76 / 70%); }
 .walkout-hud button { letter-spacing: .12em; }
@@ -175,3 +170,16 @@ html:not([data-view="room"]) .scroll-progress__minute { margin:0; }
 
 .walkout-stage { z-index: 2; pointer-events: none; }
 .walkout-launch { pointer-events: auto; }
+
+.walkout-trail {
+  position: absolute; right: 55%; top: 35%; width: 110%; height: 30%;
+  border-radius: 50%; opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, #febe103d 58%, #00529f38);
+}
+.walkout[data-shooting] :is(.walkout-orb, .walkout-mask) { will-change: transform, opacity; }
+@media (min-width: 1024px) and (min-height: 580px) {
+  .walkout-stage { align-items: center; }
+  .walkout-orb { left: 0; --diameter: clamp(11rem, 20vw, 26rem); width: var(--diameter); translate: none; margin-top: calc(var(--diameter) * -.44); }
+  .walkout-name-scroll { margin-left: 26%; }
+  .walkout-number-scroll { left: 68%; }
+}
