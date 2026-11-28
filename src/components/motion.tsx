@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import type { ScrollTrigger as ScrollTriggerInstance } from "gsap/ScrollTrigger";
 import type LenisInstance from "lenis";
 import type { Vec } from "@/lib/soccer-ball";
+import { buildWalkoutScroll } from "./walkout-scroll";
 import { EVENTS, getView, sectionTarget } from "@/lib/view";
 
 type Gsap = typeof import("gsap").gsap;
@@ -145,10 +146,11 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
       {
         motion: "(prefers-reduced-motion: no-preference)",
         reduce: "(prefers-reduced-motion: reduce)",
+        heroDesktop: "(min-width: 1024px) and (min-height: 580px)",
         wide: "(min-width: 1024px) and (min-height: 740px)",
       },
       (ctx) => {
-        const { motion, reduce, wide } = ctx.conditions as Record<string, boolean>;
+        const { motion, reduce, wide, heroDesktop } = ctx.conditions as Record<string, boolean>;
 
         // Fallback: plain opacity fades, no transforms, pinning or scrubbing.
         if (reduce) {
@@ -166,22 +168,12 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
 
         root.classList.add("motion-ready");
 
-        // Hero: name lifts and shrinks, the 16 and pitch drift, the card rises.
         const hero = $("[data-hero]");
+        const clearWalkout = hero && heroDesktop ? buildWalkoutScroll(gsap, hero) : null;
         if (hero) {
-          gsap
-            .timeline({
-              defaults: { ease: "none" },
-              scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
-            })
-            .to("[data-hero-name]", { yPercent: -18, scale: 0.9, opacity: 0.2 }, 0)
-            .to("[data-hero-numeral]", { yPercent: 10 }, 0)
-            .to("[data-hero-pitch]", { yPercent: 14 }, 0)
-            .to("[data-hero-card]", { yPercent: -8 }, 0);
-
           // The player-card shirt turns to show the name and number as you leave the hero.
           gsap.fromTo(
-            "[data-shirt-3d]",
+            $$("[data-shirt-3d]", hero),
             { "--scroll-flip": "0deg" },
             {
               "--scroll-flip": "180deg",
@@ -343,6 +335,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         }
 
         return () => {
+          clearWalkout?.();
           seasonGoto = null;
           if (season) {
             delete season.dataset.horizontal;

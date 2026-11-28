@@ -148,15 +148,6 @@ html.lenis body {
   background-position: center;
 }
 
-/* The hero keeps just the pitch grid behind the name. */
-.hero-pitch-bg {
-  background-image:
-    linear-gradient(var(--pitch-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--pitch-line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: center;
-}
-
 /* Scrollspy: the section on screen keeps its gold underline. */
 .nav-link[aria-current="true"] {
   color: var(--heading);
@@ -533,36 +524,6 @@ html:not([data-view="room"]) [data-view-room] {
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.35s;
-}
-
-/* Hero ball: rests on its spot in front of the 16. Once kicked (or scrolled
-   past) the nav ball takes over on the progress line. */
-.hero-ball {
-  filter: drop-shadow(0 8px 8px rgb(0 39 76 / 0.25));
-}
-.hero-spot__shadow {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -6%;
-  height: 14%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 39 76 / 0.28), transparent);
-  transition: opacity 0.2s ease;
-}
-.hero-ball-flight {
-  position: fixed;
-  z-index: 70;
-  pointer-events: none;
-  filter: drop-shadow(0 8px 8px rgb(0 39 76 / 0.25));
-  will-change: transform;
-}
-.ball-kicking .hero-ball,
-.ball-kicking .hero-spot__shadow,
-.ball-in-play .hero-ball,
-.ball-in-play .hero-spot__shadow {
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* Highlights: pitch above the cards on small screens; on large screens the
@@ -1159,79 +1120,6 @@ html.scroll-locked {
   }
 }
 
-/* The outlined number and wordmark share a stage sized to the name. */
-.hero-lockup {
-  container-type: inline-size;
-}
-.hero-wordmark {
-  font-size: clamp(2.75rem, 18cqw, 13.75rem);
-  line-height: 0.93;
-  letter-spacing: -0.025em;
-}
-.hero-numeral {
-  top: -11%;
-  right: 0;
-  width: min(68%, 31rem);
-  height: 126%;
-  opacity: 0.59;
-}
-@media (min-width: 1024px) {
-  .hero-grid {
-    max-width: clamp(80rem, 88vw, 105rem);
-    grid-template-columns: minmax(0, 1fr) clamp(18rem, 22vw, 26rem);
-    gap: clamp(3rem, 4vw, 5rem);
-  }
-  .hero-numeral {
-    right: 2%;
-    width: min(70%, clamp(31rem, 36vw, 44rem));
-  }
-  .hero-player {
-    translate: clamp(-5rem, -4vw, -2rem) -2rem;
-  }
-  .player-card {
-    --player-shirt: clamp(4.75rem, 6.2vw, 7.5rem);
-    padding: clamp(1.25rem, 1.55vw, 1.875rem);
-  }
-  .player-card__name,
-  .player-card__stat {
-    font-size: clamp(1.25rem, 1.7vw, 1.875rem);
-  }
-}
-.reveal-line {
-  display: block;
-  overflow: clip;
-  padding-bottom: 0.055em;
-}
-.reveal-line > span {
-  display: block;
-  animation: line-up 0.68s var(--ease-out-expo) both;
-}
-.reveal-line + .reveal-line > span {
-  animation-delay: 0.11s;
-}
-.hero-numeral__outline {
-  transform-origin: center;
-  animation: numeral-in 0.85s var(--ease-out-expo) both;
-}
-.hero-card-entrance {
-  animation: card-in 0.57s var(--ease-out-expo) 0.42s both;
-}
-.hero-card-entrance:focus-within {
-  animation: none;
-}
-@keyframes line-up {
-  from { transform: translateY(105%); }
-  to { transform: translateY(0); }
-}
-@keyframes numeral-in {
-  from { opacity: 0; transform: scale(0.88); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes card-in {
-  from { opacity: 0; transform: translateX(16px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
 /* About paragraph: words start in the muted tone once motion JS runs and are
    scrubbed to full ink (--lit 0 → 1). Both ends pass AA contrast. */
 .motion-ready .scrub-word {
@@ -1247,11 +1135,6 @@ html.scroll-locked {
     animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .reveal-line > span,
-  .hero-numeral__outline,
-  .hero-card-entrance {
-    animation: none;
   }
   .smil-drone {
     display: none;

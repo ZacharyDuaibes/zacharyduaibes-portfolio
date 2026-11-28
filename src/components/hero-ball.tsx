@@ -1,176 +1,231 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { EVENTS, getView, jumpToSection, reducedMotion } from "@/lib/view";
-
-let ballLib: Promise<typeof import("@/lib/soccer-ball")> | null = null;
-const loadBall = () => (ballLib ??= import("@/lib/soccer-ball"));
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { EVENTS, getView, isTyping, jumpToSection, reducedMotion } from "@/lib/view";
+import { WalkoutIntro } from "./walkout-intro";
+import { WalkoutBall } from "./walkout-ball";
+import { playWalkoutSound } from "./walkout-sound";
 
 const IN_PLAY = "ball-in-play";
-const KICKING = "ball-kicking";
-const SQUASH = 0.14;
-const DURATION = 850;
+const timeFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
 
-export function HeroBall({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLSpanElement>(null);
-
+function OttawaClock() {
+  const [time, setTime] = useState("");
   useEffect(() => {
-    const ball = ref.current;
-    const spot = ball?.parentElement;
-    if (!ball || !spot) return;
-    const root = document.documentElement;
-    let kicking = false;
-    let raf = 0;
-    let flight: Animation | undefined;
-    let flying: SVGSVGElement | undefined;
-    let generation = 0;
-    let leftTop = window.scrollY > 8;
-
-    const clearFlight = () => {
-      generation++;
-      cancelAnimationFrame(raf);
-      flight?.cancel();
-      flying?.remove();
-      kicking = false;
-      root.classList.remove(KICKING);
-    };
-
-    const kick = async () => {
-      if (kicking || getView() !== "pitch") return;
-      const source = ball.querySelector("svg");
-      const target = document.querySelector("[data-ball='nav']");
-      const from = ball.getBoundingClientRect();
-      const to = target?.getBoundingClientRect();
-      if (root.classList.contains(IN_PLAY) || reducedMotion() || !source || !to || !from.width) {
-        jumpToSection("about");
-        return;
-      }
-
-      kicking = true;
-      const request = ++generation;
-      try {
-        const lib = await loadBall();
-        if (request !== generation) return;
-        const svg = source.cloneNode(true) as SVGSVGElement;
-        flying = svg;
-        svg.dataset.ball = "flight";
-        svg.querySelectorAll("[id]").forEach((element) => {
-          const original = element.id;
-          element.id = `${original}-flight`;
-          svg.querySelectorAll(`[clip-path="url(#${original})"],[fill="url(#${original})"]`).forEach((reference) => {
-            const attribute = reference.hasAttribute("clip-path") ? "clip-path" : "fill";
-            reference.setAttribute(attribute, `url(#${element.id})`);
-          });
-        });
-        svg.classList.add("hero-ball-flight");
-        Object.assign(svg.style, {
-          left: `${from.left}px`,
-          top: `${from.top}px`,
-          width: `${from.width}px`,
-          height: `${from.height}px`,
-        });
-        document.body.append(svg);
-        root.classList.add(KICKING);
-
-        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-        const endScale = to.width / from.width;
-        const lift = Math.min(260, Math.abs(dy) * 0.35 + 95);
-        const frames: Keyframe[] = [
-          { transform: "translateY(0) scale(1)", offset: 0 },
-          { transform: "translateY(4px) scale(1.2, 0.78)", offset: SQUASH * 0.55 },
-          { transform: "translateY(-4px) scale(0.92, 1.1)", offset: SQUASH },
-        ];
-        for (let i = 1; i <= 16; i++) {
-          const t = i / 16;
-          const y = dy * t - lift * 4 * t * (1 - t);
-          const scale = 1 + (endScale - 1) * t;
-          frames.push({
-            transform: `translate(${dx * t}px, ${y}px) scale(${scale})`,
-            offset: SQUASH + (1 - SQUASH) * t,
-          });
-        }
-        flight = svg.animate(frames, {
-          duration: DURATION,
-          easing: "cubic-bezier(0.3, 0.1, 0.35, 1)",
-          fill: "forwards",
-        });
-
-        const travel = Math.hypot(dx, dy) || 1;
-        const axis: [number, number, number] = [dy / travel, -dx / travel, 0.35];
-        const start = performance.now();
-        const spin = (now: number) => {
-          const t = Math.min(1, (now - start) / DURATION);
-          const progress = Math.max(0, (t - SQUASH) / (1 - SQUASH));
-          const angle = (1 - (1 - progress) ** 2) * 14;
-          lib.paintBall(svg, lib.multiply(lib.axisRotation(axis, angle), lib.BASE_POSE));
-          if (t < 1) raf = requestAnimationFrame(spin);
-        };
-        raf = requestAnimationFrame(spin);
-        await flight.finished;
-        if (request !== generation) return;
-        root.classList.add(IN_PLAY);
-        jumpToSection("about");
-      } catch {
-        if (request === generation) jumpToSection("about");
-      } finally {
-        if (request === generation) clearFlight();
-      }
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (kicking || getView() !== "pitch") return;
-      const passedSpot = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 72);
-      root.classList.toggle(IN_PLAY, passedSpot);
-    }, { rootMargin: "-72px 0px 0px" });
-    observer.observe(spot);
-
-    // A quick return can reach the top before the spot ever leaves the viewport.
-    const onScroll = () => {
-      if (getView() !== "pitch") return;
-      if (window.scrollY > 8) leftTop = true;
-      else if (leftTop) {
-        leftTop = false;
-        root.classList.remove(IN_PLAY);
-      }
-    };
-    const onView = () => {
-      clearFlight();
-      root.classList.remove(IN_PLAY);
-    };
-    const onKick = () => void kick();
-    ball.addEventListener("click", onKick);
-    window.addEventListener(EVENTS.kick, onKick);
-    window.addEventListener(EVENTS.view, onView);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      onView();
-      observer.disconnect();
-      ball.removeEventListener("click", onKick);
-      window.removeEventListener(EVENTS.kick, onKick);
-      window.removeEventListener(EVENTS.view, onView);
-      window.removeEventListener("scroll", onScroll);
-    };
+    const update = () => setTime(timeFormat.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 10000);
+    return () => clearInterval(timer);
   }, []);
+  return <span>Ottawa · <time>{time || "––:––"}</time></span>;
+}
 
-  return (
-    <>
-      <span className="hero-spot__shadow" aria-hidden />
-      <span ref={ref} data-hero-ball className="hero-ball relative block size-full cursor-pointer" aria-hidden>
-        {children}
-      </span>
-    </>
-  );
+function LightIcon() {
+  return <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="m5 10 7-6 6 7-7 6zM9 18l-3 3m10-15 2-3m1 6 4-1m-4 5 3 2" />
+  </svg>;
 }
 
 export function KickButton() {
-  return (
-    <button
-      type="button"
-      onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}
-      className="inline-flex h-12 items-center rounded-full bg-rm-blue px-6 text-sm font-semibold text-white ring-gold transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:ring-2 active:translate-y-0 active:scale-[0.98]"
-    >
-      Kick off
-    </button>
-  );
+  return <button type="button" className="walkout-kick" onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
+    Kick off
+  </button>;
+}
+
+export function Walkout({ name, details, card }: { name: ReactNode; details: ReactNode; card: ReactNode }) {
+  const hero = useRef<HTMLElement>(null);
+  const launch = useRef<HTMLDivElement>(null);
+  const flash = useRef<HTMLDivElement>(null);
+  const audio = useRef<AudioContext | null>(null);
+  const audible = useRef(false);
+  const [sound, setSound] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [lights, setLights] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [resting, setResting] = useState(true);
+  const night = held || lights;
+  const finish = useCallback(() => { setEntered(true); setIntroDone(true); }, []);
+  const reveal = useCallback(() => {
+    setEntered(true);
+    if (audible.current && audio.current) playWalkoutSound(audio.current, "crowd");
+  }, []);
+  const toggleSound = async () => {
+    const next = !audible.current;
+    audible.current = next;
+    setSound(next);
+    if (!next) return;
+    try {
+      audio.current ??= new AudioContext();
+      await audio.current.resume();
+    } catch { audible.current = false; setSound(false); }
+  };
+
+  useEffect(() => {
+    const section = hero.current!;
+    const ball = launch.current!;
+    const white = flash.current!;
+    const root = document.documentElement;
+    let flight: Animation | undefined;
+    let wipe: Animation | undefined;
+    let landing: Animation | undefined;
+    let rider: HTMLDivElement | undefined;
+    let kicking = false;
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
+    observer.observe(section);
+
+    const resetKick = () => {
+      flight?.cancel();
+      wipe?.cancel();
+      landing?.cancel();
+      rider?.remove();
+      cancelAnimationFrame(frame);
+      delete section.dataset.kicked;
+      kicking = false;
+    };
+    const onScroll = () => {
+      if (getView() !== "pitch") return;
+      setResting(window.scrollY <= 3);
+      if (window.scrollY <= 3) {
+        if (section.hasAttribute("data-kicked")) resetKick();
+        root.classList.remove(IN_PLAY);
+      } else if (kicking && rider?.isConnected) {
+        root.classList.remove(IN_PLAY);
+      } else if (section.closest(".pin-spacer") || section.getBoundingClientRect().bottom <= 72 || kicking) {
+        root.classList.add(IN_PLAY);
+      } else root.classList.remove(IN_PLAY);
+    };
+    const kick = async () => {
+      if (kicking || getView() !== "pitch") return;
+      if (audible.current && audio.current) playWalkoutSound(audio.current, "kick");
+      if (reducedMotion() || section.getBoundingClientRect().bottom < 100 || window.scrollY > 0.35 * innerHeight) {
+        jumpToSection("about");
+        return;
+      }
+      kicking = true;
+      try {
+        flight = ball.animate([
+          { transform: "scale(1)" },
+          { transform: "translateY(3%) scale(1.12,.82) rotate(-8deg)", offset: 0.24 },
+          { transform: "translate(-8%, -4%) scale(1.25) rotate(25deg)", offset: 0.5 },
+          { transform: "translate(-40%, -12%) scale(6) rotate(160deg)", filter: "blur(3px)" },
+        ], { duration: 490, easing: "cubic-bezier(.42,0,.75,1)", fill: "forwards" });
+        await flight.finished;
+        wipe = white.animate([{ opacity: 0 }, { opacity: 0.96, offset: 0.24 }, { opacity: 0 }], { duration: 420 });
+        section.dataset.kicked = "";
+        jumpToSection("about");
+        const navBall = document.querySelector<SVGSVGElement>("[data-ball='nav']");
+        if (navBall) {
+          // Follow the existing moving rider so the landing works at any scroll speed.
+          rider = document.createElement("div");
+          rider.className = "walkout-landing";
+          rider.setAttribute("aria-hidden", "true");
+          document.body.append(rider);
+          const follow = () => {
+            if (!rider?.isConnected) return;
+            const to = navBall.getBoundingClientRect();
+            rider.style.left = `${to.left}px`;
+            rider.style.top = `${to.top}px`;
+            frame = requestAnimationFrame(follow);
+          };
+          follow();
+          landing = rider.animate([
+            { transform: "translate(22vw,25vh) scale(6) rotate(-100deg)", opacity: 0 },
+            { opacity: 1, offset: 0.28 },
+            { transform: "none", opacity: 1 },
+          ], { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" });
+          await landing.finished;
+          rider.remove();
+          cancelAnimationFrame(frame);
+        }
+        root.classList.add(IN_PLAY);
+        await wipe.finished;
+      } catch { /* Returning to the top or changing view cancels the flight. */ }
+      finally { kicking = false; }
+    };
+    const shift = (event: KeyboardEvent) => {
+      if (event.key !== "Shift" || isTyping(event.target) || getView() !== "pitch" || document.querySelector("dialog[open]")) return;
+      setHeld(true);
+    };
+    const release = () => setHeld(false);
+    const releaseShift = (e: KeyboardEvent) => { if (e.key === "Shift") release(); };
+    const onView = () => { release(); resetKick(); root.classList.remove(IN_PLAY); };
+    const media = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const parallax = (e: PointerEvent) => {
+      if (!media.matches || e.pointerType !== "mouse") return;
+      const rect = section.getBoundingClientRect();
+      section.style.setProperty("--dx", `${((e.clientX - rect.left) / rect.width - 0.5) * 24}px`);
+      section.style.setProperty("--dy", `${((e.clientY - rect.top) / rect.height - 0.5) * 24}px`);
+    };
+    const center = () => {
+      section.style.removeProperty("--dx");
+      section.style.removeProperty("--dy");
+    };
+    section.addEventListener("pointermove", parallax);
+    section.addEventListener("pointerleave", center);
+    media.addEventListener("change", center);
+    window.addEventListener(EVENTS.kick, kick);
+    window.addEventListener(EVENTS.view, onView);
+    window.addEventListener("keydown", shift);
+    window.addEventListener("keyup", releaseShift);
+    window.addEventListener("blur", release);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      resetKick();
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      root.classList.remove(IN_PLAY);
+      window.removeEventListener(EVENTS.kick, kick);
+      window.removeEventListener(EVENTS.view, onView);
+      window.removeEventListener("keydown", shift);
+      window.removeEventListener("keyup", releaseShift);
+      window.removeEventListener("blur", release);
+      window.removeEventListener("scroll", onScroll);
+      section.removeEventListener("pointermove", parallax);
+      section.removeEventListener("pointerleave", center);
+      media.removeEventListener("change", center);
+      void audio.current?.close();
+      audio.current = null;
+    };
+  }, []);
+
+  return <>
+    <WalkoutIntro sound={sound} toggleSound={toggleSound} onFinish={finish} onReveal={reveal} />
+    <div className="walkout-track">
+      <section ref={hero} id="top" data-hero className="walkout" data-night={night || undefined}
+        data-entered={entered || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
+        <div className="walkout-frame">
+          <div className="walkout-toprail walkout-hud">
+            <span className="walkout-minute">MIN 0&apos;</span>
+            <div className="walkout-switches">
+              <button type="button" aria-pressed={night} onClick={() => setLights(!lights)}><LightIcon /> Floodlights</button>
+              <button type="button" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? "on" : "off"}</button>
+            </div>
+          </div>
+          <div className="walkout-stage">
+            <div className="walkout-number-scroll" aria-hidden><div className="walkout-number-depth"><span className="walkout-number">16</span></div></div>
+            <div className="walkout-name-scroll">{name}</div>
+            <div className="walkout-orb">
+              <div className="walkout-orb-depth">
+                <div className="walkout-ground" aria-hidden />
+                <div ref={launch} className="walkout-launch" aria-hidden onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
+                  <WalkoutBall night={night} active={seen && introDone && resting} />
+                </div>
+                <canvas className="walkout-zoom-frame" aria-hidden width="480" height="480" />
+              </div>
+            </div>
+          </div>
+          <div className="walkout-lower">{details}<div className="walkout-card">{card}</div></div>
+          <div className="walkout-foot walkout-hud"><OttawaClock /><span>Hala Madrid</span></div>
+        </div>
+        <div className="walkout-lines" aria-hidden />
+      </section>
+    </div>
+    <div ref={flash} className="walkout-flash" aria-hidden />
+  </>;
 }
