@@ -167,7 +167,6 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
             <div className="walkout-name-scroll">{name}</div>
             <div className="walkout-orb">
               <div className="walkout-orb-depth">
-                <div className="walkout-trail" aria-hidden />
                 <div className="walkout-ground" aria-hidden />
                 <div className="walkout-squash"><div className="walkout-launch" aria-hidden onPointerEnter={event => setHovered(event.pointerType === "mouse")}
                   onPointerLeave={() => setHovered(false)} onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>

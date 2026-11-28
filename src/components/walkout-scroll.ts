@@ -1,3 +1,4 @@
+import { windLayer } from "./walkout-wind";
 import type { gsap as Gsap } from "gsap";
 import { jumpToSection, scrollToTarget } from "@/lib/view";
 
@@ -38,148 +39,167 @@ export function buildWalkoutScroll(
         0.08,
       );
   } else
-    void import("./walkout-physics").then(({ bake, frames, box }) => {
-      if (disposed) return;
-      const frame = find(".walkout-frame");
-      const squash = find(".walkout-squash");
-      const launch = find(".walkout-launch");
-      const extras = Array.from(
-        hero.querySelectorAll<HTMLElement>(
-          ".walkout-hud,.walkout-details,.walkout-card,.walkout-eyebrow,.walkout-underline",
-        ),
-      );
-      const movers = [
-        orb,
-        launch,
-        squash,
-        frame,
-        number,
-        ...letters,
-        ...extras,
-      ];
-      const trail = find(".walkout-trail"),
-        ground = find(".walkout-ground");
-      const elements = [
-        ...movers,
-        trail,
-        ground,
-        hero,
-        ...(about ? [about] : []),
-      ];
-      const saved = elements.map((el) => [
-        el.style.transform,
-        el.style.opacity,
-        el.style.visibility,
-      ]);
-      restore = () =>
-        elements.forEach((el, i) => {
-          [el.style.transform, el.style.opacity, el.style.visibility] =
-            saved[i];
-        });
-      const transform = (el: Element) =>
-        gsap.quickSetter(el, "css", "") as (value: object) => void;
-      const setOrb = transform(orb),
-        setSpin = transform(launch),
-        setSquash = transform(squash);
-      const setNumber = transform(number),
-        setFrame = transform(frame);
-      const setters = letters.map(transform),
-        hud = extras.map(transform);
-      const setHero = transform(hero),
-        setAbout = about && transform(about);
-      const setTrail = transform(trail),
-        setGround = transform(ground);
-      const proxy = { f: 0 };
-      function measure() {
-        gsap.set(movers, { x: 0, y: 0, rotation: 0, scale: 1 });
-        hero.style.setProperty("--dx", "0px");
-        hero.style.setProperty("--dy", "0px");
-        const shot = bake(orb, letters, number);
-        const directions = extras.map((el) => {
-          const r = box(el),
-            x = r.x - shot.contact.x,
-            y = r.y - shot.contact.y;
-          const d = Math.hypot(x, y) || 1;
-          return { x: (18 * x) / d, y: (18 * y) / d };
-        });
-        return { ...shot, directions };
-      }
-      let shot = measure();
-      function render() {
-        const f = proxy.f,
-          lower = Math.floor(f),
-          t = f - lower;
-        const { stride, data } = shot;
-        const sample = (k: number) =>
-          data[lower * stride + k] * (1 - t) +
-          data[Math.min(frames - 1, lower + 1) * stride + k] * t;
-        const deg = 180 / Math.PI;
-        setOrb({ x: sample(0), y: sample(1) });
-        setSpin({ rotation: sample(2) * deg });
-        const compression = sample(stride - 3),
-          bump = sample(stride - 2),
-          shake = sample(stride - 1);
-        setSquash({ scaleX: 1 + compression, scaleY: 1 - compression });
-        setNumber({ x: 10 * bump, rotation: 3 * bump });
-        setFrame({ x: 6 * shake, y: -3 * shake });
-        setters.forEach((set, j) => {
-          const k = 3 + j * 3;
-          set({
-            x: sample(k),
-            y: sample(k + 1),
-            rotation: deg * sample(k + 2),
-          });
-        });
-        const shock = clamp((f - shot.first) / 36);
-        hud.forEach((set, j) =>
-          set({
-            x: shock * shot.directions[j].x,
-            y: shock * shot.directions[j].y,
-            opacity: 1 - shock,
-          }),
+    void import("./walkout-physics").then(
+      ({ bake, frames, box, impactFrame }) => {
+        if (disposed) return;
+        const frame = find(".walkout-frame");
+        const squash = find(".walkout-squash");
+        const launch = find(".walkout-launch");
+        const extras = Array.from(
+          hero.querySelectorAll<HTMLElement>(
+            ".walkout-hud,.walkout-details,.walkout-card,.walkout-eyebrow,.walkout-underline",
+          ),
         );
-        setTrail({ opacity: 0.65 * clamp((f - 16) / 10) });
-        setGround({ opacity: 1 - clamp((f - 16) / 12) });
-        const fade = clamp((f / (frames - 1) - 0.85) / 0.15);
-        setHero({ autoAlpha: 1 - fade });
-        setAbout?.({ opacity: fade, y: 24 * (1 - fade) });
-      }
-      tl.to(proxy, {
-        f: frames - 1,
-        duration: 2.2,
-        ease: "none",
-        onUpdate: render,
-      });
-      const distance = () => Math.round(innerHeight * 1.5);
-      const size = () => {
-        track.style.height =
-          distance() +
-          document.querySelector("[data-nav]")!.getBoundingClientRect().height +
-          "px";
-      };
-      size();
-      trigger = ScrollTrigger.create({
-        trigger: track,
-        pin: hero,
-        pinSpacing: false,
-        start: "top top",
-        end: () => "+=" + distance(),
-        animation: tl,
-        scrub: true,
-        onRefreshInit: () => {
-          size();
-          shot = measure();
-          render();
-        },
-        onRefresh: (self) => {
-          tl.progress(scrollY <= 0 ? 0 : self.progress);
-          render();
-        },
-        onToggle: (self) =>
-          hero.toggleAttribute("data-shooting", self.isActive),
-      });
-      ScrollTrigger.refresh();
-    });
+        const movers = [
+          orb,
+          launch,
+          squash,
+          frame,
+          number,
+          ...letters,
+          ...extras,
+        ];
+        const wind = windLayer(hero);
+        const ground = find(".walkout-ground");
+        const elements = [...movers, ground, hero, ...(about ? [about] : [])];
+        const saved = elements.map((el) => [
+          el.style.transform,
+          el.style.opacity,
+          el.style.visibility,
+        ]);
+        restore = () => {
+          wind.remove();
+          elements.forEach((el, i) => {
+            [el.style.transform, el.style.opacity, el.style.visibility] =
+              saved[i];
+          });
+        };
+        const transform = (el: Element) =>
+          gsap.quickSetter(el, "css", "") as (value: object) => void;
+        const setOrb = transform(orb),
+          setSpin = transform(launch),
+          setSquash = transform(squash);
+        const setNumber = transform(number),
+          setFrame = transform(frame);
+        const setters = letters.map(transform),
+          hud = extras.map(transform);
+        const setHero = transform(hero),
+          setAbout = about && transform(about);
+        const setGround = transform(ground);
+        const proxy = { f: 0 };
+        function measure() {
+          gsap.set(movers, { x: 0, y: 0, rotation: 0, scale: 1 });
+          hero.style.setProperty("--dx", "0px");
+          hero.style.setProperty("--dy", "0px");
+          wind.resize();
+          const bounds = hero.getBoundingClientRect();
+          const shot = bake(orb, letters, number);
+          const directions = extras.map((el) => {
+            const r = box(el),
+              x = r.x - shot.contact.x,
+              y = r.y - shot.contact.y;
+            const d = Math.hypot(x, y) || 1;
+            return { x: (18 * x) / d, y: (18 * y) / d };
+          });
+          return { ...shot, directions, bounds };
+        }
+        let shot = measure();
+        function render() {
+          const f = proxy.f,
+            lower = Math.floor(f),
+            t = f - lower;
+          const { stride, data } = shot;
+          const sample = (k: number) =>
+            data[lower * stride + k] * (1 - t) +
+            data[Math.min(frames - 1, lower + 1) * stride + k] * t;
+          const deg = 180 / Math.PI;
+          setOrb({ x: sample(0), y: sample(1) });
+          const k = stride - 7,
+            angle = sample(k + 2),
+            shake = sample(k + 5);
+          setSquash({
+            rotation: angle * deg,
+            scaleX: sample(k),
+            scaleY: sample(k + 1),
+          });
+          setSpin({ rotation: (sample(2) - angle) * deg });
+          setNumber({ x: sample(k + 3), rotation: sample(k + 4) });
+          setFrame({ x: shake, y: -shake * 0.5, rotation: sample(k + 6) });
+          const index = Math.min(frames - 2, lower) * stride;
+          const vx = data[index + stride] - data[index],
+            vy = data[index + stride + 1] - data[index + 1];
+          const restX = shot.start.x - shot.bounds.left,
+            restY = shot.start.y - shot.bounds.top;
+          wind.draw(
+            f - impactFrame,
+            restX + sample(0) + shake,
+            restY + sample(1) - shake * 0.5,
+            shot.radius,
+            angle,
+            f < impactFrame + 3 ? 0 : (Math.hypot(vx, vy) * 120) / shot.speed,
+            sample(0),
+            restX - 34,
+            restY + 5,
+          );
+          setters.forEach((set, j) => {
+            const k = 3 + j * 3;
+            set({
+              x: sample(k),
+              y: sample(k + 1),
+              rotation: deg * sample(k + 2),
+            });
+          });
+          const shock = clamp((f - shot.first) / 36);
+          hud.forEach((set, j) =>
+            set({
+              x: shock * shot.directions[j].x,
+              y: shock * shot.directions[j].y,
+              opacity: 1 - shock,
+            }),
+          );
+          setGround({ opacity: 1 - clamp((f - 16) / 12) });
+          const fade = clamp((f / (frames - 1) - 0.74) / 0.26);
+          setHero({ autoAlpha: 1 - fade });
+          setAbout?.({ opacity: fade, y: 24 * (1 - fade) });
+        }
+        tl.to(proxy, {
+          f: frames - 1,
+          duration: 1.5,
+          ease: "none",
+          onUpdate: render,
+        });
+        const distance = () => Math.round(innerHeight * 1.5);
+        const size = () => {
+          track.style.height =
+            distance() +
+            document.querySelector("[data-nav]")!.getBoundingClientRect()
+              .height +
+            "px";
+        };
+        size();
+        trigger = ScrollTrigger.create({
+          trigger: track,
+          pin: hero,
+          pinSpacing: false,
+          start: "top top",
+          end: () => "+=" + distance(),
+          animation: tl,
+          scrub: true,
+          onRefreshInit: () => {
+            size();
+            shot = measure();
+            render();
+          },
+          onRefresh: (self) => {
+            tl.progress(scrollY <= 0 ? 0 : self.progress);
+            render();
+          },
+          onToggle: (self) =>
+            hero.toggleAttribute("data-shooting", self.isActive),
+        });
+        ScrollTrigger.refresh();
+      },
+    );
   let playback: ReturnType<typeof gsap.to> | undefined;
   const interrupt = () => {
     playback?.kill();
@@ -195,7 +215,7 @@ export function buildWalkoutScroll(
     const cursor = { p: tl.progress() };
     playback = gsap.to(cursor, {
       p: 1,
-      duration: (trigger ? 2.2 : 0.48) * (1 - cursor.p),
+      duration: (trigger ? 1.5 : 0.48) * (1 - cursor.p),
       ease: "none",
       onUpdate: () => {
         if (trigger) {

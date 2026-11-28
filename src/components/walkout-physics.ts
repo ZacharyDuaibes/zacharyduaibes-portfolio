@@ -1,8 +1,14 @@
 import Matter from "matter-js";
 
 const { Bodies, Body, Composite, Engine, Events, Sleeping } = Matter;
-export const frames = 265;
-const windup = 16;
+export const frames = 181;
+export const impactFrame = 16;
+const launchFrame = impactFrame + 3;
+const ramp = [0.46, 0.71, 0.85, 0.92, 0.96, 1];
+const ballLayer = 1,
+  waitingLayer = 2,
+  hitLayer = 4,
+  sensorLayer = 8;
 const hz = 120;
 type Box = { x: number; y: number; w: number; h: number };
 export function box(el: Element): Box {
@@ -63,10 +69,14 @@ export function bake(
     sensor = box(number);
   const radius = start.w * 0.488;
   const ball = Bodies.circle(
-    start.x - 30,
-    start.y,
+    start.x - 34,
+    start.y + 5,
     radius,
     {
+      collisionFilter: {
+        category: ballLayer,
+        mask: waitingLayer | hitLayer | sensorLayer,
+      },
       density: 0.004,
       restitution: 0.35,
       friction: 0.05,
@@ -80,6 +90,7 @@ export function bake(
   const ink = letters.map((el) => glyph(el, ctx));
   const bodies = ink.map((b) =>
     Bodies.rectangle(b.x, b.y, b.w, b.h, {
+      collisionFilter: { category: waitingLayer, mask: ballLayer },
       chamfer: { radius: 3 },
       restitution: 0.25,
       friction: 0.4,
@@ -89,6 +100,7 @@ export function bake(
     }),
   );
   const sign = Bodies.rectangle(sensor.x, sensor.y, sensor.w, sensor.h, {
+    collisionFilter: { category: sensorLayer, mask: ballLayer | hitLayer },
     isSensor: true,
     isStatic: true,
   });
@@ -106,22 +118,28 @@ export function bake(
     -0.015,
     Math.max(-0.16, (seam - start.y) / (ink[0].x - ball.position.x)),
   );
-  Body.setVelocity(ball, { x: speed / 60, y: (speed * slope) / 60 });
-  const stride = 3 * (1 + bodies.length) + 3;
+
+  const stride = 3 * (1 + bodies.length) + 7;
   const data = new Float32Array(frames * stride);
   let first = frames,
-    sensorHit = frames,
+    strength = 0,
     step = 0,
     roll = 0,
-    squash = 0.07,
+    squash = 0,
     springSpeed = 0;
   let contact = { x: start.x, y: start.y };
+  const impacts: { frame: number; strength: number }[] = [];
+  const normalizedSpeed = (body: Matter.Body) =>
+    Math.min(1.25, (Body.getSpeed(body) * 60) / speed);
   const struck = new Set<Matter.Body>();
   const launches = new Map<Matter.Body, number>();
   Events.on(engine, "collisionStart", ({ pairs }) => {
     for (const { bodyA: a, bodyB: b, collision } of pairs) {
       if (a === sign || b === sign) {
-        if (a === ball || b === ball) sensorHit = Math.min(sensorHit, step);
+        impacts.push({
+          frame: step,
+          strength: normalizedSpeed(a === sign ? b : a),
+        });
         continue;
       }
       for (const body of [a, b]) if (body.isSleeping) Sleeping.set(body, false);
@@ -129,10 +147,16 @@ export function bake(
         const letter = a === ball ? b : a;
         if (!struck.has(letter)) {
           struck.add(letter);
+          letter.collisionFilter = {
+            group: 0,
+            category: hitLayer,
+            mask: ballLayer | hitLayer | sensorLayer,
+          };
           launches.set(letter, collision.supports[0].y - letter.position.y);
         }
         if (first === frames) {
           first = step;
+          strength = normalizedSpeed(ball);
           contact = { ...(a === ball ? b : a).position };
         }
         springSpeed += Math.min(
@@ -145,7 +169,13 @@ export function bake(
   let checkedGravity = false;
   for (step = 0; step < frames; step++) {
     const i = step * stride;
-    if (step > windup) {
+    if (step >= launchFrame) {
+      const factor = ramp[step - launchFrame];
+      if (factor !== undefined && !struck.size)
+        Body.setVelocity(ball, {
+          x: (factor * speed) / 60,
+          y: (factor * speed * slope) / 60,
+        });
       for (const b of bodies)
         if (!b.isSleeping) {
           const v = Body.getVelocity(b);
@@ -162,20 +192,35 @@ export function bake(
         const ratio = 0.53 + 0.37 * seed;
         const x = Math.max(velocity.x, speed / 180);
         const y = direction * Math.max(direction * velocity.y, x * ratio);
-        const limit = Math.min(1, (1.2 * speed / 60) / Math.hypot(x, y),
-          direction < 0 ? Math.sqrt(2 * gravity * Math.max(1, cells[index].y * 0.8)) / (60 * Math.abs(y)) : 1);
+        const limit = Math.min(
+          1,
+          (1.2 * speed) / 60 / Math.hypot(x, y),
+          direction < 0
+            ? Math.sqrt(2 * gravity * Math.max(1, cells[index].y * 0.8)) /
+                (60 * Math.abs(y))
+            : 1,
+        );
         Body.setVelocity(letter, { x: x * limit, y: y * limit });
         const spin = (Math.sign(-contactOffset) || direction) * (4 + 6 * seed);
-        Body.setAngularVelocity(letter, Body.getAngularVelocity(letter) + spin / 60);
+        Body.setAngularVelocity(
+          letter,
+          Body.getAngularVelocity(letter) + spin / 60,
+        );
       }
       launches.clear();
-      roll += (ball.position.x - prev) / radius;
+      for (const b of struck) {
+        const limit = (1.2 * speed) / 60;
+        if (Body.getSpeed(b) > limit) Body.setSpeed(b, limit);
+      }
+      roll +=
+        ((ball.position.x - prev) / radius) *
+        (1 + 0.8 * Math.max(0, 1 - (step - launchFrame) / 25));
       springSpeed = (springSpeed - 0.17 * squash) * 0.77;
       squash += springSpeed;
     }
-    const wind = Math.min(1, step / windup);
-    data[i] = step <= windup ? -30 * wind * wind : ball.position.x - start.x;
-    data[i + 1] = ball.position.y - start.y;
+    const wind = 1 - (1 - Math.min(1, step / 12)) ** 2;
+    data[i] = step < launchFrame ? -34 * wind : ball.position.x - start.x;
+    data[i + 1] = step < launchFrame ? 5 * wind : ball.position.y - start.y;
     data[i + 2] = ball.angle + roll;
     bodies.forEach((b, j) => {
       const k = i + 3 + j * 3,
@@ -189,7 +234,8 @@ export function bake(
       if (
         process.env.NODE_ENV !== "production" &&
         !checkedGravity &&
-        step > windup + 3 &&
+        step > launchFrame + 3 &&
+        Body.getSpeed(b) < (1.18 * speed) / 60 &&
         b.position.y > start.y + innerHeight &&
         b.position.y > ball.position.y + radius &&
         !engine.pairs.list.some(
@@ -207,23 +253,41 @@ export function bake(
         checkedGravity = true;
       }
     });
-    const shake = (hit: number, decay: number, freq: number) =>
-      step < hit
-        ? 0
-        : Math.exp(-(step - hit) * decay) * Math.sin((step - hit) * freq);
-    data[i + stride - 3] = step <= windup ? 0.07 * wind * wind : squash;
-    data[i + stride - 2] = shake(sensorHit, 0.055, 0.34);
-    data[i + stride - 1] = shake(first, 0.12, 0.84);
-  }
-  if (process.env.NODE_ENV !== "production") {
-    const n = Math.min(3, first - windup - 1);
-    if (n > 0) {
-      const measured =
-        ((data[(windup + n) * stride] - data[windup * stride]) * hz) / n;
-      if (Math.abs(measured / speed - 1) > 0.05)
-        console.warn("Walkout launch speed", measured, speed);
+    const age = step - launchFrame;
+    const stop = step >= impactFrame && age < 0;
+    const stretch = age < 0 ? 0 : Math.max(0, 1 - age / 9);
+    const velocity = Body.getVelocity(ball);
+    const k = i + stride - 7;
+    data[k] = stop
+      ? 0.8
+      : age < 0
+        ? 1 + 0.06 * wind
+        : 1 + 0.15 * stretch + squash;
+    data[k + 1] = stop
+      ? 1.15
+      : age < 0
+        ? 1 - 0.06 * wind
+        : 1 - 0.08 * stretch - squash;
+    data[k + 2] =
+      age < 0 ? Math.atan(slope) : Math.atan2(velocity.y, velocity.x);
+    let shift = 0,
+      rotation = 0;
+    for (const hit of impacts) {
+      const t = step - hit.frame,
+        s = hit.strength;
+      const wave =
+        Math.exp(-t * (0.075 - 0.035 * s)) * Math.cos(t * (0.34 + 0.12 * s));
+      shift += (4 + 14 * s) * wave;
+      rotation += (1.2 + 4.8 * s) * wave;
     }
+    data[k + 3] = Math.max(-22, Math.min(22, shift));
+    data[k + 4] = Math.max(-7, Math.min(7, rotation));
+    const since = step - first;
+    const shock =
+      since < 0 ? 0 : Math.exp(-0.12 * since) * Math.cos(0.84 * since);
+    data[k + 5] = (2 + 7 * strength) * shock;
+    data[k + 6] = 0.15 * strength * shock;
   }
   Engine.clear(engine);
-  return { data, stride, first, contact };
+  return { data, stride, first, contact, start, radius, speed };
 }
