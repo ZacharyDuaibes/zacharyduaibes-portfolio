@@ -18,7 +18,7 @@ export function TerminalMock() {
   return (
     <div className={frame}>
       <Bar
-        title="zsh"
+        title="zsh · ai-terminal-assistant"
         aside={
           <span className="flex shrink-0 gap-1.5">
             <span className="size-2 rounded-full bg-white/25" />
@@ -31,7 +31,9 @@ export function TerminalMock() {
         <p className="truncate text-white">
           <span className="text-rm-gold">❯</span> tar -xzvf release.tar.gz
         </p>
-        <p className="border-l-2 border-rm-gold pl-3">Unpacks a gzip archive.</p>
+        <p className="line-clamp-2 border-l-2 border-rm-gold pl-3">
+          Extracts a gzip-compressed tar archive, listing each file as it unpacks.
+        </p>
         <p className="truncate text-white">
           <span className="text-rm-gold">❯</span> git ch
           <span className="text-white/60">eckout -b feature/</span>
@@ -56,7 +58,10 @@ const shocked = [0.29, 0.26, 0.19, 0.15, 0.11];
 export function DashboardMock() {
   return (
     <div className={frame}>
-      <Bar title="Price shock" aside={<span className="shrink-0 text-white/60">sample</span>} />
+      <Bar
+        title="Weights · price shock"
+        aside={<span className="shrink-0 rounded-full border border-white/25 px-2 py-0.5">Sample data</span>}
+      />
       <div className="flex min-h-0 flex-1 items-end gap-3 px-4 pb-2 pt-3">
         {holdings.map((w, i) => (
           <div key={i} className="flex h-full flex-1 flex-col justify-end gap-1">
@@ -73,6 +78,7 @@ export function DashboardMock() {
               />
               <span className="block flex-1 rounded-t bg-rm-gold" style={{ height: `${(shocked[i] / holdings[0]) * 100}%` }} />
             </div>
+            <span className="text-center">P{i + 1}</span>
           </div>
         ))}
       </div>
@@ -102,7 +108,7 @@ const nodes: [number, number][] = [
 export function FleetMapMock() {
   return (
     <div className={frame}>
-      <Bar title="Fleet view" />
+      <Bar title="Fleet view" aside={<span className="shrink-0 text-rm-gold">150+ drones</span>} />
       <div className="relative min-h-0 flex-1">
         <svg data-smil viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
           <defs>
@@ -141,9 +147,7 @@ export function FleetMapMock() {
         <span className="inline-flex items-center gap-2">
           <span className="size-2 rounded-sm bg-rm-gold" /> Charging nodes
         </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full bg-white" /> Drones
-        </span>
+        <span>4 API integrations</span>
       </div>
     </div>
   );

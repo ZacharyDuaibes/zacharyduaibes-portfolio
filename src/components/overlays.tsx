@@ -51,17 +51,6 @@ function commands(): Command[] {
       run: () => void toggleView(),
     },
     {
-      id: "action-theme",
-      group: "Actions",
-      label: document.documentElement.classList.contains("dark") ? "Switch to light mode" : "Switch to dark mode",
-      run: () => {
-        const dark = document.documentElement.classList.toggle("dark");
-        try {
-          localStorage.setItem("theme", dark ? "dark" : "light");
-        } catch {}
-      },
-    },
-    {
       id: "action-kick",
       group: "Actions",
       label: "Kick off",
@@ -106,20 +95,11 @@ function useDialog(open: boolean, onClose: () => void) {
     const onBackdrop = (e: MouseEvent) => {
       if (e.target === dialog) dialog.close();
     };
-    // Browsers may ignore repeated Esc presses on a modal; close it ourselves.
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      e.stopPropagation();
-      dialog.close();
-    };
     dialog.addEventListener("close", onDialogClose);
     dialog.addEventListener("click", onBackdrop);
-    dialog.addEventListener("keydown", onKey);
     return () => {
       dialog.removeEventListener("close", onDialogClose);
       dialog.removeEventListener("click", onBackdrop);
-      dialog.removeEventListener("keydown", onKey);
     };
   }, [onClose]);
   return ref;
@@ -188,7 +168,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
           onKeyDown={onKeyDown}
           className="h-14 w-full bg-transparent text-base outline-none placeholder:text-muted"
         />
-        <kbd className="kbd">Esc</kbd>
+        <kbd className="kbd-hint">Esc</kbd>
       </div>
       <ul id={listId} role="listbox" aria-label="Results" className="max-h-[min(26rem,60vh)] overflow-y-auto p-2">
         {results.length === 0 ? (

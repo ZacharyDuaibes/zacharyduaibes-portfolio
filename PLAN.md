@@ -3,26 +3,6 @@
 Single source of truth for content: `Zachary_Duaibes_Resume.pdf` (copied to `public/` for download).
 Anything the resume doesn't cover is marked `TODO` in code instead of being invented.
 
-## v5 plan: subtract
-
-Goal: one clear focal point per section, no fact twice in a section, short copy. Keep the typography, palette, About layout, Skills jersey grid, Contact, command palette, mobile menu, Dressing Room, and the progress-line ball with its minute counter.
-
-- [x] **Nav**: ZD logo, 5 section links, a compact Pitch/Room toggle (icon + short label), one Résumé button. Remove "No. 16", search and theme toggle (search stays on Ctrl/⌘K; dark mode moves into the palette). The minute rides with the ball on the progress line, inset so it never clips at 100%. Taller bar, solid with a subtle shadow once scrolled. No navy swap over dark sections. Mobile: logo, toggle, hamburger.
-- [x] **Hero**: eyebrow "Backend · Infra · ML", the wordmark, the outlined 16 clearly to the right of the letters, one tagline that includes "open to Summer 2027 internships", Kick off (primary) and Résumé (secondary), and small icon links. Remove the pill, the centre circle, the Next Fixture strip and the player card (a compact card moves into About, without the GPA). The ball rests on its own spot. Kick off squashes it, spins it and arcs it into the progress line, then scrolls to About. Back at the top it returns to its spot and can be kicked again.
-- [x] **Projects**: one project at a time behind tabs. A small portrait pitch on the left, the card on the right. 6 labelled dots per project, with the gold dot as the core. No legend, formation names or "me" marker. The card has a number, title, one-line description, 2 short bullets, a mini visual and a GitHub link (about 60 words). Mobile: tabs, then the card, with no pitch.
-- [x] **Experience**: keep the horizontal timeline. Remove the commentary (ticker and inline) and the matchday labels and kits. Cards get 2 bullets max. Snap to each card after scrolling stops.
-- [x] **Wording**: each section heading gets a plain subtitle (About, Experience, Projects, Skills, Contact). Skills drops the cap counts and position labels.
-- [x] **Shortcuts**: no key chips on buttons; shortcuts are listed only in `?` and the palette. Esc always closes dialogs and panels.
-- [x] **Dressing Room**: nav links jump to the matching room section, the navy shelf bar goes, and the Top 3 tag is readable.
-- [x] Verify lint and build at 1440, 1024 and 390, plus reduced motion and Lighthouse; then commit and push.
-
-v5 results: `npm run lint` and `npm run build` pass. Checked 1440×900, 1024×900 and 390×844, the Dressing Room, and reduced motion. No horizontal overflow and no console errors. Kick off flies into the progress line and can be replayed from the top. One wheel tick inside Experience stays on the same card. Esc closes the shortcut list, the palette and room panels.
-
-| Preset (v5) | Performance | Accessibility | Best practices | SEO |
-| ----------- | ----------- | ------------- | -------------- | --- |
-| Mobile      | 91          | 100           | 100            | 100 |
-| Desktop     | 100         | 100           | 100            | 100 |
-
 ## v4 plan: two views, "The Pitch" and "The Dressing Room"
 
 Goal: the same content in two views, switched from the nav ("Pitch / Dressing room", key D). The Pitch is the scrolling match story; the Dressing Room is a calm grid a recruiter can scan in seconds. Keep the copy, Lenis + GSAP, the match-minute counter, the career timeline, and the contact section.

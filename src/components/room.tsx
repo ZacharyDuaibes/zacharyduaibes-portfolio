@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { experience, profile, projects, skills, type Project, type Role } from "@/content/profile";
+import { experience, nextFixture, profile, projects, skills, type Project, type Role } from "@/content/profile";
 import { EVENTS, markRoomRendered, setUrl, trapTab } from "@/lib/view";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { ProjectCardBody } from "./project-card-body";
@@ -194,7 +194,7 @@ export function Room() {
             </ul>
           </div>
           <div className="card grid gap-px overflow-hidden rounded-2xl bg-line p-0 sm:grid-cols-2">
-            {facts.map((fact) => (
+            {[...facts, ...nextFixture.slice(0, 2).map((f) => ({ label: f.label, value: f.value }))].map((fact) => (
               <div key={fact.label} className="bg-card px-5 py-4">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{fact.label}</p>
                 <p className="mt-1 font-medium leading-snug">{fact.value}</p>
@@ -204,7 +204,7 @@ export function Room() {
         </section>
 
         <section id="room-experience" aria-labelledby="room-experience-title">
-          <SectionHeading title="The kit rail" subtitle="Experience" id="room-experience-title" />
+          <SectionHeading index="02" label="Experience" title="The kit rail" id="room-experience-title" />
           <p className="mt-4 max-w-xl text-ink-soft">One shirt per role, in order. Pick a shirt to read the role.</p>
           <ol className="peg-rail mt-10">
             {experience.map((role, i) => (
@@ -234,7 +234,7 @@ export function Room() {
         </section>
 
         <section id="room-projects" aria-labelledby="room-projects-title">
-          <SectionHeading title="The trophy shelf" subtitle="Projects" id="room-projects-title" />
+          <SectionHeading index="03" label="Projects" title="The trophy shelf" id="room-projects-title" />
           <p className="mt-4 max-w-xl text-ink-soft">Three builds. Pick one for the full write-up.</p>
           <ol className="shelf mt-10">
             {projects.map((project) => (
@@ -250,10 +250,11 @@ export function Room() {
                     <Trophy tone={project.badge ? "gold" : project.planned ? "outline" : "silver"} />
                   </span>
                   <span className="shelf__plaque">
-                    <span className="block font-display text-2xl font-black uppercase leading-none text-heading">{project.name}</span>
+                    <span className="block font-display text-2xl font-black uppercase leading-none text-heading">{project.short}</span>
+                    <span className="mt-1 block text-sm text-ink-soft">{project.name}</span>
+                    <span className="mt-2 block font-mono text-xs text-muted">{project.date}</span>
                     {project.badge ? (
-                      <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-card px-2.5 py-1 text-sm font-semibold text-heading">
-                        <span className="size-1.5 shrink-0 rounded-full bg-gold" aria-hidden />
+                      <span className="mt-2 inline-block rounded-full bg-rm-navy px-2.5 py-1 font-mono text-xs font-semibold text-gold">
                         {project.badge}
                       </span>
                     ) : null}
@@ -265,7 +266,7 @@ export function Room() {
         </section>
 
         <section id="room-skills" aria-labelledby="room-skills-title">
-          <SectionHeading title="Squad sheet" subtitle="Skills" id="room-skills-title" />
+          <SectionHeading index="04" label="Skills" title="Squad sheet" id="room-skills-title" />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {skills.map((group) => (
               <div key={group.group} className="card rounded-2xl p-5">
@@ -347,7 +348,7 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
         </div>
         <div>
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted">
-            {role.period}
+            Matchday {String(index + 1).padStart(2, "0")}
             {isCurrent(role) ? <span className="live-dot size-1.5 rounded-full bg-rm-red" aria-hidden /> : null}
           </p>
           <h2 id="room-panel-title" className="mt-1 font-display text-4xl font-black uppercase leading-[0.9] text-heading">
@@ -357,14 +358,19 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
             {role.title}
             {role.team ? <span className="text-muted"> · {role.team}</span> : null}
           </p>
-          <p className="mt-0.5 text-sm text-muted">{role.location}</p>
+          <p className="mt-0.5 text-sm text-muted">
+            {role.period} · {role.location}
+          </p>
           <button type="button" onClick={onFlip} aria-pressed={flipped} className="room-link mt-3 h-10 text-sm">
             Flip shirt
+            <kbd className="kbd-hint">F</kbd>
           </button>
         </div>
       </div>
 
-      <ul className="mt-6 flex flex-col gap-3 text-[15px] leading-relaxed">
+      <p className="mt-6 border-l-2 border-gold pl-3 text-sm italic leading-relaxed text-ink-soft">{role.commentary}</p>
+
+      <ul className="mt-5 flex flex-col gap-3 text-[15px] leading-relaxed">
         {role.points.map((point) => (
           <li key={point} className="relative pl-5">
             <span className="absolute left-0 top-[0.62em] size-2 rounded-full bg-rm-blue" aria-hidden />
