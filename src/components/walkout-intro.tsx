@@ -18,6 +18,7 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
   useEffect(() => {
     const dialog = dialogRef.current!;
     const counter = counterRef.current!;
+    const slots = Array.from(counter.children);
     const root = document.documentElement;
     const enter = () => {
       delete root.dataset.walkoutFirst;
@@ -49,7 +50,8 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
     dialog.showModal();
     try { sessionStorage.setItem("walkout-seen", "1"); } catch {}
     const skipKey = (e: KeyboardEvent) => {
-      if (!dialog.open) return;
+      if (!dialog.open || ["Tab", "Shift", "Control", "Meta", "Alt", "AltGraph", "CapsLock"].includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (["Enter", " "].includes(e.key) && e.target instanceof HTMLButtonElement) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       end();
@@ -66,7 +68,9 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
       const t = Math.min(1, elapsed / countTime);
       const value = Math.min(16, Math.floor(17 * (1 - Math.pow(1 - t, 1.65))));
       const digits = String(value).padStart(2, "0");
-      if (counter.textContent !== digits) counter.textContent = digits;
+      slots.forEach((slot, i) => {
+        if (slot.textContent !== digits[i]) slot.textContent = digits[i];
+      });
       if (value === 16 && !punched) {
         punched = true;
         animations.push(counter.animate([{ transform: "scale(1)" }, { transform: "scale(1.055)" }, { transform: "scale(1)" }], { duration: total * 0.09 }));
@@ -88,7 +92,7 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
     return () => {
       cancelAnimationFrame(raf);
       animations.forEach(a => a.cancel());
-      dialog.close();
+      end();
       window.removeEventListener("keydown", skipKey, true);
       dialog.removeEventListener("wheel", blockScroll);
       dialog.removeEventListener("touchmove", blockScroll);
@@ -102,7 +106,7 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
       <div className="walkout-curtain navy" aria-hidden />
       <div className="walkout-intro-center">
         <p className="walkout-intro-caption">Carleton CS · Walkout</p>
-        <span ref={counterRef} className="walkout-counter" aria-hidden>00</span>
+        <span ref={counterRef} className="walkout-counter" aria-hidden><span>0</span><span>0</span></span>
       </div>
       <div className="walkout-intro-controls">
         <button type="button" onClick={toggleSound} aria-pressed={sound}>Sound {sound ? "on" : "off"}</button>

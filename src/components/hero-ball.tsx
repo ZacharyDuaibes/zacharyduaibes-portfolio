@@ -48,7 +48,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
   const [seen, setSeen] = useState(false);
   const [resting, setResting] = useState(true);
   const night = held || lights;
-  const finish = useCallback(() => { setEntered(true); setIntroDone(true); }, []);
+  const finish = useCallback(() => { setIntroDone(true); }, []);
   const reveal = useCallback(() => {
     setEntered(true);
     if (audible.current && audio.current) playWalkoutSound(audio.current, "crowd");
@@ -110,12 +110,12 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
       try {
         flight = ball.animate([
           { transform: "scale(1)" },
-          { transform: "translateY(3%) scale(1.12,.82) rotate(-8deg)", offset: 0.24 },
-          { transform: "translate(-8%, -4%) scale(1.25) rotate(25deg)", offset: 0.5 },
+          { transform: "translateY(3%) scale(1.1,.85) rotate(-8deg)", offset: 120 / 720 },
+          { transform: "translate(-8%, -4%) scale(1.25) rotate(25deg)", offset: 270 / 720 },
           { transform: "translate(-40%, -12%) scale(6) rotate(160deg)", filter: "blur(3px)" },
-        ], { duration: 490, easing: "cubic-bezier(.42,0,.75,1)", fill: "forwards" });
+        ], { duration: 720, easing: "linear", fill: "forwards" });
+        wipe = white.animate([{ opacity: 0 }, { opacity: 1, offset: 80 / 390 }, { opacity: 1, offset: 140 / 390 }, { opacity: 0 }], { duration: 390, delay: 560 });
         await flight.finished;
-        wipe = white.animate([{ opacity: 0 }, { opacity: 0.96, offset: 0.24 }, { opacity: 0 }], { duration: 420 });
         section.dataset.kicked = "";
         jumpToSection("about");
         const navBall = document.querySelector<SVGSVGElement>("[data-ball='nav']");
@@ -155,15 +155,24 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
     const releaseShift = (e: KeyboardEvent) => { if (e.key === "Shift") release(); };
     const onView = () => { release(); resetKick(); root.classList.remove(IN_PLAY); };
     const media = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let x = 0, y = 0, targetX = 0, targetY = 0, glide = 0;
+    const step = () => {
+      x += (targetX - x) * .08;
+      y += (targetY - y) * .08;
+      section.style.setProperty("--dx", x + "px");
+      section.style.setProperty("--dy", y + "px");
+      glide = Math.abs(targetX - x) + Math.abs(targetY - y) > .025 ? requestAnimationFrame(step) : 0;
+    };
     const parallax = (e: PointerEvent) => {
       if (!media.matches || e.pointerType !== "mouse") return;
       const rect = section.getBoundingClientRect();
-      section.style.setProperty("--dx", `${((e.clientX - rect.left) / rect.width - 0.5) * 24}px`);
-      section.style.setProperty("--dy", `${((e.clientY - rect.top) / rect.height - 0.5) * 24}px`);
+      targetX = ((e.clientX - rect.left) / rect.width - .5) * 36;
+      targetY = ((e.clientY - rect.top) / rect.height - .5) * 36;
+      if (!glide) step();
     };
     const center = () => {
-      section.style.removeProperty("--dx");
-      section.style.removeProperty("--dy");
+      targetX = targetY = 0;
+      if (!glide) step();
     };
     section.addEventListener("pointermove", parallax);
     section.addEventListener("pointerleave", center);
@@ -188,6 +197,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
       window.removeEventListener("scroll", onScroll);
       section.removeEventListener("pointermove", parallax);
       section.removeEventListener("pointerleave", center);
+      cancelAnimationFrame(glide);
       media.removeEventListener("change", center);
       void audio.current?.close();
       audio.current = null;
@@ -214,7 +224,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
               <div className="walkout-orb-depth">
                 <div className="walkout-ground" aria-hidden />
                 <div ref={launch} className="walkout-launch" aria-hidden onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
-                  <WalkoutBall night={night} active={seen && introDone && resting} />
+                  <WalkoutBall night={night} active={seen && resting} />
                 </div>
                 <canvas className="walkout-zoom-frame" aria-hidden width="480" height="480" />
               </div>

@@ -51,7 +51,7 @@
   margin: clamp(1.25rem, 3vh, 3rem) 0;
 }
 .walkout-name-scroll { position: relative; z-index: 2; }
-.walkout-name-depth { transform: translate3d(calc(var(--dx) * .52), calc(var(--dy) * .52), 0); }
+.walkout-name-depth { transform: translate3d(calc(var(--dx) * .6), calc(var(--dy) * .6), 0); }
 .walkout-eyebrow { margin-bottom: clamp(.75rem, 1.4vh, 1.4rem); color: var(--secondary); }
 .walkout-name, .walkout-number, .walkout-counter {
   font-family: var(--font-big-shoulders), Impact, sans-serif;
@@ -63,8 +63,8 @@
 .walkout-mask { display: inline-flex; overflow: clip; padding: .035em .014em .05em 0; margin-right: -.014em; }
 .walkout-letter { display: inline-block; }
 .walkout-underline { display: block; width: clamp(3.75rem, 7.8vw, 9rem); height: 3px; margin-top: 1.1rem; background: #febe10; transform-origin: left; }
-.walkout-number-scroll { position: absolute; z-index: 0; left: 40%; top: 50%; translate: -10% -50%; }
-.walkout-number-depth { transform: translate3d(calc(var(--dx) * .22), calc(var(--dy) * .22), 0); }
+.walkout-number-scroll { position: absolute; z-index: 0; left: 36%; top: 50%; translate: -10% -50%; }
+.walkout-number-depth { transform: translate3d(calc(var(--dx) * .4), calc(var(--dy) * .4), 0); }
 .walkout-number, .walkout-counter {
   display: block;
   width: max-content;
@@ -78,7 +78,7 @@
 .walkout-orb {
   position: absolute; z-index: 3;
   width: clamp(12rem, 25vw, 31rem); aspect-ratio: 1;
-  left: 62%; top: 50%; translate: 0 -44%;
+  left: 60%; top: 50%; translate: 0 -44%;
 }
 .walkout-orb-depth { position: relative; height: 100%; transform: translate3d(var(--dx),var(--dy),0); }
 .walkout-ground { position: absolute; width: 93%; height: 13%; bottom: -2.5%; left: 3%; background: radial-gradient(ellipse closest-side, #07294448, transparent); }
@@ -115,15 +115,15 @@
 }
 .walkout-intro::backdrop { background: transparent; }
 .walkout-curtain { position: absolute; inset: 0; pointer-events: none; }
-.walkout-curtain.white { background: #fafbf7; }
+.walkout-curtain.white { background: #fff; border-bottom: 3px solid #febe10; }
 .walkout-curtain.navy { background: radial-gradient(ellipse at 52% -32%, #276490 0%, #063861 42%, #001d38 73%); }
 .walkout-intro-center { position: relative; }
 .walkout-intro-caption { position: absolute; bottom: calc(100% + 1.25rem); left: 50%; translate: -50% 0; white-space: nowrap; letter-spacing: .21em; }
-.walkout-counter { position: relative; font-size: clamp(9rem, 22vw, 26rem); transform-origin: top left; }
+.walkout-counter { text-align:center; min-width:2ch; letter-spacing:0; position: relative; font-size: clamp(9rem, 22vw, 26rem); transform-origin: top left; }
 .walkout-intro-controls { position: absolute; inset: auto max(1.5rem, 5.5vw) max(1.5rem, 4vh) auto; display: flex; align-items: center; gap: .7rem; }
 .walkout-intro-controls button { padding: .65rem 1rem; border: 1px solid #ffffff70; border-radius: 3rem; }
 .walkout-intro[data-wiping] .navy { animation: tunnel-wipe .62s cubic-bezier(.65,0,.2,1) forwards; }
-.walkout-intro[data-wiping] .white { animation: tunnel-wipe .68s .1s cubic-bezier(.65,0,.2,1) forwards; }
+.walkout-intro[data-wiping] .white { animation: tunnel-wipe .68s .08s cubic-bezier(.65,0,.2,1) forwards; }
 .walkout-intro[data-wiping] :is(.walkout-intro-controls,.walkout-intro-caption) { opacity: 0; }
 @keyframes tunnel-wipe { to { transform: translateY(-100%); } }
 @keyframes walkout-character { from { transform: translateY(110%); } to { transform: none; } }
@@ -169,3 +169,15 @@
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .walkout-orb { will-change: transform; }
 }
+
+.walkout:not([data-night]) .walkout-hud { color: rgb(0 39 76 / 70%); }
+.walkout-hud button { letter-spacing: .12em; }
+.walkout[data-zooming] .walkout-orb-depth { transform: none; }
+@media (min-width:768px) { .walkout-stage { align-items:flex-end; margin-bottom:.8rem; } }
+@media (max-width:767px) { .walkout-switches { gap:.45rem; } .walkout-toprail { padding-block:.45rem; } }
+html:not([data-view="room"]) .site-nav nav { height:3.1rem; }
+html:not([data-view="room"]) .scroll-progress { height:1.4rem; background:var(--bg); --ball:16px; --inset:26px; }
+html:not([data-view="room"]) .scroll-progress__rider { top:2px; flex-direction:row; justify-content:center; gap:2px; }
+html:not([data-view="room"]) .scroll-progress__minute { margin:0; }
+
+.walkout-counter > span { display: inline-block; width: 1ch; text-align: center; }

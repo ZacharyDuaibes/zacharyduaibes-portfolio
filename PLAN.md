@@ -188,3 +188,9 @@ Layouts checked at 390×844 and 1440×900, in light and dark, with reduced motio
 1. Keep the name and ball poster in the initial HTML. Compose the gold 16, compact player card, Ottawa clock and floodlights around them.
 2. Connect the session intro, lazy 3D ball, kickoff and desktop circular reveal. Keep mobile and reduced-motion paths independent of pinning.
 3. Run lint and the production build, exercise the four requested widths and verify the commit on the PR branch.
+
+## Walkout polish
+
+1. Fix first-paint, keyboard, return-visit and ball loading behavior.
+2. Center the scrubbed ball, sequence the reveal, and refine kickoff and the nav landing.
+3. Check the production build, lint, all four layouts and desktop aperture coordinates.
