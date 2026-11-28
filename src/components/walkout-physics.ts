@@ -116,14 +116,21 @@ export function bake(
     squash = 0.07,
     springSpeed = 0;
   let contact = { x: start.x, y: start.y };
+  const struck = new Set<Matter.Body>();
+  const launches = new Map<Matter.Body, number>();
   Events.on(engine, "collisionStart", ({ pairs }) => {
-    for (const { bodyA: a, bodyB: b } of pairs) {
+    for (const { bodyA: a, bodyB: b, collision } of pairs) {
       if (a === sign || b === sign) {
         if (a === ball || b === ball) sensorHit = Math.min(sensorHit, step);
         continue;
       }
       for (const body of [a, b]) if (body.isSleeping) Sleeping.set(body, false);
       if (a === ball || b === ball) {
+        const letter = a === ball ? b : a;
+        if (!struck.has(letter)) {
+          struck.add(letter);
+          launches.set(letter, collision.supports[0].y - letter.position.y);
+        }
         if (first === frames) {
           first = step;
           contact = { ...(a === ball ? b : a).position };
@@ -146,6 +153,22 @@ export function bake(
         }
       const prev = ball.position.x;
       Engine.update(engine, 1000 / hz);
+      // Use the velocity delivered by the contact solver, before the next frame.
+      for (const [letter, contactOffset] of launches) {
+        const index = bodies.indexOf(letter);
+        const seed = ((index + 1) * 0.61803398875) % 1;
+        const direction = cells[index].y < seam ? -1 : 1;
+        const velocity = Body.getVelocity(letter);
+        const ratio = 0.53 + 0.37 * seed;
+        const x = Math.max(velocity.x, speed / 180);
+        const y = direction * Math.max(direction * velocity.y, x * ratio);
+        const limit = Math.min(1, (1.2 * speed / 60) / Math.hypot(x, y),
+          direction < 0 ? Math.sqrt(2 * gravity * Math.max(1, cells[index].y * 0.8)) / (60 * Math.abs(y)) : 1);
+        Body.setVelocity(letter, { x: x * limit, y: y * limit });
+        const spin = (Math.sign(-contactOffset) || direction) * (4 + 6 * seed);
+        Body.setAngularVelocity(letter, Body.getAngularVelocity(letter) + spin / 60);
+      }
+      launches.clear();
       roll += (ball.position.x - prev) / radius;
       springSpeed = (springSpeed - 0.17 * squash) * 0.77;
       squash += springSpeed;
