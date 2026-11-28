@@ -2,19 +2,16 @@
 
 Personal portfolio for Zachary Duaibes: backend, infrastructure, and ML engineer studying Computer Science at Carleton.
 
-The site has two views of the same content, switched from the nav (**Pitch / Room**, or press D):
+The site has two views of the same content, switched from the nav (**Pitch / Dressing room**, or press D):
 
-- **The Pitch** (default) is the scrolling page. Each section is one idea:
-  - **Hero:** "ZACHARY DUAIBES", an outlined 16 set off to the right, and one line about Carleton and Summer 2027. **Kick off** (or K) squashes the ball, spins it, and arcs it onto the progress line, then scrolls to About. Scroll back to the top and it returns, ready to kick again.
-  - **About:** a short paragraph, a compact player card (no GPA), and a few facts.
-  - **Experience:** a horizontal timeline. Scrolling settles on one card at a time.
-  - **Projects:** one project at a time. A small portrait pitch (six labelled parts, gold dot at the core) sits beside a short card.
+- **The Pitch** (default) is the scrolling match story:
+  - **Hero:** a giant "DUAIBES" with an outlined 16 behind it. The ball is the full stop: press **Kick off** (or K) and it flies into the nav, where it becomes the scroll-progress ball. A light player card sits alongside, and a "Next fixture" strip shows current roles and availability.
+  - **Experience:** a pinned horizontal season. The ball is passed to each club as its card becomes active, with a line of commentary drawn from the résumé.
+  - **Projects:** a top-down pitch whose players are each project's real components (keeper = foundation, defence = data and reliability, midfield = core logic, attack = interfaces), with the gold 16 as "me: my role". Hovering or focusing a dot highlights the matching chip or bullet in the card, and vice versa.
   - **Skills and Contact:** the squad sheet and the final whistle.
-- **The Dressing Room** is a calm grid. Roles are shirts on pegs and projects are trophies on a shelf. Each opens a panel (Esc closes it), and every item is deep-linkable, e.g. `/?view=room&item=ross-video`. The same five nav links jump to the matching shelf.
+- **The Dressing Room** is a calm grid to scan quickly. Roles are shirts on pegs and projects are trophies on a shelf. Each opens a side panel (Esc closes it, F flips the shirt to "DUAIBES 16"), and every item is deep-linkable, e.g. `/?view=room&item=ross-video`.
 
-The progress ball carries the match minute with it. Dark mode lives in the command palette.
-
-Keyboard: K kick off, D switch view, 1–5 jump to a section, F flip a shirt, Esc close, ? lists shortcuts, and Ctrl/⌘ K opens the command palette. Shortcut hints are not printed on the buttons. Everything also works with a mouse or touch.
+Keyboard: K kick off, D switch view, 1–5 jump to a section, F flip, Esc close, ? lists shortcuts, and Ctrl/⌘ K opens a command palette. Everything also works with mouse or touch.
 
 The palette uses the official Real Madrid colours: white `#FFFFFF`, blue `#00529F` with one navy derived from it, gold `#FEBE10` as an accent only, and red `#EE324E` for live dots.
 

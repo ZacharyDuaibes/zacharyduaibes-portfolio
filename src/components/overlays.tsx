@@ -62,6 +62,13 @@ function commands(): Command[] {
       },
     },
     {
+      id: "action-flip",
+      group: "Actions",
+      label: "Flip shirt",
+      hint: "F",
+      run: () => window.dispatchEvent(new Event(EVENTS.flip)),
+    },
+    {
       id: "action-kick",
       group: "Actions",
       label: "Kick off",
@@ -106,20 +113,11 @@ function useDialog(open: boolean, onClose: () => void) {
     const onBackdrop = (e: MouseEvent) => {
       if (e.target === dialog) dialog.close();
     };
-    // Browsers may ignore repeated Esc presses on a modal; close it ourselves.
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      e.preventDefault();
-      e.stopPropagation();
-      dialog.close();
-    };
     dialog.addEventListener("close", onDialogClose);
     dialog.addEventListener("click", onBackdrop);
-    dialog.addEventListener("keydown", onKey);
     return () => {
       dialog.removeEventListener("close", onDialogClose);
       dialog.removeEventListener("click", onBackdrop);
-      dialog.removeEventListener("keydown", onKey);
     };
   }, [onClose]);
   return ref;

@@ -22,7 +22,7 @@ export function SiteNav() {
         Skip to content
       </a>
       <div className="site-nav__bar bg-bg">
-        <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+        <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
           <a href="#top" className="group flex shrink-0 items-center">
             <span className="sr-only">Zachary Duaibes, back to top</span>
             <span
@@ -52,9 +52,9 @@ export function SiteNav() {
             <a
               href={profile.links.resume}
               download
-              className="hidden h-10 items-center gap-2 rounded-full bg-rm-blue px-4 text-sm font-semibold text-white ring-gold transition-[transform,box-shadow] duration-200 hover:ring-2 active:scale-95 lg:inline-flex"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-rm-blue px-3 text-xs font-semibold text-white ring-gold transition-[transform,box-shadow] duration-200 hover:ring-2 active:scale-95 sm:px-4 sm:text-sm"
             >
-              <DownloadIcon width={16} height={16} />
+              <DownloadIcon width={16} height={16} className="hidden sm:block" />
               Résumé
             </a>
             <MobileMenu links={navLinks} />

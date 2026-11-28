@@ -41,9 +41,7 @@ export function Motion() {
     const schedule =
       window.requestIdleCallback?.bind(window) ??
       ((cb: () => void) => window.setTimeout(cb, 200));
-    // Wait until the browser is idle (or a few seconds) so the font paint and
-    // first interaction are not stuck behind the scroll library.
-    const onLoad = () => schedule(() => void start(), { timeout: 4000 });
+    const onLoad = () => schedule(() => void start(), { timeout: 1500 });
     if (document.readyState === "complete") onLoad();
     else window.addEventListener("load", onLoad, { once: true });
 
@@ -111,7 +109,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           progress.style.setProperty("--p", self.progress.toFixed(4));
           if (self.scroll() > 8) root.dataset.scrolled = "";
           else delete root.dataset.scrolled;
-          rollNavBall((self.progress * (progress.offsetWidth - 22)) / 11);
+          rollNavBall((self.progress * (progress.offsetWidth - 46)) / 11);
           const m = Math.round(self.progress * 90);
           if (clock && m !== minute) {
             minute = m;
@@ -177,7 +175,20 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
               scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
             })
             .to("[data-hero-name]", { yPercent: -18, scale: 0.9, opacity: 0.2 }, 0)
-            .to("[data-hero-numeral]", { yPercent: 10 }, 0);
+            .to("[data-hero-numeral]", { yPercent: 10 }, 0)
+            .to("[data-hero-pitch]", { yPercent: 14 }, 0)
+            .to("[data-hero-card]", { yPercent: -8 }, 0);
+
+          // The player-card shirt turns to show the name and number as you leave the hero.
+          gsap.fromTo(
+            "[data-shirt-3d]",
+            { "--scroll-flip": "0deg" },
+            {
+              "--scroll-flip": "180deg",
+              ease: "none",
+              scrollTrigger: { trigger: hero, start: "top top", end: "45% top", scrub: 0.5 },
+            }
+          );
         }
 
         // About: words light up one by one as the paragraph scrolls through.
@@ -206,8 +217,23 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             ),
         });
 
-        // Career path: pinned and scrubbed horizontally on large screens. The
-        // ball is passed to the active club, and scrolling settles on a card.
+        // Project cards rise in as they arrive beside the pitch.
+        $$("[data-project-card]").forEach((card) =>
+          gsap.fromTo(
+            card,
+            { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.9,
+              ease: "expo.out",
+              scrollTrigger: { trigger: card, start: "top 90%", once: true },
+            }
+          )
+        );
+
+        // Career path: pinned and scrubbed horizontally on large screens. Each
+        // time a new club becomes active the ball is passed to it.
         const season = $("[data-season]");
         const pin = $("[data-season-pin]");
         const track = $("[data-season-track]");
@@ -218,7 +244,6 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             stop.dataset.active = String(i === active);
           });
 
-        let stopSnapping = () => {};
         if (wide && season && pin && track && stops.length > 1) {
           season.dataset.horizontal = "true";
           const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
@@ -268,46 +293,8 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
               if (i !== active) passTo(i);
             },
           });
-          seasonTl.to(track, { x: () => -distance() }, 0);
+          seasonTl.to(track, { x: () => -distance() }, 0).to("[data-season-progress]", { scaleX: 1 }, 0);
           passTo(0, true);
-
-          // Snap to the nearest card once scrolling pauses. Each card owns
-          // enough scroll distance that one wheel tick cannot skip one.
-          let idle = 0;
-          let snapping = false;
-          const onSeasonScroll = () => {
-            const trigger = seasonTl.scrollTrigger;
-            if (!trigger || snapping) return;
-            const y = lenis?.scroll ?? window.scrollY;
-            if (y < trigger.start || y > trigger.end) return;
-            window.clearTimeout(idle);
-            idle = window.setTimeout(() => {
-              const triggerNow = seasonTl.scrollTrigger;
-              if (!triggerNow || snapping) return;
-              const yNow = lenis?.scroll ?? window.scrollY;
-              if (yNow < triggerNow.start - 8 || yNow > triggerNow.end + 8) return;
-              const span = Math.max(1, triggerNow.end - triggerNow.start);
-              const dest = Math.min(last, Math.max(0, Math.round(((yNow - triggerNow.start) / span) * last)));
-              const target = triggerNow.start + (dest / last) * span;
-              if (Math.abs(target - yNow) < 8) return;
-              snapping = true;
-              const done = () => {
-                snapping = false;
-              };
-              if (lenis) lenis.scrollTo(target, { duration: 0.4, force: true, lock: true, onComplete: done });
-              else {
-                window.scrollTo({ top: target, behavior: "smooth" });
-                window.setTimeout(done, 450);
-              }
-            }, 180);
-          };
-          if (lenis) lenis.on("scroll", onSeasonScroll);
-          else window.addEventListener("scroll", onSeasonScroll, { passive: true });
-          stopSnapping = () => {
-            window.clearTimeout(idle);
-            if (lenis) lenis.off("scroll", onSeasonScroll);
-            else window.removeEventListener("scroll", onSeasonScroll);
-          };
 
           $$("[data-season-card]", track).forEach((card) => {
             gsap.fromTo(
@@ -329,18 +316,11 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           });
 
           seasonGoto = (i) => {
-            const trigger = seasonTl.scrollTrigger;
-            if (!trigger) return false;
-            snapping = true;
-            const y = trigger.start + (i / last) * (trigger.end - trigger.start);
-            const done = () => {
-              snapping = false;
-            };
-            if (lenis) lenis.scrollTo(Math.min(y, trigger.end - 2), { duration: 1.1, force: true, lock: true, onComplete: done });
-            else {
-              window.scrollTo({ top: y });
-              window.setTimeout(done, 50);
-            }
+            const st = seasonTl.scrollTrigger;
+            if (!st) return false;
+            const y = st.start + ((i + 0.05) / last) * (st.end - st.start);
+            if (lenis) lenis.scrollTo(Math.min(y, st.end - 2), { duration: 1.2, force: true });
+            else window.scrollTo({ top: y });
             return true;
           };
         } else {
@@ -358,7 +338,6 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         }
 
         return () => {
-          stopSnapping();
           seasonGoto = null;
           if (season) delete season.dataset.horizontal;
           stops.forEach((stop) => {
@@ -372,7 +351,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     return mm;
   };
 
-  // Marks the section on screen. Rebuilt per view, after the pins exist.
+  // Rebuild scrollspy after the pins have set the section positions.
   const spyLinks = $$("[data-nav-link]");
   let shared: ScrollTriggerInstance[] = [];
   const buildShared = () => {

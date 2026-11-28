@@ -31,15 +31,19 @@ export function Squad() {
       className="relative border-t border-line px-5 py-24 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-7xl">
-        <SectionHeading title="The squad" subtitle="Skills" id="squad-title" />
+        <SectionHeading index="04" label="Skills" title="The squad" id="squad-title" />
         <p data-fade className="mt-6 max-w-2xl text-ink-soft">
-          Every skill from the résumé, numbered like a team sheet. Hover one to see where I&apos;ve used it.
+          A team sheet of languages, frameworks, and tools.
         </p>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {skills.map((group, gi) => (
             <div key={group.group} data-fade className="card rounded-2xl p-5 sm:p-6">
-              <h3 className="text-lg font-semibold">{group.group}</h3>
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-ink">
+                <span className={`legend-swatch legend-swatch--${SQUAD_LINES[gi]}`} aria-hidden />
+                {SQUAD_LINES[gi]}
+              </p>
+              <h3 className="mt-1 text-lg font-semibold">{group.group}</h3>
               <ol className="mt-4">
                 {group.items.map((item, ii) => {
                   const number = String(offsets[gi] + ii + 1).padStart(2, "0");

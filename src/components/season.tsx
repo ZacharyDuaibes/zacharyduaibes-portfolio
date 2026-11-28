@@ -1,6 +1,7 @@
 import { experience } from "@/content/profile";
 import { ArrowUpRightIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
+import { MiniKit } from "./shirt";
 import { SoccerBall } from "./soccer-ball";
 
 export function Season() {
@@ -14,11 +15,25 @@ export function Season() {
     >
       <div data-season-pin className="season-pin flex flex-col justify-center py-24 sm:py-32">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
-          <SectionHeading tone="band" id="season-title" title="The season" subtitle="Experience" />
+          <SectionHeading
+            tone="band"
+            index="02"
+            label="Experience"
+            id="season-title"
+            title={
+              <>
+                The season{" "}
+                <span className="block text-[0.42em] leading-none tracking-[0.02em] text-gold">
+                  2024 — Present · {experience.length} matchdays
+                </span>
+              </>
+            }
+          />
         </div>
 
         <ol data-season-track className="season-track mt-12 lg:mt-14">
-          {experience.map((role) => {
+          {experience.map((role, i) => {
+            const matchday = String(i + 1).padStart(2, "0");
             const current = role.period.includes("Present");
             return (
               <li
@@ -30,16 +45,30 @@ export function Season() {
               >
                 <div className="career-stop" aria-hidden>
                   <span data-stop-node className="career-stop__node" />
+                  <span className="career-stop__label">
+                    {role.period.split(" – ")[0]}
+                    <span className="text-band-muted/70"> · {role.org}</span>
+                  </span>
                 </div>
                 <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
-                  <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-gold">
-                    {role.period}
-                    {current ? (
-                      <span className="live-dot size-1.5 rounded-full bg-rm-red" role="img" aria-label="Current role" />
-                    ) : null}
-                  </p>
+                  <header className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-muted">
+                      Matchday {matchday}
+                      <span className="mt-1 flex items-center gap-2 text-gold">
+                        {role.period}
+                        {current ? (
+                          <span className="live-dot size-1.5 rounded-full bg-rm-red" role="img" aria-label="Current role" />
+                        ) : null}
+                      </span>
+                    </p>
+                    <MiniKit
+                      kit="home"
+                      number={matchday}
+                      className="size-14 shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6"
+                    />
+                  </header>
 
-                  <h3 className="mt-3 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
+                  <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
                     {role.org}
                   </h3>
                   <p className="mt-2 font-medium">
@@ -88,6 +117,11 @@ export function Season() {
           </li>
         </ol>
 
+        <div className="season-meter mx-auto mt-6 w-full max-w-7xl px-8" aria-hidden>
+          <div className="relative h-px bg-band-line">
+            <div data-season-progress className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-gold" />
+          </div>
+        </div>
       </div>
     </section>
   );

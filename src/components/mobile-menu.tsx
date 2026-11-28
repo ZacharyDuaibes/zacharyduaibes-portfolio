@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { profile } from "@/content/profile";
 
 export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
@@ -63,13 +62,6 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
             </li>
           ))}
         </ul>
-        <a
-          href={profile.links.resume}
-          download
-          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-rm-blue text-sm font-semibold text-white"
-        >
-          Download résumé
-        </a>
       </div>
     </div>
   );

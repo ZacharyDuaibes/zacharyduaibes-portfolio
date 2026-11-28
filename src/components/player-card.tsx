@@ -1,31 +1,35 @@
 import { playerStats, profile } from "@/content/profile";
 import { ShirtFlip } from "./shirt-flip";
 
-/** Compact player card for About: shirt, position and three career stats. */
 export function PlayerCard() {
   return (
-    <aside aria-label="Player card" data-player-card className="card relative w-full rounded-2xl p-4 text-ink">
-      <div className="flex items-center gap-4">
-        <div className="relative size-20 shrink-0 rounded-xl bg-surface p-1">
+    <aside
+      aria-label="Player card"
+      data-player-card
+      className="w-full max-w-[32rem] rounded-2xl border border-rm-navy/45 bg-white p-4 text-rm-navy shadow-[0_18px_45px_-35px_rgb(0_39_76/0.55)] lg:max-w-none lg:p-5"
+    >
+      <div className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 lg:grid-cols-[4.75rem_minmax(0,1fr)_auto] lg:gap-2.5">
+        <div className="aspect-square rounded-xl bg-[#f2f6fb] p-1.5">
           <ShirtFlip
-            label={`Flip shirt to see the back: ${profile.lastName}, number ${profile.shirtNumber}`}
+            label={`Flip shirt: ${profile.lastName}, number ${profile.shirtNumber}`}
             name={profile.lastName}
             number={profile.shirtNumber}
           />
         </div>
-        <div className="min-w-0">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">No. {profile.shirtNumber}</p>
-          <p className="mt-1 font-display text-xl font-extrabold uppercase leading-none tracking-tight text-heading">
-            {profile.position}
-          </p>
+        <div>
+          <p className="font-display text-xl font-extrabold uppercase leading-none tracking-tight">{profile.name}</p>
+          <p className="mt-1.5 text-xs leading-snug text-[#324d67]">{profile.position}</p>
         </div>
+        <p className="self-start font-display text-2xl font-black leading-none text-rm-blue" aria-label={`Number ${profile.shirtNumber}`}>
+          {profile.shirtNumber}
+        </p>
       </div>
 
-      <dl className="mt-4 grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+      <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-rm-navy/15 pt-3">
         {playerStats.map((stat) => (
-          <div key={stat.label} className="flex flex-col-reverse bg-card px-3 py-2.5">
-            <dt className="mt-1 text-xs leading-tight text-muted">{stat.label}</dt>
-            <dd className="font-display text-xl font-black leading-none text-heading">{stat.value}</dd>
+          <div key={stat.label} className="flex flex-col-reverse">
+            <dt className="mt-1 text-xs leading-tight text-[#324d67]">{stat.label}</dt>
+            <dd className="font-display text-xl font-black uppercase leading-none">{stat.value}</dd>
           </div>
         ))}
       </dl>

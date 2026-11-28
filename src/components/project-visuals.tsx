@@ -18,7 +18,7 @@ export function TerminalMock() {
   return (
     <div className={frame}>
       <Bar
-        title="zsh"
+        title="Terminal preview"
         aside={
           <span className="flex shrink-0 gap-1.5">
             <span className="size-2 rounded-full bg-white/25" />
@@ -27,14 +27,16 @@ export function TerminalMock() {
           </span>
         }
       />
-      <div className="flex min-h-0 flex-1 flex-col gap-2.5 px-4 py-3">
-        <p className="truncate text-white">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 px-4 py-2.5">
+        <p className="text-white">
           <span className="text-rm-gold">❯</span> tar -xzvf release.tar.gz
         </p>
-        <p className="border-l-2 border-rm-gold pl-3">Unpacks a gzip archive.</p>
-        <p className="truncate text-white">
+        <p className="border-l-2 border-rm-gold pl-3">
+          Extracts the archive and lists its files.
+        </p>
+        <p className="text-white">
           <span className="text-rm-gold">❯</span> git ch
-          <span className="text-white/60">eckout -b feature/</span>
+          <span className="text-white/60">eckout -b demo</span>
           <span className="mock-caret mock-anim ml-px inline-block h-[1.1em] w-[0.55em] translate-y-[0.2em] bg-[#bcd2e6]" />
         </p>
         <ul className="mt-auto flex items-center gap-2">
@@ -56,7 +58,10 @@ const shocked = [0.29, 0.26, 0.19, 0.15, 0.11];
 export function DashboardMock() {
   return (
     <div className={frame}>
-      <Bar title="Price shock" aside={<span className="shrink-0 text-white/60">sample</span>} />
+      <Bar
+        title="Weights · price shock"
+        aside={<span className="shrink-0 rounded-full border border-white/25 px-2 py-0.5">Sample data</span>}
+      />
       <div className="flex min-h-0 flex-1 items-end gap-3 px-4 pb-2 pt-3">
         {holdings.map((w, i) => (
           <div key={i} className="flex h-full flex-1 flex-col justify-end gap-1">
@@ -73,6 +78,7 @@ export function DashboardMock() {
               />
               <span className="block flex-1 rounded-t bg-rm-gold" style={{ height: `${(shocked[i] / holdings[0]) * 100}%` }} />
             </div>
+            <span className="text-center">P{i + 1}</span>
           </div>
         ))}
       </div>
@@ -141,9 +147,7 @@ export function FleetMapMock() {
         <span className="inline-flex items-center gap-2">
           <span className="size-2 rounded-sm bg-rm-gold" /> Charging nodes
         </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="size-2 rounded-full bg-white" /> Drones
-        </span>
+        <span>Telemetry</span>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ export function useView(): View {
 
 function PitchIcon() {
   return (
-    <svg viewBox="0 0 20 14" className="h-3.5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+    <svg viewBox="0 0 20 14" className="hidden h-3.5 w-5 min-[370px]:block" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <rect x="1" y="1" width="18" height="12" rx="1.5" />
       <path d="M10 1v12" />
       <circle cx="10" cy="7" r="2.2" />
@@ -24,7 +24,7 @@ function PitchIcon() {
 
 function RoomIcon() {
   return (
-    <svg viewBox="0 0 20 16" className="h-4 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 20 16" className="hidden h-4 w-5 min-[370px]:block" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden>
       <path d="M7 1.5 Q10 3 13 1.5 L17.5 3.5 L19 7.5 L16 8.5 L15.5 7 V15 H4.5 V7 L4 8.5 L1 7.5 L2.5 3.5 Z" />
     </svg>
   );
