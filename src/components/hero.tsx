@@ -11,13 +11,9 @@ const links = [
   { href: `mailto:${profile.email}`, label: "Email", Icon: MailIcon, external: false },
 ];
 
-// Set the initial curtain before paint. A failed hydration must still leave a usable page.
-const firstVisit = `try{if(!location.hash&&!scrollY&&new URLSearchParams(location.search).get('view')!=='room'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('walkout-seen')){document.documentElement.dataset.walkoutFirst='';setTimeout(()=>delete document.documentElement.dataset.walkoutFirst,3500)}}catch{}`;
-
 export function Hero() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: firstVisit }} />
       <Walkout
         name={
           <div className="walkout-name-depth">

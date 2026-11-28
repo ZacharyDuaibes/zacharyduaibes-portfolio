@@ -12,15 +12,18 @@ export function buildWalkoutScroll(gsap: typeof Gsap, hero: HTMLElement) {
   let captured = false;
   const pinDistance = () => Math.round(innerHeight * 1.35);
   const progress = { opening: 0 };
-  let scale = 1;
+  let scale = 1, shiftX = 0, shiftY = 0;
 
   function measure() {
     const stage = hero.getBoundingClientRect();
+    const previous = orb.style.transform;
+    orb.style.transform = "none";
     const ball = orb.getBoundingClientRect();
-    const cx = (ball.left + ball.width / 2 - stage.left) / stage.width;
-    const cy = (ball.top + ball.height / 2 - stage.top) / stage.height;
-    const radius = Math.hypot(Math.max(cx, 1 - cx) * stage.width, Math.max(cy, 1 - cy) * stage.height);
-    scale = (2.12 * radius) / orb.offsetWidth;
+    const navHeight = document.querySelector("[data-nav]")?.getBoundingClientRect().height ?? 72;
+    shiftX = stage.left + stage.width / 2 - ball.left - ball.width / 2;
+    shiftY = stage.top + (stage.height + navHeight) / 2 - ball.top - ball.height / 2;
+    scale = 2.12 * Math.hypot(stage.width / 2, stage.height / 2) / orb.offsetWidth;
+    orb.style.transform = previous;
     track.style.height = pinDistance() + "px";
   }
   function capture() {
@@ -72,14 +75,18 @@ export function buildWalkoutScroll(gsap: typeof Gsap, hero: HTMLElement) {
     },
   });
   timeline
-    .to(hero.querySelectorAll(".walkout-name-scroll,.walkout-details"), { yPercent: -27, opacity: 0, duration: .47 }, 0)
+    .to(hero.querySelectorAll(".walkout-name-scroll,.walkout-details"), { yPercent: -27, opacity: 0, duration: .18 }, 0)
     .to(hero.querySelectorAll(".walkout-card,.walkout-hud,.walkout-ground"), { opacity: 0, duration: .34 }, 0)
-    .to(hero.querySelector(".walkout-number-scroll"), { scale: 1.46, opacity: .18, duration: .62 }, 0)
-    .to(orb, { scale: () => scale, duration: .55, ease: "power1.in" }, .02)
+    .to(hero.querySelector(".walkout-number-scroll"), { scale: 1.46, opacity: .18, duration: .25 }, .18)
+    .to(orb, { scale: () => scale, x: () => shiftX, y: () => shiftY, transformOrigin: "50% 50%", duration: .27, ease: "power1.in" }, .43)
     .to(hero.querySelector(".walkout-lines"), { opacity: .22, duration: .20 }, .38)
-    .to(progress, { opening: 1.02, duration: .41, onUpdate: drawAperture }, .59);
+    .to(progress, { opening: 1.02, duration: .30, onUpdate: drawAperture }, .70);
+  const about = document.querySelector("#about > div");
+  if (about) timeline.fromTo(about, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .10, ease: "power2.out" }, .90);
 
   return () => {
+    timeline.scrollTrigger?.kill();
+    timeline.kill();
     track.style.removeProperty("height");
     hero.removeAttribute("data-open-tunnel");
     hero.style.removeProperty("pointer-events");

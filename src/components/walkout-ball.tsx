@@ -47,19 +47,8 @@ export function WalkoutBall({ night, active }: { night: boolean; active: boolean
   const animate = motion && visible && active && !failed;
   useEffect(() => {
     if (!animate || load || !window.WebGL2RenderingContext) return;
-    // Let the poster, fonts, and walkout finish before fetching the 3D renderer.
-    let idle: number | undefined;
-    const timer = window.setTimeout(() => {
-      if (window.requestIdleCallback) {
-        idle = window.requestIdleCallback(() => setLoad(true), { timeout: 1200 });
-      } else {
-        setLoad(true);
-      }
-    }, 1800);
-    return () => {
-      clearTimeout(timer);
-      if (idle !== undefined) window.cancelIdleCallback(idle);
-    };
+    const frame = requestAnimationFrame(() => setLoad(true));
+    return () => cancelAnimationFrame(frame);
   }, [animate, load]);
 
   return (
@@ -67,7 +56,7 @@ export function WalkoutBall({ night, active }: { night: boolean; active: boolean
       <Image src="/walkout-ball.webp" alt="" width={768} height={768} unoptimized
         className="absolute inset-0 block size-full" loading="eager" draggable={false} />
       {load && motion && !failed && (
-        <span className="absolute inset-0 block" style={{ opacity: ready ? 1 : 0 }}>
+        <span className="absolute inset-0 block" style={{ opacity: ready ? 1 : 0, transition: "opacity 200ms ease" }}>
           <BallFallback onFailure={onFailure}>
             <Suspense fallback={null}>
               <BallScene night={night} active={animate} onFailure={onFailure} onReady={onReady} />
