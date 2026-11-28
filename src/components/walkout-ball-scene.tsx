@@ -79,7 +79,7 @@ export default function BallScene({ active, ...surface }: SceneProps) {
       frameloop={active ? "always" : "never"}
       resize={{ offsetSize: true, scroll: false }}
       dpr={[1, 1.4]}
-      gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true, powerPreference: "low-power" }}
+      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
     >
       <MatchBall {...surface} />
     </Canvas>

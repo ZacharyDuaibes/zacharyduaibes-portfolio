@@ -85,7 +85,6 @@
 .walkout[data-night] .walkout-launch img { filter: drop-shadow(1px 0 2px #febe10a8); }
 .walkout[data-night] .walkout-ground { background: radial-gradient(ellipse closest-side, #0009, transparent); }
 .walkout-launch { height: 100%; cursor: pointer; transform-origin: 50% 70%; }
-.walkout[data-kicked] :is(.walkout-launch,.walkout-ground) { visibility: hidden; }
 .walkout-lower { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
 .walkout-tagline { max-width: 37ch; font-size: clamp(1rem, 1.52vw, 1.65rem); line-height: 1.27; text-wrap: balance; }
 .walkout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.25rem; }
@@ -103,10 +102,7 @@
 .walkout .player-card dl { margin-top: .6rem; padding-top: .55rem; }
 .walkout .player-card__name, .walkout .player-card__stat { font-size: 1.15rem; }
 .walkout-foot { border-top: 1px solid var(--rule); margin-top: clamp(1.1rem, 3vh, 2.25rem); padding-top: .8rem; }
-.walkout-lines { position: absolute; inset: 9% 4%; pointer-events: none; border: 1px solid var(--rule); opacity: 0;
-  background: linear-gradient(90deg, transparent 49.96%, var(--rule) 50%, transparent 50.04%), radial-gradient(circle closest-side, transparent 48.8%,var(--rule) 49%,transparent 49.25%); }
 .walkout-flash { position: fixed; inset: 0; pointer-events: none; background: white; opacity: 0; z-index: 72; }
-.walkout-landing { position: fixed; width: 22px; aspect-ratio: 1; z-index: 74; pointer-events: none; background: url("/walkout-ball.webp") center / contain no-repeat; }
 
 .walkout-intro { display: none; }
 .walkout-intro[open], html[data-walkout-first] .walkout-intro {
@@ -161,18 +157,13 @@
   html[data-walkout-first] .walkout-intro { display: none; }
   .walkout [class$="-depth"] { transform: none; }
 }
-.walkout[data-open-tunnel] { background: transparent; }
-.walkout[data-open-tunnel] :is(.walkout-number-scroll,.walkout-lines) { visibility: hidden; }
-.walkout-zoom-frame { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
-.walkout[data-zooming] .walkout-launch { visibility: hidden; }
-.walkout[data-zooming]:not([data-kicked]) .walkout-zoom-frame { display: block; }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .walkout-orb { will-change: transform; }
+  .ball-in-play .walkout-orb-depth { transform: none; }
 }
 
 .walkout:not([data-night]) .walkout-hud { color: rgb(0 39 76 / 70%); }
 .walkout-hud button { letter-spacing: .12em; }
-.walkout[data-zooming] .walkout-orb-depth { transform: none; }
 @media (min-width:768px) { .walkout-stage { align-items:flex-end; margin-bottom:.8rem; } }
 @media (max-width:767px) { .walkout-switches { gap:.45rem; } .walkout-toprail { padding-block:.45rem; } }
 html:not([data-view="room"]) .site-nav nav { height:3.1rem; }
@@ -181,3 +172,6 @@ html:not([data-view="room"]) .scroll-progress__rider { top:2px; flex-direction:r
 html:not([data-view="room"]) .scroll-progress__minute { margin:0; }
 
 .walkout-counter > span { display: inline-block; width: 1ch; text-align: center; }
+
+.walkout-stage { z-index: 2; pointer-events: none; }
+.walkout-launch { pointer-events: auto; }
