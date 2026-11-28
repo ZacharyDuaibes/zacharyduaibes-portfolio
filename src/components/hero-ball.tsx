@@ -6,7 +6,7 @@ import { WalkoutIntro } from "./walkout-intro";
 import { WalkoutBall } from "./walkout-ball";
 import { playWalkoutSound } from "./walkout-sound";
 
-import { PLAY_WALKOUT } from "./walkout-scroll";
+import { PLAY_WALKOUT, WALKOUT_READY } from "./walkout-scroll";
 
 const IN_PLAY = "ball-in-play";
 const timeFormat = new Intl.DateTimeFormat("en-CA", {
@@ -44,15 +44,22 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
   const [held, setHeld] = useState(false);
   const [lights, setLights] = useState(false);
   const [entered, setEntered] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [seen, setSeen] = useState(false);
   const [resting, setResting] = useState(true);
   const night = held || lights;
-  const finish = useCallback(() => { setIntroDone(true); }, []);
+  const finish = useCallback(() => { setEntered(true); setIntroDone(true); }, []);
   const reveal = useCallback(() => {
     setEntered(true);
+    setRevealed(true);
     if (audible.current && audio.current) playWalkoutSound(audio.current, "crowd");
   }, []);
+
+  useEffect(() => {
+    if (introDone) window.dispatchEvent(new Event(WALKOUT_READY));
+  }, [introDone]);
   const toggleSound = async () => {
     const next = !audible.current;
     audible.current = next;
@@ -139,7 +146,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
     <WalkoutIntro sound={sound} toggleSound={toggleSound} onFinish={finish} onReveal={reveal} />
     <div className="walkout-track">
       <section ref={hero} id="top" data-hero className="walkout" data-night={night || undefined}
-        data-entered={entered || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
+        data-entered={entered || undefined} data-revealed={revealed || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
         <div className="walkout-frame">
           <div className="walkout-toprail walkout-hud">
             <span className="walkout-minute">MIN 0&apos;</span>
@@ -154,8 +161,9 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
             <div className="walkout-orb">
               <div className="walkout-orb-depth">
                 <div className="walkout-ground" aria-hidden />
-                <div className="walkout-launch" aria-hidden onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
-                  <WalkoutBall night={night} active={seen && resting} />
+                <div className="walkout-launch" aria-hidden onPointerEnter={event => setHovered(event.pointerType === "mouse")}
+                  onPointerLeave={() => setHovered(false)} onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
+                  <WalkoutBall night={night} active={seen && resting && introDone} hovered={hovered} />
                 </div>
               </div>
             </div>

@@ -12,7 +12,7 @@ class BallFallback extends Component<{ children: ReactNode; onFailure: () => voi
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export function WalkoutBall({ night, active }: { night: boolean; active: boolean }) {
+export function WalkoutBall({ night, active, hovered }: { night: boolean; active: boolean; hovered: boolean }) {
   const host = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   const [motion, setMotion] = useState(false);
@@ -59,7 +59,7 @@ export function WalkoutBall({ night, active }: { night: boolean; active: boolean
         <span className="absolute inset-0 block" style={{ opacity: ready ? 1 : 0, transition: "opacity 200ms ease" }}>
           <BallFallback onFailure={onFailure}>
             <Suspense fallback={null}>
-              <BallScene night={night} active={animate} onFailure={onFailure} onReady={onReady} />
+              <BallScene night={night} active={animate} hovered={hovered} onFailure={onFailure} onReady={onReady} />
             </Suspense>
           </BallFallback>
         </span>
