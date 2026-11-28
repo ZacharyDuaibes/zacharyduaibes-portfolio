@@ -182,3 +182,9 @@ Layouts checked at 390×844 and 1440×900, in light and dark, with reduced motio
 - [ ] **Pitch lineups**: each project's dots (`projects[].lineup`) use only stack items and bullet facts from the résumé. Reorder or relabel them freely; formations are computed from the line counts.
 - [ ] Optional: a headshot or project screenshots. None were provided, so the site uses only type and SVG.
 - [ ] Known build notice: Next can't compute fallback metrics for Big Shoulders. This is harmless; CLS is 0.
+
+## Tunnel walkout hero
+
+1. Keep the name and ball poster in the initial HTML. Compose the gold 16, compact player card, Ottawa clock and floodlights around them.
+2. Connect the session intro, lazy 3D ball, kickoff and desktop circular reveal. Keep mobile and reduced-motion paths independent of pinning.
+3. Run lint and the production build, exercise the four requested widths and verify the commit on the PR branch.
