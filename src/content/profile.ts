@@ -150,6 +150,7 @@ export type Project = {
   rating: { label: string; value: string }[];
   /** The role highlighted by the gold 16 dot. */
   role: string;
+  pitchRole?: string;
   lineup: Component[];
 };
 
@@ -162,8 +163,8 @@ export const projects: Project[] = [
       { label: "Python", line: "keeper", ref: "chip:Python" },
       { label: "SQLite", line: "defence", ref: "chip:SQLite" },
       { label: "Background jobs", line: "defence", ref: "bullet:1" },
-      { label: "77 pytest tests", line: "defence", ref: "stat:Testing" },
-      { label: "macOS + Linux CI", line: "defence", ref: "stat:Platforms" },
+      { label: "77 pytest tests", line: "defence", ref: "stat:Tests" },
+      { label: "macOS + Linux CI", line: "defence", ref: "stat:CI" },
       { label: "Groq API", line: "midfield", ref: "chip:Groq API" },
       { label: "Explain", line: "midfield", ref: "bullet:0" },
       { label: "Ranking", line: "midfield", ref: "bullet:0" },
@@ -181,8 +182,8 @@ export const projects: Project[] = [
     href: "https://github.com/ZacharyDuaibes/ai-terminal-assistant",
     rating: [
       { label: "Focus", value: "Developer tooling" },
-      { label: "Testing", value: "77 pytest tests" },
-      { label: "Platforms", value: "macOS + Linux CI" },
+      { label: "Tests", value: "77 pytest tests" },
+      { label: "CI", value: "macOS + Linux" },
     ],
   },
   {
@@ -214,13 +215,14 @@ export const projects: Project[] = [
     rating: [
       { label: "Stage", value: "In progress" },
       { label: "Focus", value: "Price-shock simulation" },
-      { label: "Roadmap", value: "API + data services" },
+      { label: "Plan", value: "API + data services" },
     ],
   },
   {
     id: "polaris",
     short: "Polaris",
     role: "Built the fleet dashboard",
+    pitchRole: "Fleet dashboard",
     lineup: [
       { label: "TypeScript", line: "keeper", ref: "chip:TypeScript" },
       { label: "MongoDB", line: "defence", ref: "chip:MongoDB" },
@@ -228,7 +230,7 @@ export const projects: Project[] = [
       { label: "Solana fees", line: "defence", ref: "bullet:0" },
       { label: "Routing", line: "midfield", ref: "bullet:0" },
       { label: "Charging nodes", line: "midfield", ref: "bullet:0" },
-      { label: "4 APIs", line: "midfield", ref: "stat:Integrations" },
+      { label: "4 APIs", line: "midfield", ref: "stat:APIs" },
       { label: "React dashboard", line: "attack", ref: "chip:React" },
       { label: "150+ drones", line: "attack", ref: "stat:Scale" },
       { label: "Live demo", line: "attack", ref: "bullet:1" },
@@ -245,9 +247,8 @@ export const projects: Project[] = [
     href: "https://github.com/ZacharyDuaibes/Polaris",
     badge: "Top 3 · McGill AeroHacks",
     rating: [
-      { label: "Result", value: "Top 3 · McGill AeroHacks" },
       { label: "Scale", value: "150+ drones" },
-      { label: "Integrations", value: "4 APIs" },
+      { label: "APIs", value: "4 APIs" },
     ],
   },
 ];

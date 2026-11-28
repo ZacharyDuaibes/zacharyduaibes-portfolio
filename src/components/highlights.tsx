@@ -35,15 +35,15 @@ export function Highlights() {
 
             <Pitch />
 
-            <nav aria-label="Projects" className="mt-4">
+            <nav aria-label="Projects" className="mt-3 sm:mt-4">
               <ol className="grid grid-cols-3 gap-2">
                 {projects.map((project, i) => (
-                  <li key={project.id}>
+                  <li key={project.id} className="min-w-0">
                     <a
                       href={`#project-${project.id}`}
                       data-formation-tab={i}
                       aria-current={i === 0 ? "true" : undefined}
-                      className="formation-tab flex min-h-12 flex-col justify-center rounded-xl border border-line bg-card px-3 py-2 transition-[border-color,background-color] duration-200 hover:border-rm-blue"
+                      className="formation-tab flex h-full min-h-12 flex-col justify-center rounded-xl border border-line bg-card px-3 py-2 transition-[border-color,background-color] duration-200 hover:border-rm-blue"
                     >
                       <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                         {String(i + 1).padStart(2, "0")} · {formationName(project)}

@@ -20,7 +20,7 @@ export function Hero() {
     >
       <div data-hero-pitch className="hero-pitch-bg pointer-events-none absolute -inset-y-24 inset-x-0 -z-10" aria-hidden />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14 xl:gap-24">
+      <div className="hero-grid mx-auto grid w-full max-w-7xl items-center gap-10">
         <div className="min-w-0">
           <p className="relative z-10 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-ink sm:text-sm">
             Backend · Infra · ML
@@ -51,7 +51,7 @@ export function Hero() {
             </div>
           </div>
 
-          <p className="mt-5 max-w-xl text-lg leading-snug text-ink-soft sm:mt-7 sm:text-xl">
+          <p className="mt-5 max-w-xl text-balance text-lg leading-snug text-ink-soft sm:mt-7 sm:text-xl">
             Computer Science at Carleton. Open to Summer 2027 internships.
           </p>
 
@@ -84,7 +84,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative">
+        <div className="hero-player relative">
           <div data-hero-card>
             <div className="hero-card-entrance">
               <PlayerCard />

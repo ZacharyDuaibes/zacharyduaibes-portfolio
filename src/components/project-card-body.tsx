@@ -72,10 +72,10 @@ export function ProjectCardBody({
         <Visual />
       </div>
 
-      <dl className="mt-5 grid grid-cols-3 gap-3 border-y border-line py-3">
+      <dl className="mt-5 grid auto-cols-fr grid-flow-col gap-3 border-y border-line py-3">
         {project.rating.map((r) => (
           <div key={r.label} data-ref={`stat:${r.label}`} className="ref-target flex min-w-0 flex-col-reverse">
-            <dt className="mt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-muted">{r.label}</dt>
+            <dt className="mt-0.5 whitespace-nowrap font-mono text-xs uppercase tracking-[0.08em] text-muted">{r.label}</dt>
             <dd className="font-display text-lg font-extrabold uppercase leading-tight tracking-wide text-ink">{r.value}</dd>
           </div>
         ))}
@@ -89,16 +89,11 @@ export function ProjectCardBody({
             </li>
           ))}
           {project.planned?.map((tech) => (
-            <li key={tech} data-ref={`chip:${tech}`} className="ref-target chip chip--planned">
+            <li key={tech} data-ref={`chip:${tech}`} className="ref-target chip chip--planned" title="Planned">
               <span className="sr-only">Planned: </span>
               {tech}
             </li>
           ))}
-          {project.planned ? (
-            <li className="pl-1 font-mono text-xs uppercase tracking-[0.12em] text-muted" aria-hidden>
-              Dashed = planned
-            </li>
-          ) : null}
         </ul>
         <a
           href={project.href}

@@ -251,17 +251,19 @@ html[data-view="room"] .scroll-progress__rider {
     gap: 1.5rem;
   }
 }
-.season-meter {
+.season-meter,
+.season-edge {
   display: none;
 }
 .season[data-horizontal="true"] .season-pin {
-  min-height: 100svh;
-  padding-block: 5rem 1.25rem;
+  min-height: min(100svh, 40rem);
+  justify-content: flex-start;
+  padding-block: clamp(5.5rem, 10vh, 7rem) clamp(2.5rem, 4vh, 3rem);
 }
 .season[data-horizontal="true"] h2 {
   font-size: clamp(2.75rem, 5vw, 4.5rem);
 }
-.season[data-horizontal="true"] .season-track {
+.season[data-horizontal="true"] .season-track-frame {
   margin-top: 1.75rem;
 }
 .season[data-horizontal="true"] .season-track {
@@ -271,16 +273,40 @@ html[data-view="room"] .scroll-progress__rider {
   margin-inline: 0;
   padding-left: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
   padding-right: 10vw;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 1.25rem;
   will-change: transform;
 }
 .season[data-horizontal="true"] .season-card {
-  width: clamp(24rem, 31vw, 29rem);
+  width: clamp(25.5rem, 31vw, 29rem);
   flex-shrink: 0;
 }
-.season[data-horizontal="true"] .season-meter {
+.season[data-horizontal="true"] .season-meter,
+.season[data-horizontal="true"] .season-edge {
   display: block;
+}
+.season-edge {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: clamp(2.5rem, 5vw, 6rem);
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--band));
+  transition: opacity 0.25s ease;
+}
+.season[data-at-end] .season-edge {
+  opacity: 0;
+}
+.season-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--band-muted);
+  border-radius: 50%;
+}
+.season-dot[data-current] {
+  background: var(--gold);
+  border-color: var(--gold);
 }
 
 /* Career path: each role is a club stop. Vertical timeline by default,
@@ -354,7 +380,30 @@ html[data-view="room"] .scroll-progress__rider {
   display: none;
 }
 .season[data-horizontal="true"] .season-card {
+  display: flex;
+  flex-direction: column;
   padding-left: 0;
+}
+.season[data-horizontal="true"] .career-card {
+  flex: 1;
+  padding: clamp(1.25rem, 1.6vw, 1.5rem);
+}
+.season[data-horizontal="true"] .career-card > header svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.season[data-horizontal="true"] .career-card > h3 {
+  margin-top: 0.875rem;
+  font-size: clamp(1.875rem, 2.5vw, 2.25rem);
+}
+.season[data-horizontal="true"] .career-card > ul {
+  margin-top: 0.875rem;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.season[data-horizontal="true"] .career-card > .career-stack {
+  padding-top: 0.75rem;
 }
 .season[data-horizontal="true"] .season-card::before {
   left: 7px;
@@ -539,10 +588,18 @@ html:not([data-view="room"]) [data-view-room] {
     gap: 2.5rem;
   }
 }
-@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) {
   .pitch-col {
     position: sticky;
     top: 5.5rem;
+  }
+  .pitch-col .pitch {
+    max-height: max(14rem, calc(100svh - 12rem));
+  }
+}
+@media (max-width: 639px) {
+  .highlights-board {
+    gap: 1rem;
   }
 }
 .formation-label {
@@ -593,7 +650,8 @@ html:not([data-view="room"]) [data-view-room] {
 }
 @media (max-width: 639px) {
   .pitch {
-    aspect-ratio: 74 / 111;
+    height: min(20rem, 88vw);
+    aspect-ratio: auto;
   }
   .pitch-lines--land {
     display: none;
@@ -605,7 +663,17 @@ html:not([data-view="room"]) [data-view-room] {
     inset: 2.7% 4.05%;
   }
   .pitch-slot {
-    transform: translate(calc(var(--w) * 1cqw), calc((100 - var(--d)) * 1cqh));
+    --mobile-depth: var(--md0);
+    --mobile-width: var(--mw0);
+    transform: translate(calc(var(--mobile-width) * 1cqw), calc((100 - var(--mobile-depth)) * 1cqh));
+  }
+  .pitch[data-active="1"] .pitch-slot {
+    --mobile-depth: var(--md1);
+    --mobile-width: var(--mw1);
+  }
+  .pitch[data-active="2"] .pitch-slot {
+    --mobile-depth: var(--md2);
+    --mobile-width: var(--mw2);
   }
 }
 .pitch-dot {
@@ -654,9 +722,9 @@ html:not([data-view="room"]) [data-view-room] {
   padding: 0.125rem 0.375rem;
   border-radius: 0.375rem;
   background: rgb(0 24 46 / 0.78);
-  font-size: 0.75rem;
+  font-size: clamp(12px, 0.95vw, 14px);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   text-align: center;
   transition: background-color 0.2s ease;
 }
@@ -697,7 +765,7 @@ html:not([data-view="room"]) [data-view-room] {
     background-color 0.2s ease,
     box-shadow 0.2s ease;
 }
-.ref-target[data-hot] {
+.ref-target[data-hot]:not([data-ref="tagline"]) {
   background: color-mix(in oklab, var(--rm-blue) 10%, transparent);
   box-shadow: 0 0 0 4px color-mix(in oklab, var(--rm-blue) 10%, transparent);
 }
@@ -983,14 +1051,25 @@ li.ref-target[data-hot]:not(.chip) {
   inset: 0 0 0 auto;
   width: min(36rem, 100vw);
   max-width: 100vw;
-  height: 100dvh;
-  max-height: 100dvh;
-  margin: 0;
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  margin: auto 0 auto auto;
   padding: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-left: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-right: 0;
+  border-radius: 1.25rem 0 0 1.25rem;
   box-shadow: -40px 0 80px -40px rgb(0 39 76 / 0.5);
+}
+@media (max-width: 639px) {
+  .room-panel {
+    border-left: 0;
+    border-radius: 1.25rem;
+  }
+}
+.room-panel__display {
+  background-image: radial-gradient(ellipse at center, var(--card) 5%, transparent 74%);
 }
 .overlay-dialog::backdrop {
   background: rgb(0 24 46 / 0.55);
@@ -1001,6 +1080,10 @@ li.ref-target[data-hot]:not(.chip) {
 }
 .overlay-dialog:not(.room-panel)[open] {
   animation: fade-up 0.3s var(--ease-out-expo);
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes panel-in {
   from {
@@ -1081,7 +1164,7 @@ html.scroll-locked {
   container-type: inline-size;
 }
 .hero-wordmark {
-  font-size: clamp(2.75rem, 18cqw, 9rem);
+  font-size: clamp(2.75rem, 18cqw, 13.75rem);
   line-height: 0.93;
   letter-spacing: -0.025em;
 }
@@ -1093,7 +1176,26 @@ html.scroll-locked {
   opacity: 0.59;
 }
 @media (min-width: 1024px) {
-  .hero-numeral { right: 12%; }
+  .hero-grid {
+    max-width: clamp(80rem, 88vw, 105rem);
+    grid-template-columns: minmax(0, 1fr) clamp(18rem, 22vw, 26rem);
+    gap: clamp(3rem, 4vw, 5rem);
+  }
+  .hero-numeral {
+    right: 2%;
+    width: min(70%, clamp(31rem, 36vw, 44rem));
+  }
+  .hero-player {
+    translate: clamp(-5rem, -4vw, -2rem) -2rem;
+  }
+  .player-card {
+    --player-shirt: clamp(4.75rem, 6.2vw, 7.5rem);
+    padding: clamp(1.25rem, 1.55vw, 1.875rem);
+  }
+  .player-card__name,
+  .player-card__stat {
+    font-size: clamp(1.25rem, 1.7vw, 1.875rem);
+  }
 }
 .reveal-line {
   display: block;

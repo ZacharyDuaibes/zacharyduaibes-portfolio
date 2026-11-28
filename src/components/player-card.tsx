@@ -6,9 +6,9 @@ export function PlayerCard() {
     <aside
       aria-label="Player card"
       data-player-card
-      className="w-full max-w-[32rem] rounded-2xl border border-rm-navy/45 bg-white p-4 text-rm-navy shadow-[0_18px_45px_-35px_rgb(0_39_76/0.55)] lg:max-w-none lg:p-5"
+      className="player-card w-full max-w-[32rem] rounded-2xl border border-rm-navy/45 bg-white p-4 text-rm-navy shadow-[0_18px_45px_-35px_rgb(0_39_76/0.55)] lg:max-w-none"
     >
-      <div className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 lg:grid-cols-[4.75rem_minmax(0,1fr)_auto] lg:gap-2.5">
+      <div className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 lg:grid-cols-[var(--player-shirt)_minmax(0,1fr)_auto]">
         <div className="aspect-square rounded-xl bg-[#f2f6fb] p-1.5">
           <ShirtFlip
             label={`Flip shirt: ${profile.lastName}, number ${profile.shirtNumber}`}
@@ -17,7 +17,7 @@ export function PlayerCard() {
           />
         </div>
         <div>
-          <p className="font-display text-xl font-extrabold uppercase leading-none tracking-tight">{profile.name}</p>
+          <p className="player-card__name font-display text-xl font-extrabold uppercase leading-none tracking-tight">{profile.name}</p>
           <p className="mt-1.5 text-xs leading-snug text-[#324d67]">{profile.position}</p>
         </div>
         <p className="self-start font-display text-2xl font-black leading-none text-rm-blue" aria-label={`Number ${profile.shirtNumber}`}>
@@ -29,7 +29,7 @@ export function PlayerCard() {
         {playerStats.map((stat) => (
           <div key={stat.label} className="flex flex-col-reverse">
             <dt className="mt-1 text-xs leading-tight text-[#324d67]">{stat.label}</dt>
-            <dd className="font-display text-xl font-black uppercase leading-none">{stat.value}</dd>
+            <dd className="player-card__stat font-display text-xl font-black uppercase leading-none">{stat.value}</dd>
           </div>
         ))}
       </dl>

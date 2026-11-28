@@ -145,7 +145,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
       {
         motion: "(prefers-reduced-motion: no-preference)",
         reduce: "(prefers-reduced-motion: reduce)",
-        wide: "(min-width: 1024px) and (min-height: 800px)",
+        wide: "(min-width: 1024px) and (min-height: 740px)",
       },
       (ctx) => {
         const { motion, reduce, wide } = ctx.conditions as Record<string, boolean>;
@@ -218,16 +218,17 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         });
 
         // Project cards rise in as they arrive beside the pitch.
+        const stackedPitch = window.matchMedia("(min-width: 1024px)").matches;
         $$("[data-project-card]").forEach((card) =>
           gsap.fromTo(
             card,
-            { opacity: 0, y: 40 },
+            { opacity: 0, y: stackedPitch ? 40 : 22 },
             {
               opacity: 1,
               y: 0,
               duration: 0.9,
               ease: "expo.out",
-              scrollTrigger: { trigger: card, start: "top 90%", once: true },
+              scrollTrigger: { trigger: card, start: stackedPitch ? "top 90%" : "top bottom", once: true },
             }
           )
         );
@@ -238,11 +239,15 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         const pin = $("[data-season-pin]");
         const track = $("[data-season-track]");
         const stops = $$("[data-stop]");
-        const markStops = (reached: number, active: number) =>
+        const progressDots = $$("[data-season-dot]");
+        const markStops = (reached: number, active: number) => {
           stops.forEach((stop, i) => {
             stop.dataset.reached = String(i <= reached);
             stop.dataset.active = String(i === active);
           });
+          progressDots.forEach((dot, i) => dot.toggleAttribute("data-current", i === active));
+          if (season) season.toggleAttribute("data-at-end", active === stops.length - 1);
+        };
 
         if (wide && season && pin && track && stops.length > 1) {
           season.dataset.horizontal = "true";
@@ -339,7 +344,10 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
 
         return () => {
           seasonGoto = null;
-          if (season) delete season.dataset.horizontal;
+          if (season) {
+            delete season.dataset.horizontal;
+            delete season.dataset.atEnd;
+          }
           stops.forEach((stop) => {
             delete stop.dataset.reached;
             delete stop.dataset.active;

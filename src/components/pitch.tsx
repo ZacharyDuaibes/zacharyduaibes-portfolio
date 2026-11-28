@@ -29,14 +29,23 @@ export const formationName = (project: Project) =>
  * formation; me is always the last slot.
  */
 function positions(project: Project) {
-  const me: Slot = { label: `Me: ${project.role}`, ref: "role", line: "midfield", me: true };
+  const me: Slot = { label: `Me: ${project.pitchRole ?? project.role}`, ref: "role", line: "midfield", me: true };
   const lines = arrange(project, me);
   const place = (slot: Slot) => {
     const line = lines[LINE_ORDER.indexOf(slot.line)];
     const k = line.indexOf(slot);
-    // Back fours (and wider) stagger slightly so neighbouring labels never collide.
-    const zigzag = line.length >= 4 ? (k % 2 ? 4 : -4) : 0;
-    return { ...slot, d: DEPTH[slot.line] + zigzag, w: 8 + ((k + 0.5) / line.length) * 84 };
+    // Stagger crowded lines and make room around the keeper on the shorter pitch.
+    const stagger = line.length >= 4 ? (k % 2 ? 1 : -1) : 0;
+    const mobileStagger = slot.line === "defence" && stagger < 0 ? -5 : stagger * 7;
+    const width = 8 + ((k + 0.5) / line.length) * 84;
+    const centreBackOffset = slot.line === "defence" && line.length === 4 ? [0, -5, 5.5, 0][k] : 0;
+    return {
+      ...slot,
+      d: DEPTH[slot.line] + stagger * (slot.me ? 2 : 4),
+      mobileDepth: Math.max(9, DEPTH[slot.line] + mobileStagger),
+      mobileWidth: width + centreBackOffset,
+      w: width,
+    };
   };
   return [...lines.flat().filter((s) => !s.me), me].map(place);
 }
@@ -97,7 +106,9 @@ export function Pitch() {
           const vars: Record<string, string> = {};
           boards.forEach((board, p) => {
             vars[`--d${p}`] = String(board[i].d);
+            vars[`--md${p}`] = String(board[i].mobileDepth);
             vars[`--w${p}`] = String(board[i].w);
+            vars[`--mw${p}`] = String(board[i].mobileWidth);
           });
           const me = boards[0][i].me;
           return (
@@ -115,6 +126,7 @@ export function Pitch() {
                   <span
                     key={p}
                     data-p={p}
+                    title={board[i].planned ? "Planned" : undefined}
                     className={`pitch-dot__label pitch-dot__label--${board[i].line} ${board[i].planned ? "is-planned" : ""}`}
                   >
                     {board[i].label}

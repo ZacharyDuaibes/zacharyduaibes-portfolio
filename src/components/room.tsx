@@ -254,7 +254,7 @@ export function Room() {
                     <span className="mt-1 block text-sm text-ink-soft">{project.name}</span>
                     <span className="mt-2 block font-mono text-xs text-muted">{project.date}</span>
                     {project.badge ? (
-                      <span className="mt-2 inline-block rounded-full bg-rm-navy px-2.5 py-1 font-mono text-xs font-semibold text-gold">
+                      <span className="mb-2 mt-3 inline-block rounded-full bg-rm-navy px-3 py-1.5 font-mono text-xs font-semibold text-gold">
                         {project.badge}
                       </span>
                     ) : null}
@@ -292,7 +292,7 @@ export function Room() {
         className="room-panel overlay-dialog bg-bg text-ink"
       >
         {item ? (
-          <div className="flex min-h-full flex-col">
+          <div className="flex flex-col">
             <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg/95 px-5 py-3 backdrop-blur sm:px-7">
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
                 {item.kind === "role" ? `Shirt ${item.index + 1} of ${experience.length}` : `Trophy ${item.index + 1} of ${projects.length}`}
@@ -318,11 +318,18 @@ export function Room() {
               </div>
             </div>
 
-            <div className="flex-1 px-5 py-6 sm:px-7" data-kit-card data-in-view="true">
+            <div className="px-5 py-6 sm:px-7 sm:py-8" data-kit-card data-in-view="true">
               {item.kind === "role" ? (
                 <RolePanel role={item.role} index={item.index} flipped={flipped} onFlip={() => setFlipped((v) => !v)} />
               ) : (
-                <ProjectCardBody project={item.project} index={item.index} heading="h2" titleId="room-panel-title" />
+                <>
+                  <div className="room-panel__display mb-6 grid place-items-center rounded-2xl border border-line bg-surface py-3">
+                    <div className="w-[clamp(6.5rem,22vw,9rem)]">
+                      <Trophy tone={item.project.badge ? "gold" : item.project.planned ? "outline" : "silver"} />
+                    </div>
+                  </div>
+                  <ProjectCardBody project={item.project} index={item.index} heading="h2" titleId="room-panel-title" />
+                </>
               )}
             </div>
           </div>
@@ -335,8 +342,8 @@ export function Room() {
 function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number; flipped: boolean; onFlip: () => void }) {
   return (
     <div>
-      <div className="grid grid-cols-[minmax(4rem,1fr)_minmax(0,2fr)] items-center gap-4 sm:grid-cols-[9rem_1fr]">
-        <div className="[perspective:900px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] items-center gap-4 sm:grid-cols-[minmax(0,12.5rem)_minmax(0,1fr)] sm:gap-6">
+        <div className="room-panel__display rounded-2xl border border-line bg-surface p-2 [perspective:900px] sm:p-3">
           <div className={`room-shirt relative aspect-square ${flipped ? "is-flipped" : ""}`}>
             <span className="room-shirt__face absolute inset-0">
               <SponsorShirt sponsor={role.short} number={String(index + 1).padStart(2, "0")} />
@@ -351,7 +358,7 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
             Matchday {String(index + 1).padStart(2, "0")}
             {isCurrent(role) ? <span className="live-dot size-1.5 rounded-full bg-rm-red" aria-hidden /> : null}
           </p>
-          <h2 id="room-panel-title" className="mt-1 font-display text-4xl font-black uppercase leading-[0.9] text-heading">
+          <h2 id="room-panel-title" className="mt-1 font-display text-[clamp(1.75rem,8vw,2.25rem)] font-black uppercase leading-[0.9] text-heading">
             {role.org}
           </h2>
           <p className="mt-2 font-medium">
@@ -367,7 +374,7 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
         </div>
       </div>
 
-      <ul className="mt-5 flex flex-col gap-3 text-[15px] leading-relaxed">
+      <ul className="mt-6 flex flex-col gap-3 border-t border-line pt-5 text-[15px] leading-relaxed">
         {role.points.map((point) => (
           <li key={point} className="relative pl-5">
             <span className="absolute left-0 top-[0.62em] size-2 rounded-full bg-rm-blue" aria-hidden />
