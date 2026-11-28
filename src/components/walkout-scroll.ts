@@ -1,95 +1,74 @@
 import type { gsap as Gsap } from "gsap";
+import { scrollToTarget } from "@/lib/view";
 
-// The hero itself is the mask. Its opening exposes the real page underneath,
-// keeping About's text selection, landmarks, animation and anchors intact.
-export function buildWalkoutScroll(gsap: typeof Gsap, hero: HTMLElement) {
-  const track = hero.parentElement!;
+export const PLAY_WALKOUT = "walkout:play";
+
+function buildKickTimeline(gsap: typeof Gsap, hero: HTMLElement, track: HTMLElement) {
   const orb = hero.querySelector<HTMLElement>(".walkout-orb")!;
-  const frame = orb.querySelector<HTMLCanvasElement>(".walkout-zoom-frame")!;
-  const context = frame.getContext("2d");
-  const still = document.createElement("canvas");
-  const source = still.getContext("2d");
-  let captured = false;
-  const pinDistance = () => Math.round(innerHeight * 1.35);
-  const progress = { opening: 0 };
-  let scale = 1, shiftX = 0, shiftY = 0;
-
+  const flash = document.querySelector<HTMLElement>(".walkout-flash")!;
+  const distance = () => Math.round(innerHeight * 1.12);
+  let x = 0, y = 0, scale = 1;
   function measure() {
-    const stage = hero.getBoundingClientRect();
     const previous = orb.style.transform;
     orb.style.transform = "none";
     const ball = orb.getBoundingClientRect();
-    const navHeight = document.querySelector("[data-nav]")?.getBoundingClientRect().height ?? 72;
-    shiftX = stage.left + stage.width / 2 - ball.left - ball.width / 2;
-    shiftY = stage.top + (stage.height + navHeight) / 2 - ball.top - ball.height / 2;
-    scale = 2.12 * Math.hypot(stage.width / 2, stage.height / 2) / orb.offsetWidth;
+    const stage = hero.getBoundingClientRect();
+    const nav = document.querySelector("[data-nav]")!.getBoundingClientRect().height;
+    x = stage.x + stage.width / 2 - ball.x - ball.width / 2;
+    y = stage.y + (stage.height + nav) / 2 - ball.y - ball.height / 2;
+    scale = 2.16 * Math.hypot(stage.width / 2, stage.height / 2) / orb.offsetWidth;
     orb.style.transform = previous;
-    track.style.height = pinDistance() + "px";
-  }
-  function capture() {
-    if (captured || !context || !source || hero.hasAttribute("data-kicked")) return;
-    const live = orb.querySelector<HTMLCanvasElement>(".walkout-launch canvas");
-    const poster = orb.querySelector("img");
-    const surface = live && live.width && getComputedStyle(live.closest("span.absolute")!).opacity === "1" ? live : poster;
-    if (!surface || (surface instanceof HTMLImageElement && !surface.naturalWidth)) return;
-    frame.width = frame.height = still.width = still.height = Math.min(640, Math.ceil(orb.offsetWidth * devicePixelRatio));
-    source.drawImage(surface, 0, 0, still.width, still.height);
-    context.drawImage(still, 0, 0);
-    captured = true;
-    hero.dataset.zooming = "";
-    if (progress.opening > 0) drawAperture();
-  }
-  function drawAperture() {
-    const opening = progress.opening;
-    if (context && captured) {
-      // Clip a single ball-sized texture. The compositor handles its screen-sized zoom.
-      // The transparent center shows the real page beneath the pinned hero.
-      const size = frame.width;
-      const path = new Path2D();
-      path.rect(0, 0, size, size);
-      path.moveTo(size / 2 + size * .52 * opening, size / 2);
-      path.arc(size / 2, size / 2, size * .52 * opening, 0, Math.PI * 2);
-      context.clearRect(0, 0, size, size);
-      context.save();
-      context.clip(path, "evenodd");
-      context.drawImage(still, 0, 0);
-      context.restore();
-    }
-    hero.toggleAttribute("data-open-tunnel", opening > 0);
-    hero.style.pointerEvents = opening > .98 ? "none" : "";
+    track.style.height = distance() + nav + "px";
   }
   measure();
-  const timeline = gsap.timeline({
-    defaults: { ease: "none" },
-    onUpdate() {
-      if (this.progress() > 0) capture();
-      else {
-        captured = false;
-        hero.removeAttribute("data-zooming");
-      }
-    },
+  const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: track, pin: hero, pinSpacing: false, start: "top top", end: () => "+=" + pinDistance(),
-      scrub: true, invalidateOnRefresh: true,
-      onRefreshInit: measure, onRefresh: drawAperture,
+      trigger: track, pin: hero, pinSpacing: false, start: "top top", end: () => "+=" + distance(),
+      scrub: .6, invalidateOnRefresh: true, onRefreshInit: measure,
     },
   });
-  timeline
-    .to(hero.querySelectorAll(".walkout-name-scroll,.walkout-details"), { yPercent: -27, opacity: 0, duration: .18 }, 0)
-    .to(hero.querySelectorAll(".walkout-card,.walkout-hud,.walkout-ground"), { opacity: 0, duration: .34 }, 0)
-    .to(hero.querySelector(".walkout-number-scroll"), { scale: 1.46, opacity: .18, duration: .25 }, .18)
-    .to(orb, { scale: () => scale, x: () => shiftX, y: () => shiftY, transformOrigin: "50% 50%", duration: .27, ease: "power1.in" }, .43)
-    .to(hero.querySelector(".walkout-lines"), { opacity: .22, duration: .20 }, .38)
-    .to(progress, { opening: 1.02, duration: .30, onUpdate: drawAperture }, .70);
+  tl.to(orb, { scaleX: 1.1, scaleY: .85, rotation: -8, duration: .12 })
+    .to(orb, { scaleX: 1, scaleY: 1, rotation: 30, duration: .15 })
+    .to(orb, { x: () => x, y: () => y, scale: () => scale, rotation: 165, filter: "blur(2px)", duration: .45, ease: "power2.in" })
+    .to(flash, { opacity: 1, duration: .08, ease: "none" })
+    .set(hero, { visibility: "hidden" })
+    .to(flash, { opacity: 0, duration: .25 }, "+=.06");
+  tl.to(orb.querySelector(".walkout-ground"), { opacity: 0, duration: .12 }, .12);
   const about = document.querySelector("#about > div");
-  if (about) timeline.fromTo(about, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .10, ease: "power2.out" }, .90);
+  if (about) tl.fromTo(about, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .25 }, "<");
+  return tl;
+}
 
+export function buildWalkoutScroll(gsap: typeof Gsap, hero: HTMLElement) {
+  const track = hero.parentElement!;
+  const timeline = buildKickTimeline(gsap, hero, track);
+  const trigger = timeline.scrollTrigger!;
+  let playback: ReturnType<typeof gsap.to> | undefined;
+  const interrupt = () => { playback?.kill(); playback = undefined; };
+  const play = (event: Event) => {
+    event.preventDefault();
+    interrupt();
+    const cursor = { progress: 0 };
+    // Drive the pin with the playback clock so there is only one ball and playhead.
+    const seek = (progress: number) => {
+      scrollToTarget(trigger.start + progress * (trigger.end - trigger.start), { immediate: true });
+      trigger.update();
+      trigger.getTween()?.progress(1);
+      timeline.progress(progress);
+    };
+    if (window.scrollY > trigger.start + 3) seek(1);
+    else playback = gsap.to(cursor, { progress: 1, duration: timeline.duration(), ease: "none", onUpdate: () => seek(cursor.progress) });
+  };
+  hero.addEventListener(PLAY_WALKOUT, play);
+  window.addEventListener("wheel", interrupt, { passive: true });
+  window.addEventListener("touchstart", interrupt, { passive: true });
   return () => {
-    timeline.scrollTrigger?.kill();
+    interrupt();
+    hero.removeEventListener(PLAY_WALKOUT, play);
+    window.removeEventListener("wheel", interrupt);
+    window.removeEventListener("touchstart", interrupt);
+    trigger.kill();
     timeline.kill();
     track.style.removeProperty("height");
-    hero.removeAttribute("data-open-tunnel");
-    hero.style.removeProperty("pointer-events");
-    hero.removeAttribute("data-zooming");
   };
 }

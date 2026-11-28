@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { EVENTS, getView, isTyping, jumpToSection, reducedMotion } from "@/lib/view";
+import { EVENTS, getView, isTyping, jumpToSection } from "@/lib/view";
 import { WalkoutIntro } from "./walkout-intro";
 import { WalkoutBall } from "./walkout-ball";
 import { playWalkoutSound } from "./walkout-sound";
+
+import { PLAY_WALKOUT } from "./walkout-scroll";
 
 const IN_PLAY = "ball-in-play";
 const timeFormat = new Intl.DateTimeFormat("en-CA", {
@@ -36,8 +38,6 @@ export function KickButton() {
 
 export function Walkout({ name, details, card }: { name: ReactNode; details: ReactNode; card: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
-  const launch = useRef<HTMLDivElement>(null);
-  const flash = useRef<HTMLDivElement>(null);
   const audio = useRef<AudioContext | null>(null);
   const audible = useRef(false);
   const [sound, setSound] = useState(false);
@@ -66,86 +66,19 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
 
   useEffect(() => {
     const section = hero.current!;
-    const ball = launch.current!;
-    const white = flash.current!;
     const root = document.documentElement;
-    let flight: Animation | undefined;
-    let wipe: Animation | undefined;
-    let landing: Animation | undefined;
-    let rider: HTMLDivElement | undefined;
-    let kicking = false;
-    let frame = 0;
     const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
     observer.observe(section);
 
-    const resetKick = () => {
-      flight?.cancel();
-      wipe?.cancel();
-      landing?.cancel();
-      rider?.remove();
-      cancelAnimationFrame(frame);
-      delete section.dataset.kicked;
-      kicking = false;
-    };
     const onScroll = () => {
       if (getView() !== "pitch") return;
       setResting(window.scrollY <= 3);
-      if (window.scrollY <= 3) {
-        if (section.hasAttribute("data-kicked")) resetKick();
-        root.classList.remove(IN_PLAY);
-      } else if (kicking && rider?.isConnected) {
-        root.classList.remove(IN_PLAY);
-      } else if (section.closest(".pin-spacer") || section.getBoundingClientRect().bottom <= 72 || kicking) {
-        root.classList.add(IN_PLAY);
-      } else root.classList.remove(IN_PLAY);
+      root.classList.toggle(IN_PLAY, window.scrollY > 3 && (!!section.closest(".pin-spacer") || section.getBoundingClientRect().bottom <= 72));
     };
-    const kick = async () => {
-      if (kicking || getView() !== "pitch") return;
+    const kick = () => {
+      if (getView() !== "pitch") return;
       if (audible.current && audio.current) playWalkoutSound(audio.current, "kick");
-      if (reducedMotion() || section.getBoundingClientRect().bottom < 100 || window.scrollY > 0.35 * innerHeight) {
-        jumpToSection("about");
-        return;
-      }
-      kicking = true;
-      try {
-        flight = ball.animate([
-          { transform: "scale(1)" },
-          { transform: "translateY(3%) scale(1.1,.85) rotate(-8deg)", offset: 120 / 720 },
-          { transform: "translate(-8%, -4%) scale(1.25) rotate(25deg)", offset: 270 / 720 },
-          { transform: "translate(-40%, -12%) scale(6) rotate(160deg)", filter: "blur(3px)" },
-        ], { duration: 720, easing: "linear", fill: "forwards" });
-        wipe = white.animate([{ opacity: 0 }, { opacity: 1, offset: 80 / 390 }, { opacity: 1, offset: 140 / 390 }, { opacity: 0 }], { duration: 390, delay: 560 });
-        await flight.finished;
-        section.dataset.kicked = "";
-        jumpToSection("about");
-        const navBall = document.querySelector<SVGSVGElement>("[data-ball='nav']");
-        if (navBall) {
-          // Follow the existing moving rider so the landing works at any scroll speed.
-          rider = document.createElement("div");
-          rider.className = "walkout-landing";
-          rider.setAttribute("aria-hidden", "true");
-          document.body.append(rider);
-          const follow = () => {
-            if (!rider?.isConnected) return;
-            const to = navBall.getBoundingClientRect();
-            rider.style.left = `${to.left}px`;
-            rider.style.top = `${to.top}px`;
-            frame = requestAnimationFrame(follow);
-          };
-          follow();
-          landing = rider.animate([
-            { transform: "translate(22vw,25vh) scale(6) rotate(-100deg)", opacity: 0 },
-            { opacity: 1, offset: 0.28 },
-            { transform: "none", opacity: 1 },
-          ], { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" });
-          await landing.finished;
-          rider.remove();
-          cancelAnimationFrame(frame);
-        }
-        root.classList.add(IN_PLAY);
-        await wipe.finished;
-      } catch { /* Returning to the top or changing view cancels the flight. */ }
-      finally { kicking = false; }
+      if (section.dispatchEvent(new Event(PLAY_WALKOUT, { cancelable: true }))) jumpToSection("about");
     };
     const shift = (event: KeyboardEvent) => {
       if (event.key !== "Shift" || isTyping(event.target) || getView() !== "pitch" || document.querySelector("dialog[open]")) return;
@@ -153,7 +86,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
     };
     const release = () => setHeld(false);
     const releaseShift = (e: KeyboardEvent) => { if (e.key === "Shift") release(); };
-    const onView = () => { release(); resetKick(); root.classList.remove(IN_PLAY); };
+    const onView = () => { release(); root.classList.remove(IN_PLAY); };
     const media = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let x = 0, y = 0, targetX = 0, targetY = 0, glide = 0;
     const step = () => {
@@ -185,8 +118,6 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => {
-      resetKick();
-      cancelAnimationFrame(frame);
       observer.disconnect();
       root.classList.remove(IN_PLAY);
       window.removeEventListener(EVENTS.kick, kick);
@@ -223,19 +154,17 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
             <div className="walkout-orb">
               <div className="walkout-orb-depth">
                 <div className="walkout-ground" aria-hidden />
-                <div ref={launch} className="walkout-launch" aria-hidden onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
+                <div className="walkout-launch" aria-hidden onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
                   <WalkoutBall night={night} active={seen && resting} />
                 </div>
-                <canvas className="walkout-zoom-frame" aria-hidden width="480" height="480" />
               </div>
             </div>
           </div>
           <div className="walkout-lower">{details}<div className="walkout-card">{card}</div></div>
           <div className="walkout-foot walkout-hud"><OttawaClock /><span>Hala Madrid</span></div>
         </div>
-        <div className="walkout-lines" aria-hidden />
       </section>
     </div>
-    <div ref={flash} className="walkout-flash" aria-hidden />
+    <div className="walkout-flash" aria-hidden />
   </>;
 }
