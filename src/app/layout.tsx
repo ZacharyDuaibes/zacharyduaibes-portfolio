@@ -56,7 +56,7 @@ export const viewport: Viewport = {
 // opens the Dressing Room for ?view=room deep links (the page itself is static).
 const bootScript = `(function(){try{var c=document.documentElement.classList;var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)c.add('dark');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('js-motion');if(new URLSearchParams(location.search).get('view')==='room')document.documentElement.dataset.view='room';}catch(e){}})();`;
 
-const firstVisit = `try{if(!location.hash&&!scrollY&&new URLSearchParams(location.search).get('view')!=='room'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('walkout-seen')){document.documentElement.dataset.walkoutFirst='';setTimeout(()=>delete document.documentElement.dataset.walkoutFirst,3500)}}catch{}`;
+const firstVisit = `history.scrollRestoration="manual";try{if(!location.hash&&!scrollY&&new URLSearchParams(location.search).get('view')!=='room'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('walkout-seen')){document.documentElement.dataset.walkoutFirst='';setTimeout(()=>delete document.documentElement.dataset.walkoutFirst,3500)}}catch{}`;
 
 const jsonLd = {
   "@context": "https://schema.org",

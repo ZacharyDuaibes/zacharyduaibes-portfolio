@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import type { ScrollTrigger as ScrollTriggerInstance } from "gsap/ScrollTrigger";
 import type LenisInstance from "lenis";
 import type { Vec } from "@/lib/soccer-ball";
-import { buildWalkoutScroll } from "./walkout-scroll";
+import { buildWalkoutScroll, WALKOUT_READY } from "./walkout-scroll";
 import { EVENTS, getView, sectionTarget } from "@/lib/view";
 
 type Gsap = typeof import("gsap").gsap;
@@ -169,7 +169,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         root.classList.add("motion-ready");
 
         const hero = $("[data-hero]");
-        const clearWalkout = hero && heroDesktop ? buildWalkoutScroll(gsap, hero) : null;
+        const clearWalkout = hero?.hasAttribute("data-intro-done") && heroDesktop ? buildWalkoutScroll(gsap, hero) : null;
         if (hero) {
           // The player-card shirt turns to show the name and number as you leave the hero.
           gsap.fromTo(
@@ -395,6 +395,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     seasonGoto?.(Number((e as CustomEvent<number>).detail));
   };
   window.addEventListener(EVENTS.view, setup);
+  window.addEventListener(WALKOUT_READY, setup);
   window.addEventListener(EVENTS.roomRendered, setup);
   window.addEventListener(EVENTS.seasonGoto, onSeasonGoto);
 
@@ -407,6 +408,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     progressTrigger?.kill();
     visibility.disconnect();
     window.removeEventListener(EVENTS.view, setup);
+    window.removeEventListener(WALKOUT_READY, setup);
     window.removeEventListener(EVENTS.roomRendered, setup);
     window.removeEventListener(EVENTS.seasonGoto, onSeasonGoto);
     window.removeEventListener(EVENTS.scrollLock, lock);
