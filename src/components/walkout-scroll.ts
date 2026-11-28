@@ -4,112 +4,213 @@ import { jumpToSection, scrollToTarget } from "@/lib/view";
 export const PLAY_WALKOUT = "walkout:play";
 export const WALKOUT_READY = "walkout:ready";
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
-const centre = (el: Element) => {
-  const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-};
-
-export function buildWalkoutScroll(gsap: typeof Gsap, ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger, hero: HTMLElement, desktop: boolean) {
+export function buildWalkoutScroll(
+  gsap: typeof Gsap,
+  ScrollTrigger: typeof import("gsap/ScrollTrigger").ScrollTrigger,
+  hero: HTMLElement,
+  desktop: boolean,
+) {
   const track = hero.parentElement!;
   const find = (selector: string) => hero.querySelector<HTMLElement>(selector)!;
   const orb = find(".walkout-orb");
-  const letters = Array.from(hero.querySelectorAll<HTMLElement>(".walkout-mask"));
+  const letters = Array.from(
+    hero.querySelectorAll<HTMLElement>(".walkout-mask"),
+  );
   const number = find(".walkout-number");
   const about = document.querySelector<HTMLElement>("#about > div");
-  const distance = () => Math.round(innerHeight * 1.1);
-  const wind = desktop ? 40 : 8;
-  const clock = { strike: 0 };
-  let travel = 0, rise = 0, arch = 0;
-  const curve = (t: number) => rise * t - arch * Math.sin(Math.PI * t);
-  const setX = gsap.quickSetter(orb, "x", "px");
-  const setY = gsap.quickSetter(orb, "y", "px");
-  const spin = gsap.quickSetter(find(".walkout-launch"), "rotation", "deg");
-  const renderStrike = () => {
-    const t = clock.strike;
-    setX(-wind + travel * t);
-    setY(curve(t));
-    spin(t * (desktop ? 720 : 200));
-  };
-
-  function geometry() {
-    const ball = centre(orb);
-    const title = centre(find(".walkout-name"));
-    const startX = ball.x - wind;
-    travel = innerWidth + orb.offsetWidth - startX;
-    rise = desktop ? (title.y - ball.y) / Math.max(.25, (title.x - startX) / travel) : -12;
-    arch = desktop ? orb.offsetWidth * .13 : 4;
-    const crossing = (x: number) => clamp((x - startX) / travel);
-    return { ball, crossing };
-  }
-
   const tl = gsap.timeline({ paused: true });
-  function compose() {
-    tl.progress(0).clear();
-    const { ball, crossing } = geometry();
-    const strikeTime = (t: number) => .132 + .638 * t;
-    tl.to(orb, { x: -wind, scaleX: 1.08, scaleY: .9, duration: .132 }, 0)
-      .to(orb, { scaleX: 1, scaleY: 1, duration: .12 }, .132)
-      .fromTo(clock, { strike: 0 }, { strike: 1, duration: .638, ease: "none", onUpdate: renderStrike, immediateRender: false }, .132)
-      .to(find(".walkout-ground"), { opacity: 0, duration: .15 }, .08)
-      .to(find(".walkout-trail"), { opacity: .8, duration: .12 }, .14);
-    letters.forEach((letter, i) => {
-      const pos = centre(letter);
-      const t = crossing(pos.x);
-      const dy = pos.y - ball.y - curve(t);
-      const slope = (rise - arch * Math.PI * Math.cos(Math.PI * t)) / travel;
-      const separation = Math.abs(dy) / Math.hypot(1, slope);
-      const force = desktop ? 80 + 320 * (1 - clamp(separation / orb.offsetWidth)) : 15;
-      const seed = ((i + 1) * 16807 % 113) / 113;
-      const side = dy >= 0 ? 1 : -1;
-      const start = desktop ? strikeTime(t) : .18 + .016 * i;
-      tl.to(letter, { x: force * (.27 + seed * .22), y: side * force * .85,
-        rotation: side * (desktop ? 25 + seed * 95 : 6), duration: .22, ease: "power2.out" }, start)
-        .to(letter, { opacity: 0, duration: .12 }, start + .08);
+  let trigger: ReturnType<typeof ScrollTrigger.create> | undefined;
+  let disposed = false;
+  let restore = () => {};
+  if (!desktop) {
+    tl.to(
+      orb,
+      {
+        x: () => innerWidth - orb.getBoundingClientRect().left + 20,
+        duration: 0.48,
+      },
+      0,
+    )
+      .to(find(".walkout-launch"), { rotation: 190, duration: 0.48 }, 0)
+      .to(
+        letters,
+        { x: 12, y: -8, opacity: 0, stagger: 0.009, duration: 0.2 },
+        0.08,
+      );
+  } else
+    void import("./walkout-physics").then(({ bake, frames, box }) => {
+      if (disposed) return;
+      const frame = find(".walkout-frame");
+      const squash = find(".walkout-squash");
+      const launch = find(".walkout-launch");
+      const extras = Array.from(
+        hero.querySelectorAll<HTMLElement>(
+          ".walkout-hud,.walkout-details,.walkout-card,.walkout-eyebrow,.walkout-underline",
+        ),
+      );
+      const movers = [
+        orb,
+        launch,
+        squash,
+        frame,
+        number,
+        ...letters,
+        ...extras,
+      ];
+      const trail = find(".walkout-trail"),
+        ground = find(".walkout-ground");
+      const elements = [
+        ...movers,
+        trail,
+        ground,
+        hero,
+        ...(about ? [about] : []),
+      ];
+      const saved = elements.map((el) => [
+        el.style.transform,
+        el.style.opacity,
+        el.style.visibility,
+      ]);
+      restore = () =>
+        elements.forEach((el, i) => {
+          [el.style.transform, el.style.opacity, el.style.visibility] =
+            saved[i];
+        });
+      const transform = (el: Element) =>
+        gsap.quickSetter(el, "css", "") as (value: object) => void;
+      const setOrb = transform(orb),
+        setSpin = transform(launch),
+        setSquash = transform(squash);
+      const setNumber = transform(number),
+        setFrame = transform(frame);
+      const setters = letters.map(transform),
+        hud = extras.map(transform);
+      const setHero = transform(hero),
+        setAbout = about && transform(about);
+      const setTrail = transform(trail),
+        setGround = transform(ground);
+      const proxy = { f: 0 };
+      function measure() {
+        gsap.set(movers, { x: 0, y: 0, rotation: 0, scale: 1 });
+        hero.style.setProperty("--dx", "0px");
+        hero.style.setProperty("--dy", "0px");
+        const shot = bake(orb, letters, number);
+        const directions = extras.map((el) => {
+          const r = box(el),
+            x = r.x - shot.contact.x,
+            y = r.y - shot.contact.y;
+          const d = Math.hypot(x, y) || 1;
+          return { x: (18 * x) / d, y: (18 * y) / d };
+        });
+        return { ...shot, directions };
+      }
+      let shot = measure();
+      function render() {
+        const f = proxy.f,
+          lower = Math.floor(f),
+          t = f - lower;
+        const { stride, data } = shot;
+        const sample = (k: number) =>
+          data[lower * stride + k] * (1 - t) +
+          data[Math.min(frames - 1, lower + 1) * stride + k] * t;
+        const deg = 180 / Math.PI;
+        setOrb({ x: sample(0), y: sample(1) });
+        setSpin({ rotation: sample(2) * deg });
+        const compression = sample(stride - 3),
+          bump = sample(stride - 2),
+          shake = sample(stride - 1);
+        setSquash({ scaleX: 1 + compression, scaleY: 1 - compression });
+        setNumber({ x: 10 * bump, rotation: 3 * bump });
+        setFrame({ x: 6 * shake, y: -3 * shake });
+        setters.forEach((set, j) => {
+          const k = 3 + j * 3;
+          set({
+            x: sample(k),
+            y: sample(k + 1),
+            rotation: deg * sample(k + 2),
+          });
+        });
+        const shock = clamp((f - shot.first) / 36);
+        hud.forEach((set, j) =>
+          set({
+            x: shock * shot.directions[j].x,
+            y: shock * shot.directions[j].y,
+            opacity: 1 - shock,
+          }),
+        );
+        setTrail({ opacity: 0.65 * clamp((f - 16) / 10) });
+        setGround({ opacity: 1 - clamp((f - 16) / 12) });
+        const fade = clamp((f / (frames - 1) - 0.85) / 0.15);
+        setHero({ autoAlpha: 1 - fade });
+        setAbout?.({ opacity: fade, y: 24 * (1 - fade) });
+      }
+      tl.to(proxy, {
+        f: frames - 1,
+        duration: 2.2,
+        ease: "none",
+        onUpdate: render,
+      });
+      const distance = () => Math.round(innerHeight * 1.5);
+      const size = () => {
+        track.style.height =
+          distance() +
+          document.querySelector("[data-nav]")!.getBoundingClientRect().height +
+          "px";
+      };
+      size();
+      trigger = ScrollTrigger.create({
+        trigger: track,
+        pin: hero,
+        pinSpacing: false,
+        start: "top top",
+        end: () => "+=" + distance(),
+        animation: tl,
+        scrub: true,
+        onRefreshInit: () => {
+          size();
+          shot = measure();
+          render();
+        },
+        onRefresh: (self) => {
+          tl.progress(scrollY <= 0 ? 0 : self.progress);
+          render();
+        },
+        onToggle: (self) =>
+          hero.toggleAttribute("data-shooting", self.isActive),
+      });
+      ScrollTrigger.refresh();
     });
-    const bump = strikeTime(crossing(centre(number).x));
-    tl.to(number, { x: 6, rotation: 1.6, duration: .04 }, bump)
-      .to(number, { x: -4, rotation: -.9, duration: .045 }, bump + .04)
-      .to(number, { x: 0, rotation: 0, duration: .08 }, bump + .085);
-    for (const el of hero.querySelectorAll(".walkout-hud, .walkout-details, .walkout-card, .walkout-eyebrow, .walkout-underline")) {
-      tl.to(el, { x: 18, y: -5, opacity: 0, duration: .2 }, strikeTime(crossing(centre(el).x)));
-    }
-    if (desktop) {
-      tl.to(hero, { autoAlpha: 0, duration: .33, ease: "sine.inOut" }, .77);
-      if (about) tl.fromTo(about, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .33 }, .77);
-    }
-  }
-
-  compose();
-  const sizeTrack = () => {
-    track.style.height = distance() + document.querySelector("[data-nav]")!.getBoundingClientRect().height + "px";
-  };
-  if (desktop) sizeTrack();
-  const trigger = desktop ? ScrollTrigger.create({
-    trigger: track, pin: hero, pinSpacing: false, start: "top top", end: () => "+=" + distance(),
-    animation: tl, scrub: true, onRefreshInit: () => { sizeTrack(); compose(); },
-    onRefresh: self => { if (scrollY <= Math.max(0, self.start)) tl.progress(0); },
-    onToggle: self => hero.toggleAttribute("data-shooting", self.isActive),
-  }) : null;
-  if (trigger && scrollY <= Math.max(0, trigger.start)) tl.progress(0);
   let playback: ReturnType<typeof gsap.to> | undefined;
-  const interrupt = () => { playback?.kill(); playback = undefined; };
+  const interrupt = () => {
+    playback?.kill();
+    playback = undefined;
+  };
   const resetMobile = () => {
     if (!trigger && !playback && scrollY <= 3) tl.progress(0);
   };
   const play = (event: Event) => {
+    if (desktop && !trigger) return;
     event.preventDefault();
     interrupt();
     const cursor = { p: tl.progress() };
     playback = gsap.to(cursor, {
-      p: 1, duration: (trigger ? 1.1 : .48) * (1 - cursor.p), ease: "none",
+      p: 1,
+      duration: (trigger ? 2.2 : 0.48) * (1 - cursor.p),
+      ease: "none",
       onUpdate: () => {
         if (trigger) {
-          scrollToTarget(trigger.start + cursor.p * (trigger.end - trigger.start), { immediate: true });
+          scrollToTarget(
+            trigger.start + cursor.p * (trigger.end - trigger.start),
+            { immediate: true },
+          );
           trigger.update();
         }
         tl.progress(cursor.p);
       },
-      onComplete: () => { playback = undefined; if (!trigger) jumpToSection("about"); },
+      onComplete: () => {
+        playback = undefined;
+        if (!trigger) jumpToSection("about");
+      },
     });
   };
   hero.addEventListener(PLAY_WALKOUT, play);
@@ -124,7 +225,8 @@ export function buildWalkoutScroll(gsap: typeof Gsap, ScrollTrigger: typeof impo
     window.removeEventListener("touchstart", interrupt);
     trigger?.kill();
     tl.revert();
-    setX(0); setY(0); spin(0);
+    disposed = true;
+    restore();
     hero.removeAttribute("data-shooting");
     track.style.removeProperty("height");
   };

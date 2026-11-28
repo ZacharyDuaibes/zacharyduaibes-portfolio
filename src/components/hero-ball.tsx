@@ -78,6 +78,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
     observer.observe(section);
 
     const onScroll = () => {
+      updateParallax();
       if (getView() !== "pitch") return;
       setResting(window.scrollY <= 3);
       root.classList.toggle(IN_PLAY, window.scrollY > 3 && (!!section.closest(".pin-spacer") || section.getBoundingClientRect().bottom <= 72));
@@ -96,6 +97,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
     const onView = () => { release(); root.classList.remove(IN_PLAY); };
     const media = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let x = 0, y = 0, targetX = 0, targetY = 0, glide = 0;
+    let pointerX = 0, pointerY = 0;
     const step = () => {
       x += (targetX - x) * .08;
       y += (targetY - y) * .08;
@@ -103,16 +105,21 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
       section.style.setProperty("--dy", y + "px");
       glide = Math.abs(targetX - x) + Math.abs(targetY - y) > .025 ? requestAnimationFrame(step) : 0;
     };
+    const updateParallax = () => {
+      targetX = window.scrollY > 3 ? 0 : pointerX;
+      targetY = window.scrollY > 3 ? 0 : pointerY;
+      if (!glide) step();
+    };
     const parallax = (e: PointerEvent) => {
       if (!media.matches || e.pointerType !== "mouse") return;
       const rect = section.getBoundingClientRect();
-      targetX = ((e.clientX - rect.left) / rect.width - .5) * 36;
-      targetY = ((e.clientY - rect.top) / rect.height - .5) * 36;
-      if (!glide) step();
+      pointerX = ((e.clientX - rect.left) / rect.width - .5) * 36;
+      pointerY = ((e.clientY - rect.top) / rect.height - .5) * 36;
+      updateParallax();
     };
     const center = () => {
-      targetX = targetY = 0;
-      if (!glide) step();
+      pointerX = pointerY = 0;
+      updateParallax();
     };
     section.addEventListener("pointermove", parallax);
     section.addEventListener("pointerleave", center);
@@ -162,10 +169,10 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
               <div className="walkout-orb-depth">
                 <div className="walkout-trail" aria-hidden />
                 <div className="walkout-ground" aria-hidden />
-                <div className="walkout-launch" aria-hidden onPointerEnter={event => setHovered(event.pointerType === "mouse")}
+                <div className="walkout-squash"><div className="walkout-launch" aria-hidden onPointerEnter={event => setHovered(event.pointerType === "mouse")}
                   onPointerLeave={() => setHovered(false)} onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
                   <WalkoutBall night={night} active={seen && resting && introDone} hovered={hovered} />
-                </div>
+                </div></div>
               </div>
             </div>
           </div>

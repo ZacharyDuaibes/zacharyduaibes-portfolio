@@ -1,6 +1,6 @@
 # Hero side kick
 
-1. Measure the shot against the existing name letters and share one reversible timeline between scroll and Kick off.
+1. Measure glyph ink and bake desktop contacts at 120 Hz with Matter.js. Sample one recording for scrolling, reversing, and Kick off.
 2. Keep the mobile roll short and reduced-motion navigation immediate.
 3. Build, lint, and exercise the shot and return to rest at all four viewport widths.
 

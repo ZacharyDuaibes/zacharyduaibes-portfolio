@@ -183,3 +183,6 @@ html:not([data-view="room"]) .scroll-progress__minute { margin:0; }
   .walkout-name-scroll { margin-left: 26%; }
   .walkout-number-scroll { left: 68%; }
 }
+
+.walkout-squash { height: 100%; }
+.walkout-mask { transform-origin: center; }
