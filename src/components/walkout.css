@@ -182,3 +182,5 @@ html:not([data-view="room"]) .scroll-progress__minute { margin:0; }
 
 .walkout-squash { height: 100%; }
 .walkout-mask { transform-origin: center; }
+
+.walkout-wake { z-index: -1; }

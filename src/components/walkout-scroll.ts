@@ -101,7 +101,16 @@ export function buildWalkoutScroll(
             const d = Math.hypot(x, y) || 1;
             return { x: (18 * x) / d, y: (18 * y) / d };
           });
-          return { ...shot, directions, bounds };
+          const speeds = new Float32Array(frames);
+          const smoothed = new Float32Array(frames);
+          let sum = 0;
+          for (let n = impactFrame + 3; n < frames; n++) {
+            const j = n * shot.stride, prev = j - shot.stride;
+            speeds[n] = clamp(Math.hypot(shot.data[j]-shot.data[prev],shot.data[j+1]-shot.data[prev+1])*120/shot.speed);
+            sum += speeds[n] - speeds[n-7];
+            smoothed[n] = clamp(sum/7);
+          }
+          return { ...shot, directions, bounds, smoothed };
         }
         let shot = measure();
         function render() {
@@ -125,9 +134,6 @@ export function buildWalkoutScroll(
           setSpin({ rotation: (sample(2) - angle) * deg });
           setNumber({ x: sample(k + 3), rotation: sample(k + 4) });
           setFrame({ x: shake, y: -shake * 0.5, rotation: sample(k + 6) });
-          const index = Math.min(frames - 2, lower) * stride;
-          const vx = data[index + stride] - data[index],
-            vy = data[index + stride + 1] - data[index + 1];
           const restX = shot.start.x - shot.bounds.left,
             restY = shot.start.y - shot.bounds.top;
           wind.draw(
@@ -136,7 +142,8 @@ export function buildWalkoutScroll(
             restY + sample(1) - shake * 0.5,
             shot.radius,
             angle,
-            f < impactFrame + 3 ? 0 : (Math.hypot(vx, vy) * 120) / shot.speed,
+            sample(k), sample(k+1),
+            shot.smoothed[lower]*(1-t)+shot.smoothed[Math.min(frames-1,lower+1)]*t,
             sample(0),
             restX - 34,
             restY + 5,

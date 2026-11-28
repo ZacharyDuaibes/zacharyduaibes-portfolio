@@ -166,6 +166,7 @@ export function bake(
       }
     }
   });
+  const previous = ink.map(({ x, y }) => ({ x, y, angle: 0 }));
   let checkedGravity = false;
   for (step = 0; step < frames; step++) {
     const i = step * stride;
@@ -208,7 +209,19 @@ export function bake(
         );
       }
       launches.clear();
-      for (const b of struck) {
+      for (const [j, b] of bodies.entries()) {
+        // Matter resolves penetration separately from velocity. Bound the actual
+        // translation too, allowing for the mask centre rotating around the ink centre.
+        const last = previous[j];
+        const dx = b.position.x-last.x, dy = b.position.y-last.y;
+        const length = Math.hypot(dx,dy);
+        const pivot = Math.hypot(ink[j].x-cells[j].x,ink[j].y-cells[j].y);
+        const rotationTravel = 2*pivot*Math.abs(Math.sin((b.angle-last.angle)/2));
+        const budget = Math.max(0,1.28*speed/hz-rotationTravel);
+        if (length > budget) Body.setPosition(b, {
+          x:last.x+dx*budget/length, y:last.y+dy*budget/length
+        });
+        last.x=b.position.x; last.y=b.position.y; last.angle=b.angle;
         const limit = (1.2 * speed) / 60;
         if (Body.getSpeed(b) > limit) Body.setSpeed(b, limit);
       }

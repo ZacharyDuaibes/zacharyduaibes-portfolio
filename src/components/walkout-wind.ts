@@ -4,6 +4,10 @@ export function windLayer(hero: HTMLElement) {
   canvas.className = "walkout-wind";
   canvas.setAttribute("aria-hidden", "true");
   hero.append(canvas);
+  const wake = canvas.cloneNode(false) as HTMLCanvasElement;
+  wake.classList.add("walkout-wake");
+  hero.prepend(wake);
+  const travel = wake.getContext("2d");
   const ctx = canvas.getContext("2d");
   let w = 0,
     h = 0;
@@ -13,6 +17,9 @@ export function windLayer(hero: HTMLElement) {
     const dpr = Math.min(2, window.devicePixelRatio);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
+    wake.width = canvas.width;
+    wake.height = canvas.height;
+    travel?.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   const seed = (i: number) => ((i + 1) * 0.61803398875) % 1;
@@ -22,12 +29,15 @@ export function windLayer(hero: HTMLElement) {
     y: number,
     r: number,
     angle: number,
+    scaleX: number,
+    scaleY: number,
     s: number,
     dx: number,
     baseX: number,
     baseY: number,
   ) {
     if (!ctx) return;
+    travel?.clearRect(0, 0, w, h);
     ctx.clearRect(0, 0, w, h);
     if (age < 0 || x - r > w || x + r < 0) return;
     const gold = "#FEBE10",
@@ -71,55 +81,64 @@ export function windLayer(hero: HTMLElement) {
         ctx.stroke();
       }
     }
-    if (s > 0) {
-      ctx.strokeStyle = white;
-      ctx.globalAlpha = 0.6 * Math.min(1, s);
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 22; i++) {
+    ctx.restore();
+    if (travel && s > 0) {
+      travel.save();
+      // Exclude the stretched silhouette from every travel stroke, including distant lines.
+      travel.beginPath();
+      travel.rect(0, 0, w, h);
+      travel.ellipse(x, y, r*scaleX+3, r*scaleY+3, angle, 0, Math.PI*2);
+      travel.clip("evenodd");
+      travel.strokeStyle = white;
+      travel.globalAlpha = 0.15 * s;
+      travel.lineWidth = 1;
+      for (let i = 0; i < 9; i++) {
         const z = seed(i),
           span = w * 1.4;
         const left =
           ((((seed(i + 37) * span - dx * (0.35 + 0.55 * z)) % span) + span) %
             span) -
           w * 0.2;
-        const top = h * seed(i * 7 + 3);
-        ctx.beginPath();
-        ctx.moveTo(left, top);
-        ctx.lineTo(left + w * (0.045 + 0.09 * z) * s, top);
-        ctx.stroke();
+        const top = h * seed(i * 7 + 3) + 4 * Math.sin(dx / w + i);
+        travel.beginPath();
+        travel.moveTo(left, top);
+        travel.lineTo(left + w * (0.045 + 0.09 * z) * s, top);
+        travel.stroke();
       }
-      ctx.translate(x, y);
-      ctx.rotate(angle);
-      for (let i = 0; i < 18; i++) {
+      travel.translate(x, y);
+      travel.rotate(angle);
+      for (let i = 0; i < 14; i++) {
         const z = seed(i),
-          theta = (z - 0.5) * 2.9,
+          theta = (z - 0.5) * Math.PI * 48 / 180,
           c = Math.cos(theta),
           v = Math.sin(theta);
         const length = r * (0.3 + seed(i * 7) * 1.2) * s ** 1.3;
-        const ax = -r * c,
-          ay = r * v,
+        const rear = r * (1.06 + .04 * seed(i+2));
+        const ax = -rear * scaleX * c,
+          ay = rear * scaleY * v,
           bx = ax - length,
           by = ay + v * length * 0.2;
-        const grad = ctx.createLinearGradient(ax, ay, bx, by);
-        grad.addColorStop(0, "transparent");
-        grad.addColorStop(0.18, i % 4 ? white : gold);
+        const grad = travel.createLinearGradient(ax, ay, bx, by);
+        const accent = i === 3 || i === 11;
+        grad.addColorStop(0, accent ? gold : white);
         grad.addColorStop(1, "transparent");
-        ctx.globalAlpha = 0.85 * Math.min(1, s);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2 + 3 * z;
-        ctx.beginPath();
-        ctx.moveTo(ax, ay);
-        ctx.lineTo(bx, by);
-        ctx.stroke();
+        travel.globalAlpha = (accent ? .1 : .4) * s;
+        travel.strokeStyle = grad;
+        travel.lineWidth = 1 + 1.5 * z;
+        travel.beginPath();
+        travel.moveTo(ax, ay);
+        travel.lineTo(bx, by);
+        travel.stroke();
       }
-      ctx.strokeStyle = white;
-      ctx.globalAlpha = 0.75 * Math.min(1, s);
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 1.05, -0.55, 0.55);
-      ctx.stroke();
+      travel.strokeStyle = white;
+      travel.globalAlpha = 0.75 * Math.min(1, s);
+      travel.lineWidth = 2;
+      travel.beginPath();
+      travel.arc(0, 0, r * scaleX * 1.06, -0.55, 0.55);
+      travel.stroke();
+      travel.restore();
     }
-    ctx.restore();
+
   }
-  return { resize, draw, remove: () => canvas.remove() };
+  return { resize, draw, remove: () => { canvas.remove(); wake.remove(); } };
 }
