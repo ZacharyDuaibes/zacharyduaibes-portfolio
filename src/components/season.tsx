@@ -31,94 +31,105 @@ export function Season() {
           />
         </div>
 
-        <ol data-season-track className="season-track mt-12 lg:mt-14">
-          {experience.map((role, i) => {
-            const matchday = String(i + 1).padStart(2, "0");
-            const current = role.period.includes("Present");
-            return (
-              <li
-                key={role.id}
-                id={`role-${role.id}`}
-                data-season-card
-                data-stop
-                className="season-card"
-              >
-                <div className="career-stop" aria-hidden>
-                  <span data-stop-node className="career-stop__node" />
-                  <span className="career-stop__label">
-                    {role.period.split(" – ")[0]}
-                    <span className="text-band-muted/70"> · {role.org}</span>
-                  </span>
-                </div>
-                <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
-                  <header className="flex items-start justify-between gap-4">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-muted">
-                      Matchday {matchday}
-                      <span className="mt-1 flex items-center gap-2 text-gold">
-                        {role.period}
-                        {current ? (
-                          <span className="live-dot size-1.5 rounded-full bg-rm-red" role="img" aria-label="Current role" />
-                        ) : null}
-                      </span>
-                    </p>
-                    <MiniKit
-                      kit="home"
-                      number={matchday}
-                      className="size-14 shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6"
-                    />
-                  </header>
-
-                  <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
-                    {role.org}
-                  </h3>
-                  <p className="mt-2 font-medium">
-                    {role.title}
-                    {role.team ? <span className="text-band-muted"> · {role.team}</span> : null}
-                  </p>
-                  <p className="mt-1 text-sm text-band-muted">{role.location}</p>
-
-                  <ul className="mt-5 flex flex-col gap-3 text-[15px] leading-relaxed text-band-ink/90">
-                    {role.points.map((point) => (
-                      <li key={point} className="relative pl-5">
-                        <span className="absolute left-0 top-[0.62em] size-1.5 rounded-full bg-gold" aria-hidden />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    {role.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-band-line px-2.5 py-1 font-mono text-xs text-band-muted"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {role.href ? (
-                      <a
-                        href={role.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ml-auto inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold underline-offset-4 hover:underline"
-                      >
-                        Live site
-                        <ArrowUpRightIcon width={16} height={16} />
-                        <span className="sr-only">(opens {role.org} in a new tab)</span>
-                      </a>
-                    ) : null}
+        <div className="season-track-frame relative mt-12 lg:mt-14">
+          <ol data-season-track className="season-track">
+            {experience.map((role, i) => {
+              const matchday = String(i + 1).padStart(2, "0");
+              const current = role.period.includes("Present");
+              return (
+                <li
+                  key={role.id}
+                  id={`role-${role.id}`}
+                  data-season-card
+                  data-stop
+                  className="season-card"
+                >
+                  <div className="career-stop" aria-hidden>
+                    <span data-stop-node className="career-stop__node" />
+                    <span className="career-stop__label">
+                      {role.period.split(" – ")[0]}
+                      <span className="text-band-muted/70"> · {role.org}</span>
+                    </span>
                   </div>
-                </article>
-              </li>
-            );
-          })}
-          <li data-path-ball className="career-ball" aria-hidden>
-            <SoccerBall id="season" className="size-7" />
-          </li>
-        </ol>
+                  <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
+                    <header className="flex items-start justify-between gap-4">
+                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-muted">
+                        Matchday {matchday}
+                        <span className="mt-1 flex items-center gap-2 text-gold">
+                          {role.period}
+                          {current ? (
+                            <span className="live-dot size-1.5 rounded-full bg-rm-red" role="img" aria-label="Current role" />
+                          ) : null}
+                        </span>
+                      </p>
+                      <MiniKit
+                        kit="home"
+                        number={matchday}
+                        className="size-14 shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6"
+                      />
+                    </header>
 
-        <div className="season-meter mx-auto mt-6 w-full max-w-7xl px-8" aria-hidden>
-          <div className="relative h-px bg-band-line">
+                    <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
+                      {role.org}
+                    </h3>
+                    <p className="mt-2 font-medium">
+                      {role.title}
+                      {role.team ? <span className="text-band-muted"> · {role.team}</span> : null}
+                    </p>
+                    <p className="mt-1 text-sm text-band-muted">{role.location}</p>
+
+                    <ul className="mt-5 flex flex-col gap-3 text-[15px] leading-relaxed text-band-ink/90">
+                      {role.points.map((point) => (
+                        <li key={point} className="relative pl-5">
+                          <span className="absolute left-0 top-[0.62em] size-1.5 rounded-full bg-gold" aria-hidden />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="career-stack mt-auto flex flex-wrap items-center gap-2 pt-5">
+                      {role.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-band-line px-2.5 py-1 font-mono text-xs text-band-muted"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {role.href ? (
+                        <a
+                          href={role.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ml-auto inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold underline-offset-4 hover:underline"
+                        >
+                          Live site
+                          <ArrowUpRightIcon width={16} height={16} />
+                          <span className="sr-only">(opens {role.org} in a new tab)</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+            <li data-path-ball className="career-ball" aria-hidden>
+              <SoccerBall id="season" className="size-7" />
+            </li>
+          </ol>
+
+          <div className="season-edge" aria-hidden />
+        </div>
+        <div className="season-meter mx-auto mt-6 w-full max-w-7xl px-8">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-band-muted">Scroll to explore <span aria-hidden>→</span></p>
+            <div className="flex items-center gap-2" aria-hidden>
+              {experience.map((role) => (
+                <span key={role.id} data-season-dot className="season-dot" />
+              ))}
+            </div>
+          </div>
+          <div className="relative h-px bg-band-line" aria-hidden>
             <div data-season-progress className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-gold" />
           </div>
         </div>
