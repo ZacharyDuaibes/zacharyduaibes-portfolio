@@ -1,4 +1,4 @@
-import { experience, projects, skills } from "@/content/profile";
+import { skills } from "@/content/profile";
 import { SectionHeading } from "./section-heading";
 
 export const SQUAD_LINES = ["attack", "midfield", "defence", "keeper"] as const;
@@ -6,22 +6,6 @@ export const SQUAD_LINES = ["attack", "midfield", "defence", "keeper"] as const;
 const offsets = skills.map((_, gi) =>
   skills.slice(0, gi).reduce((sum, group) => sum + group.items.length, 0)
 );
-
-const norm = (s: string) => s.toLowerCase().replace(/\.js$/, "").trim();
-
-/** Where a skill appears on the résumé: role stacks/titles and project stacks. */
-function appearances(skill: string) {
-  const names = skill.split("/").map(norm);
-  const hit = (tech: string) => names.includes(norm(tech));
-  const seen = [
-    ...experience
-      .filter((r) => r.stack.some(hit) || names.some((n) => n.length > 2 && r.title.toLowerCase().includes(n)))
-      .map((r) => r.org),
-    ...projects.filter((p) => p.stack.some(hit)).map((p) => p.name),
-  ];
-  const planned = projects.filter((p) => p.planned?.some(hit)).map((p) => p.name);
-  return { seen: [...new Set(seen)], planned };
-}
 
 export function Squad() {
   return (
@@ -47,12 +31,9 @@ export function Squad() {
               <ol className="mt-4">
                 {group.items.map((item, ii) => {
                   const number = String(offsets[gi] + ii + 1).padStart(2, "0");
-                  const { seen, planned } = appearances(item);
                   return (
                     <li
                       key={item}
-                      data-seen={seen.length ? seen.join(" · ") : undefined}
-                      data-planned={planned.length ? planned.join(" · ") : undefined}
                       className="squad-row group relative flex items-center gap-3 border-b border-line py-2 last:border-b-0"
                     >
                       <span className={`squad-badge squad-badge--${SQUAD_LINES[gi]}`} aria-hidden>
@@ -61,8 +42,6 @@ export function Squad() {
                       <span className="min-w-0 flex-1 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-1">
                         {item}
                       </span>
-                      {seen.length ? <span className="sr-only">Used at {seen.join(", ")}.</span> : null}
-                      {planned.length ? <span className="sr-only">Planned for {planned.join(", ")}.</span> : null}
                     </li>
                   );
                 })}

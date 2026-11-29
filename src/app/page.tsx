@@ -4,7 +4,7 @@ import { Controls } from "@/components/controls";
 import { Hero } from "@/components/hero";
 import { Highlights } from "@/components/highlights";
 import { Motion } from "@/components/motion";
-import { RoomMount } from "@/components/room-mount";
+import { Room } from "@/components/room";
 import { Season } from "@/components/season";
 import { SiteNav } from "@/components/site-nav";
 import { Squad } from "@/components/squad";
@@ -22,7 +22,7 @@ export default function Home() {
           <Squad />
         </div>
         <div data-view-room>
-          <RoomMount />
+          <Room />
         </div>
         <Contact />
       </main>

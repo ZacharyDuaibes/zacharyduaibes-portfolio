@@ -1,7 +1,7 @@
 import { experience } from "@/content/profile";
 import { ArrowUpRightIcon } from "./icons";
 import { SectionHeading } from "./section-heading";
-import { MiniKit } from "./shirt";
+
 import { SoccerBall } from "./soccer-ball";
 
 export function Season() {
@@ -33,8 +33,8 @@ export function Season() {
 
         <div className="season-track-frame relative mt-12 lg:mt-14">
           <ol data-season-track className="season-track">
-            {experience.map((role, i) => {
-              const matchday = String(i + 1).padStart(2, "0");
+            {experience.map((role) => {
+
 
               return (
                 <li
@@ -51,13 +51,7 @@ export function Season() {
                     </span>
                   </div>
                   <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
-                    <header className="flex items-start justify-between gap-4">
-                      <MiniKit
-                        kit="home"
-                        number={matchday}
-                        className="size-14 shrink-0 drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-6"
-                      />
-                    </header>
+
 
                     <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
                       {role.org}
@@ -78,7 +72,7 @@ export function Season() {
                     </ul>
 
                     <div className="career-stack mt-auto flex flex-wrap items-center gap-2 pt-5">
-                      {role.stack.map((tech) => (
+                      {role.stack.slice(0,3).map((tech) => (
                         <span
                           key={tech}
                           className="rounded-full border border-band-line px-2.5 py-1 font-mono text-xs text-band-muted"

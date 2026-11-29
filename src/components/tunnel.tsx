@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 
 const host = "https://www.youtube-nocookie.com";
-const plates = ["Madridista since 2005","Favourite player: Cristiano Ronaldo","Favourite match: whenever we beat barcelona","15 Champions Leagues"];
+const plates = ["Madridista Since 2005","Favourite Player: Cristiano Ronaldo","Favourite Match: Any Clásico Win","15 Champions Leagues"];
 
 export function Tunnel(){
   const [started,setStarted]=useState(false);
@@ -37,11 +37,12 @@ export function Tunnel(){
       <p className="my-5 text-lg">I&apos;m a Madridista. When Madrid play, I watch.</p>
       <ul className="tunnel-plates">{plates.map(text=><li key={text}>{text}</li>)}</ul>
       <button type="button" onClick={toggle} className="anthem" aria-label={(playing?"Pause":"Play")+" Hala Madrid y nada más"}><i aria-hidden data-playing={playing}/> Hala Madrid y nada más <span aria-hidden>{playing?"Ⅱ":"▶"}</span></button>
-    </div>
-    <a className="tunnel-credit" href="https://commons.wikimedia.org/wiki/File:Euro_2008_players_tunnel_salzburg_1.jpg">Photo: Arne Müseler, Euro 2008 players tunnel Salzburg, CC BY-SA 3.0 DE</a>
-    {started && createPortal(<><iframe ref={iframe} title="Real Madrid anthem player" tabIndex={-1} aria-hidden="true" className="anthem-embed" allow="autoplay; encrypted-media"
+      {started && <iframe ref={iframe} title="Real Madrid anthem player" className="anthem-embed" allow="autoplay; encrypted-media"
       src={host+"/embed/jTVwKiK1uv0?enablejsapi=1&autoplay=1&playsinline=1&origin="+encodeURIComponent(origin)}
-      onLoad={()=>iframe.current?.contentWindow?.postMessage(JSON.stringify({event:"listening",id:"anthem"}),host)}/>
+      onLoad={()=>iframe.current?.contentWindow?.postMessage(JSON.stringify({event:"listening",id:"anthem"}),host)}/>}
+    </div>
+    <small className="tunnel-credit"><a href="https://commons.wikimedia.org/wiki/File:Euro_2008_players_tunnel_salzburg_1.jpg">Photo: Arne Müseler, Euro 2008 players tunnel Salzburg</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/de/">CC BY-SA 3.0 DE</a> (modified)</small>
+    {started && createPortal(<>
       <div className="anthem anthem-floating"><button type="button" onClick={toggle} aria-label={playing?"Pause anthem":"Play anthem"}>{playing?"Ⅱ":"▶"} Anthem</button>
         <button type="button" aria-label="Stop and close anthem" onClick={()=>{setStarted(false);setPlaying(false)}}>×</button></div></>,document.body)}
   </section>

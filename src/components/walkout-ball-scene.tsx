@@ -1,8 +1,7 @@
 "use client";
 
-import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { Mesh, TextureLoader, Vector3 } from "three";
+import { useEffect, useRef } from "react";
+import { Mesh, TextureLoader, Vector3, Scene, OrthographicCamera, SphereGeometry, ShaderMaterial, WebGLRenderer } from "three";
 
 type SceneProps = {
   active: boolean;
@@ -45,50 +44,39 @@ const fragmentShader = `
     gl_FragColor = vec4(color, 1.);
   }`;
 
-function MatchBall({ night, hovered, onReady, onFailure }: Omit<SceneProps, "active">) {
-  const mesh = useRef<Mesh>(null);
-  const painted = useRef(false);
-  const canvas = useThree((state) => state.gl.domElement);
-  const leather = useLoader(TextureLoader, "/walkout-ball.material.webp");
-  const uniforms = useMemo(() => ({ leather: { value: leather }, floodlights: { value: Number(night) } }), [leather, night]);
-
-  useLayoutEffect(() => {
-    mesh.current?.rotation.set(.38, -.24, .18);
-  }, []);
-
-  useEffect(() => {
-    canvas.addEventListener("webglcontextlost", onFailure);
-    return () => canvas.removeEventListener("webglcontextlost", onFailure);
-  }, [canvas, onFailure]);
-
-  useFrame((_, delta) => {
-    if (!mesh.current) return;
-    if (!painted.current) {
-      painted.current = true;
-      onReady();
+export default function BallScene({ active, hovered, night, onReady, onFailure }: SceneProps) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const update = useRef<(spin:boolean,dark:boolean)=>void>(()=>{});
+  useEffect(()=>{
+    const el=canvas.current!;
+    const context=el.getContext("webgl2",{alpha:true,antialias:true,powerPreference:"low-power"});
+    if(!context){onFailure();return;}
+    const renderer=new WebGLRenderer({canvas:el,context,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.4));
+    const scene=new Scene(), camera=new OrthographicCamera(-1.025,1.025,1.025,-1.025,.1,10);
+    camera.position.z=3;
+    let frame=0,previous=0,spin=false,disposed=false,loaded=false;
+    const texture=new TextureLoader().load("/walkout-ball.material.webp",()=>{
+      if(disposed)return;
+      loaded=true; draw(performance.now()); onReady();
+    },undefined,onFailure);
+    const material=new ShaderMaterial({vertexShader,fragmentShader,uniforms:{leather:{value:texture},floodlights:{value:0}}});
+    const mesh=new Mesh(new SphereGeometry(1,80,56),material);
+    mesh.rotation.set(.38,-.24,.18);scene.add(mesh);
+    function draw(now:number){
+      cancelAnimationFrame(frame);
+      if(!loaded || disposed)return;
+      if(spin)mesh.rotateOnWorldAxis(WORLD_Y,Math.min((now-previous)/1000,.05)*.3);
+      renderer.render(scene,camera);previous=now;
+      if(spin)frame=requestAnimationFrame(draw);
     }
-    if (hovered) mesh.current.rotateOnWorldAxis(WORLD_Y, Math.min(delta, 1 / 20) * .3);
-  });
-
-  return (
-    <mesh ref={mesh}>
-      <sphereGeometry args={[1, 80, 56]} />
-      <shaderMaterial vertexShader={vertexShader} fragmentShader={fragmentShader} uniforms={uniforms} />
-    </mesh>
-  );
-}
-
-export default function BallScene({ active, ...surface }: SceneProps) {
-  return (
-    <Canvas
-      orthographic
-      camera={{ left: -1.025, right: 1.025, top: 1.025, bottom: -1.025, near: .1, far: 10, position: [0, 0, 3] }}
-      frameloop={active && surface.hovered ? "always" : "demand"}
-      resize={{ offsetSize: true, scroll: false }}
-      dpr={[1, 1.4]}
-      gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
-    >
-      <MatchBall {...surface} hovered={active && surface.hovered} />
-    </Canvas>
-  );
+    const resize=()=>{renderer.setSize(el.clientWidth||1,el.clientHeight||1,false);draw(performance.now());};
+    const observer=new ResizeObserver(resize); observer.observe(el);resize();
+    update.current=(moving,dark)=>{spin=moving;material.uniforms.floodlights.value=Number(dark);previous=performance.now();draw(previous);};
+    el.addEventListener("webglcontextlost",onFailure);
+    return ()=>{disposed=true;cancelAnimationFrame(frame);observer.disconnect();el.removeEventListener("webglcontextlost",onFailure);
+      texture.dispose();material.dispose();mesh.geometry.dispose();renderer.dispose();update.current=()=>{};};
+  },[onReady,onFailure]);
+  useEffect(()=>update.current(active && hovered,night),[active,hovered,night]);
+  return <canvas ref={canvas} aria-hidden className="block size-full"/>;
 }

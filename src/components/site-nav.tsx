@@ -21,8 +21,8 @@ export function SiteNav() {
         Skip to content
       </a>
       <div className="site-nav__bar bg-bg">
-        <nav aria-label="Primary" className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
-          <a href="#top" className="group flex shrink-0 items-center">
+        <nav aria-label="Primary" className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
+          <h1 aria-label="Zachary Duaibes"><a href="#top" className="group flex shrink-0 items-center">
             <span className="sr-only">Zachary Duaibes, back to top</span>
             <span
               aria-hidden
@@ -30,7 +30,7 @@ export function SiteNav() {
             >
               ZD
             </span>
-          </a>
+          </a></h1>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
@@ -40,7 +40,7 @@ export function SiteNav() {
                   data-nav-link={link.href.slice(1)}
                   className="nav-link relative rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-heading after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
-                  {link.label}
+                  {link.href==="#squad" ? <><span data-view-pitch>Skills</span><span data-view-room>Personal</span></> : link.label}
                 </a>
               </li>
             ))}

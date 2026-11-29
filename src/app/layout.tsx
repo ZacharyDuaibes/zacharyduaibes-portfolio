@@ -36,10 +36,12 @@ export const metadata: Metadata = {
     url: "/",
     title,
     description,
+    images: [profile.siteUrl+"/opengraph-image"],
     siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",
+    images: [profile.siteUrl+"/opengraph-image"],
     title,
     description,
   },

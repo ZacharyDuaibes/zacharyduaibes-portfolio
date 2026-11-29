@@ -15,7 +15,7 @@ export function Contact() {
       <div className="pitch-bg absolute inset-0 -z-10 [--pitch-line:rgb(255_255_255/0.07)]" aria-hidden />
 
       <div className="mx-auto max-w-7xl">
-        <SectionHeading tone="band" index="06" label="Contact" title="Final whistle" id="contact-title" />
+        <SectionHeading tone="band" index={<><span data-view-pitch>05</span><span data-view-room>06</span></>} label="Contact" title="Final whistle" id="contact-title" />
 
         <p data-fade className="mt-8 max-w-xl text-lg leading-relaxed text-band-muted sm:text-xl">
           Let’s talk roles, projects, or soccer.

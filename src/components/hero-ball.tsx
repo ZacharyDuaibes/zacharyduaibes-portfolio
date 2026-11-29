@@ -6,7 +6,7 @@ import { WalkoutIntro } from "./walkout-intro";
 import { WalkoutBall } from "./walkout-ball";
 import { playWalkoutSound } from "./walkout-sound";
 
-import { PLAY_WALKOUT, WALKOUT_READY } from "./walkout-scroll";
+import { PLAY_WALKOUT } from "./walkout-scroll";
 
 const IN_PLAY = "ball-in-play";
 const timeFormat = new Intl.DateTimeFormat("en-CA", {
@@ -58,8 +58,10 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
   }, []);
 
   useEffect(() => {
-    if (introDone) window.dispatchEvent(new Event(WALKOUT_READY));
-  }, [introDone]);
+    if(!revealed)return;
+    const timer=setTimeout(()=>setRevealed(false),1750);
+    return ()=>clearTimeout(timer);
+  },[revealed]);
   const toggleSound = async () => {
     const next = !audible.current;
     audible.current = next;
@@ -176,7 +178,7 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
             </div>
           </div>
           <div className="walkout-lower">{details}<span aria-hidden className="scroll-cue">Scroll<i /></span></div>
-          <div className="walkout-foot walkout-hud"><OttawaClock /><span>Hala Madrid</span></div>
+          <div className="walkout-foot walkout-hud"><OttawaClock /><nav className="pitch-map" aria-label="Pitch minimap">{["about","season","highlights","squad","contact"].map((id,i)=><a key={id} href={"#"+id} aria-label={["About","Experience","Projects","Squad","Contact"][i]} title={["About","Experience","Projects","Squad","Contact"][i]}>{i+1}</a>)}</nav></div>
         </div>
       </section>
     </div>

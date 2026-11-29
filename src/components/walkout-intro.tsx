@@ -64,6 +64,9 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
     preference.addEventListener("change", end);
     const start = performance.now();
     const frame = (now: number) => {
+      const needsPin=matchMedia("(min-width:1024px) and (min-height:580px)").matches;
+      const waiting=needsPin && !document.querySelector("[data-hero]")?.closest(".pin-spacer");
+      if(waiting && now-start>=total-wipeTime && now-start<4000){raf=requestAnimationFrame(frame);return;}
       const elapsed = now - start;
       const t = Math.min(1, elapsed / countTime);
       const value = Math.min(16, Math.floor(17 * (1 - Math.pow(1 - t, 1.65))));

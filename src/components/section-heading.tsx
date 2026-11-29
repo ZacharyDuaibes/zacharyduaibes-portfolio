@@ -1,5 +1,5 @@
 type Props = {
-  index: string;
+  index: React.ReactNode;
   label: string;
   title: React.ReactNode;
   tone?: "default" | "band";

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import type { ScrollTrigger as ScrollTriggerInstance } from "gsap/ScrollTrigger";
 import type LenisInstance from "lenis";
 import type { Vec } from "@/lib/soccer-ball";
-import { buildWalkoutScroll, WALKOUT_READY } from "./walkout-scroll";
+import { buildWalkoutScroll } from "./walkout-scroll";
 import { EVENTS, getView, sectionTarget } from "@/lib/view";
 
 type Gsap = typeof import("gsap").gsap;
@@ -39,16 +39,9 @@ export function Motion() {
       cleanup = init(gsap, ScrollTrigger, Lenis, ball);
     };
 
-    const schedule =
-      window.requestIdleCallback?.bind(window) ??
-      ((cb: () => void) => window.setTimeout(cb, 200));
-    const onLoad = () => schedule(() => void start(), { timeout: 1500 });
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
-
+    void start();
     return () => {
       cancelled = true;
-      window.removeEventListener("load", onLoad);
       cleanup?.();
     };
   }, []);
@@ -170,7 +163,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         root.classList.add("motion-ready");
 
         const hero = $("[data-hero]");
-        const clearWalkout = hero?.hasAttribute("data-intro-done") ? buildWalkoutScroll(gsap, ScrollTrigger, hero, heroDesktop) : null;
+        const clearWalkout = hero ? buildWalkoutScroll(gsap, ScrollTrigger, hero, heroDesktop) : null;
         // About: words light up one by one as the paragraph scrolls through.
         $$("[data-scrub-text]").forEach((para) => {
           gsap.fromTo(
@@ -243,7 +236,9 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             if (!pathBall) return;
             const offset = Number(gsap.getProperty(track, "x")) || 0;
             const p = flight.progress;
-            const x = (1-p)*(startX-offset) + p*stopX(active);
+            const padding = stops[0].offsetLeft;
+            const screenX = (1-p)*startX + p*(offset+stopX(active));
+            const x = Math.max(16,Math.min(innerWidth-16,padding+screenX))-padding-offset;
             const y = (1-p)*startY - 4*height*p*(1-p);
             gsap.set(pathBall,{x,y});
             rollPathBall(x/14);
@@ -269,14 +264,15 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
               start: "top top",
               end: () => `+=${distance()}`,
               pin: true,
-              scrub: 0.8,
+              scrub: true,
               invalidateOnRefresh: true,
               anticipatePin: 1,
-              onRefresh: () => passTo(active,true),
+              onLeave: () => passTo(last,true),
+              onRefresh: self => passTo(Math.min(last,Math.floor(self.progress*stops.length)),true),
               onUpdate: self => {
                 const raw = lenis?.targetScroll ?? self.scroll();
                 const fraction = Math.max(0, Math.min(1,(raw-self.start)/(self.end-self.start)));
-                const i=Math.round(fraction*last);
+                const i=Math.min(last,Math.floor(fraction*stops.length));
                 if(i!==active)passTo(i);
               },
             },
@@ -307,7 +303,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           seasonGoto = (i) => {
             const st = seasonTl.scrollTrigger;
             if (!st) return false;
-            const y = st.start + ((i + 0.05) / last) * (st.end - st.start);
+            const y = st.start + ((i + 0.5) / stops.length) * (st.end - st.start);
             if (lenis) lenis.scrollTo(Math.min(y, st.end - 2), { duration: 1.2, force: true });
             else window.scrollTo({ top: y });
             return true;
@@ -387,7 +383,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     seasonGoto?.(Number((e as CustomEvent<number>).detail));
   };
   window.addEventListener(EVENTS.view, setup);
-  window.addEventListener(WALKOUT_READY, setup);
+
   window.addEventListener(EVENTS.roomRendered, setup);
   window.addEventListener(EVENTS.seasonGoto, onSeasonGoto);
 
@@ -400,7 +396,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     progressTrigger?.kill();
     visibility.disconnect();
     window.removeEventListener(EVENTS.view, setup);
-    window.removeEventListener(WALKOUT_READY, setup);
+
     window.removeEventListener(EVENTS.roomRendered, setup);
     window.removeEventListener(EVENTS.seasonGoto, onSeasonGoto);
     window.removeEventListener(EVENTS.scrollLock, lock);

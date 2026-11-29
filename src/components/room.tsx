@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { currentRoles, experience, profile, projects, skills, type Project, type Role } from "@/content/profile";
+import { experience, profile, projects, type Project, type Role } from "@/content/profile";
 import { Tunnel } from "./tunnel";
-import { EVENTS, markRoomRendered, setUrl, trapTab } from "@/lib/view";
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { EVENTS, markRoomRendered, setView, jumpToSection, setUrl, trapTab } from "@/lib/view";
+
 import { ProjectCardBody } from "./project-card-body";
 import { SectionHeading } from "./section-heading";
 import { ShirtBackPrint } from "./shirt";
@@ -165,37 +165,15 @@ export function Room() {
         <section id="room-about" aria-labelledby="room-title" className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-              The dressing room · No. {profile.shirtNumber}
+              Tactics Room · № {profile.shirtNumber}
             </p>
-            <h1 id="room-title" className="mt-3 font-display text-[clamp(3rem,9vw,7rem)] font-black uppercase leading-[0.85] text-heading">
+            <h2 id="room-title" className="mt-3 font-display text-[clamp(3rem,9vw,7rem)] font-black uppercase leading-[0.85] text-heading">
               {profile.name}
-            </h1>
-            <p className="mt-4 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">{profile.headline}</p>
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Links">
-              <li>
-                <a href={profile.links.resume} download className="room-link room-link--primary">
-                  <DownloadIcon /> Resume
-                </a>
-              </li>
-              <li>
-                <a href={profile.links.github} target="_blank" rel="noopener noreferrer" className="room-link">
-                  <GitHubIcon /> GitHub
-                </a>
-              </li>
-              <li>
-                <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" className="room-link">
-                  <LinkedInIcon /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${profile.email}`} className="room-link">
-                  <MailIcon /> Email
-                </a>
-              </li>
-            </ul>
+            </h2>
+            <p className="mt-4 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">Away from the keyboard, you&apos;ll find me in the kitchen, at the pool or watching Madrid.</p>
           </div>
-          <div className="card grid gap-px overflow-hidden rounded-2xl bg-line p-0 sm:grid-cols-2">
-            {[...facts, ...currentRoles].map((fact) => (
+          <div className="team-paper"><h3>Team sheet</h3>
+            {facts.map((fact) => (
               <div key={fact.label} className="bg-card px-5 py-4">
                 <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">{fact.label}</p>
                 <p className="mt-1 font-medium leading-snug">{fact.value}</p>
@@ -205,10 +183,10 @@ export function Room() {
         </section>
 
         <section id="room-experience" aria-labelledby="room-experience-title">
-          <SectionHeading index="02" label="Experience" title="The kit rail" id="room-experience-title" />
-          <p className="mt-4 max-w-xl text-ink-soft">Choose a shirt to see the role.</p>
-          <ol className="peg-rail mt-10">
-            {experience.map((role, i) => (
+          <SectionHeading index="02" label="Experience" title="Career notes" id="room-experience-title" />
+          <p className="mt-4 max-w-xl text-ink-soft">Open a note for the highlight.</p>
+          <ol className="board-notes">
+            {experience.map((role) => (
               <li key={role.id} className="peg">
                 <button
                   type="button"
@@ -217,10 +195,6 @@ export function Room() {
                   onClick={(e) => open(role.id, e.currentTarget)}
                   className="peg__button group"
                 >
-                  <span className="peg__hook" aria-hidden />
-                  <span className="peg__shirt">
-                    <SponsorShirt sponsor={role.short} number={String(i + 1).padStart(2, "0")} />
-                  </span>
                   <span className="mt-3 block font-semibold leading-tight text-heading">{role.org}</span>
                   <span className="mt-0.5 block text-sm text-ink-soft">{role.title}</span>
                   <span className="mt-1.5 flex items-center justify-center gap-2 font-mono text-xs text-muted">
@@ -267,21 +241,13 @@ export function Room() {
         </section>
 
         <section id="room-skills" aria-labelledby="room-skills-title">
-          <SectionHeading index="04" label="Skills" title="Squad sheet" id="room-skills-title" />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((group) => (
-              <div key={group.group} className="card rounded-2xl p-5">
-                <h3 className="font-semibold">{group.group}</h3>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {group.items.map((skill) => (
-                    <li key={skill} className="chip">
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <SectionHeading index="04" label="Personal" title="Off the clock" id="room-skills-title"/>
+          <div className="personal-notes">
+            <article><h3>In the kitchen</h3><p>Cooking and baking give me a reason to step away from the screen and make something by hand.</p></article>
+            <article><h3>In motion</h3><p>Swimming, the gym and playing soccer are my favourite ways to move.</p></article>
+            <article><h3>Game time</h3><p>Sometimes that means gaming. On a Madrid matchday, it means football.</p></article>
           </div>
+          <a className="board-squad" href="?view=pitch#squad" onClick={async e=>{e.preventDefault();await setView("pitch");requestAnimationFrame(()=>jumpToSection("squad"));}}>View the Pitch Squad →</a>
         </section>
       </div>
 
@@ -376,23 +342,8 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
         </div>
       </div>
 
-      <ul className="mt-6 flex flex-col gap-3 border-t border-line pt-5 text-[15px] leading-relaxed">
-        {role.points.slice(0,2).map((point) => (
-          <li key={point} className="relative pl-5">
-            <span className="absolute left-0 top-[0.62em] size-2 rounded-full bg-rm-blue" aria-hidden />
-            {point}
-          </li>
-        ))}
-      </ul>
-
-      <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Tech used">
-        {role.stack.map((tech) => (
-          <li key={tech} className="chip">
-            {tech}
-          </li>
-        ))}
-      </ul>
-
+      <p className="mt-5">{role.points[0]}</p>
+      <a href={"/#role-"+role.id} className="room-link" onClick={async e=>{e.preventDefault();document.querySelector<HTMLDialogElement>("[data-room] dialog")?.close();await setView("pitch");requestAnimationFrame(()=>window.dispatchEvent(new CustomEvent(EVENTS.seasonGoto,{detail:index})));}}>Full experience on the Pitch →</a>
       {role.href ? (
         <a href={role.href} target="_blank" rel="noopener noreferrer" className="room-link mt-6">
           Live site ↗<span className="sr-only">(opens {role.org} in a new tab)</span>

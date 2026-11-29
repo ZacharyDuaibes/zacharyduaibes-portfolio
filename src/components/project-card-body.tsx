@@ -23,7 +23,7 @@ export function ProjectCardBody({
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">
           <span>{formationName(project)}</span>
-          {project.rating.some((stat) => stat.value === project.date) ? null : <span>{project.date}</span>}
+          <span>{project.date}</span>
         </div>
         <span
           className="font-display text-5xl font-black leading-[0.75] text-transparent [-webkit-text-stroke:1.5px_var(--heading)]"

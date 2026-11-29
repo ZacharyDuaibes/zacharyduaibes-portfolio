@@ -46,7 +46,7 @@ export function WalkoutBall({ night, active, hovered }: { night: boolean; active
 
   const animate = motion && visible && active && !failed;
   useEffect(() => {
-    if (!animate || load || !window.WebGL2RenderingContext) return;
+    if (!animate || load || !window.WebGL2RenderingContext || !matchMedia("(min-width:768px) and (hover:hover)").matches) return;
     const frame = requestAnimationFrame(() => setLoad(true));
     return () => cancelAnimationFrame(frame);
   }, [animate, load]);
