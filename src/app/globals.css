@@ -1143,3 +1143,45 @@ html.scroll-locked {
     color: inherit;
   }
 }
+
+/* Both views share a single track, with the rider centred on its fill endpoint. */
+.scroll-progress { --ball:18px; height:24px; background:var(--bg); }
+.scroll-progress__line { inset-inline:calc(var(--ball)/2); top:calc(50% - 1px); }
+.scroll-progress__rider { top:50%; height:var(--ball); flex-direction:row; transform:translate(calc(var(--p)*(100cqw - var(--ball))),-50%); }
+.scroll-progress__minute { position:absolute; left:calc(100% + 3px); margin:0; }
+.scroll-progress[data-end] .scroll-progress__minute { left:auto; right:calc(100% + 3px); }
+html:not([data-view="room"]) [data-room-link] { display:none; }
+.scroll-cue { margin-left:auto; display:grid; justify-items:center; gap:4px; font:600 12px var(--font-mono); letter-spacing:.14em; text-transform:uppercase; transition:opacity .2s; }
+.scroll-cue::before { content:""; order:1; background:#febe10; width:1px; height:18px; }
+.scroll-cue i { order:2; width:7px; height:7px; border:solid currentColor; border-width:0 1px 1px 0; rotate:45deg; }
+html[data-scrolled] .scroll-cue { opacity:0; }
+.pitch-dot__label { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.about-player { width:min(65vw,250px); margin:auto; perspective:800px; }
+.about-player>div { position:relative; transition:transform .18s ease-out; }
+.about-player img { display:block; width:100%; height:auto; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .about-player>div { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+ .about-player>div::after, .about-player>div::before { content:""; position:absolute; inset:0; pointer-events:none; mask:url(/images/player-card.webp) center/contain no-repeat; }
+ .about-player>div::after { background:linear-gradient(115deg,transparent 35%,#fff5,transparent 65%) var(--shine,50%) center/230% 100%; opacity:0; transition:opacity .2s; }
+ .about-player:hover>div::after { opacity:.7; }
+ .about-player>div::before { background:radial-gradient(circle,#fff 1px,transparent 2px) 23% 53%/57px 89px; animation:card-glitter 3.2s ease-in-out infinite alternate; }
+ @keyframes card-glitter { from {opacity:.03} to {opacity:.42} }
+}
+.tunnel { position:relative; isolation:isolate; overflow:hidden; margin:6rem calc(50% - 50vw) -6rem; padding:clamp(4rem,9vw,9rem) max(5vw,calc((100vw - 76rem)/2)); color:white; background:#071a2e; }
+.tunnel-photo { z-index:-2; object-fit:cover; object-position:50% 55%; }
+.tunnel::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#001326ee,#001326ae 46%,#00132620); }
+.tunnel-copy { max-width:38rem; }
+.tunnel-plates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+.tunnel-plates li { padding:.85rem 1rem; border:1px solid #e0be78; border-radius:4px; background:linear-gradient(110deg,#a88141,#e4c991 40%,#b48c4b); color:#332510; font:600 .84rem var(--font-mono); text-shadow:0 1px #ffde99; box-shadow:inset 0 1px #fff8,inset 0 -2px #735522; }
+.anthem { margin-top:1.75rem; display:inline-flex; gap:.8rem; align-items:center; min-height:44px; padding:.5rem 1rem; border:1px solid #febe1088; border-radius:2rem; background:#072444; color:white; }
+.anthem i { width:26px;height:26px;border-radius:50%; background:radial-gradient(circle,#fff 3%,#febe10 5% 20%,transparent 23%),repeating-radial-gradient(circle,#171923 0 2px,#42434c 3px),#111; border-right:2px solid #667; }
+.anthem-floating { position:fixed; z-index:65; right:1rem; bottom:1rem; margin:0; }.anthem-floating button { min-height:44px; min-width:44px; }
+.anthem-embed { position:fixed; left:-500px; width:1px;height:1px; }
+.tunnel-credit { position:absolute; bottom:.8rem; right:1rem; max-width:90%; font-size:.7rem; text-decoration:underline;background:#001326aa; }
+@media(max-width:600px){.tunnel-plates{grid-template-columns:1fr}.tunnel{padding-bottom:5rem}.scroll-cue{align-self:flex-end}}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-cue i {animation:cue-bob 1.6s ease-in-out infinite alternate;} @keyframes cue-bob {to {translate:0 4px}}
+ .anthem i[data-playing="true"] { animation:record-spin 3s linear infinite; } @keyframes record-spin {to{transform:rotate(360deg)}}
+ @supports(animation-timeline:view()){.tunnel-photo{animation:tunnel-pan linear both;animation-timeline:view()}@keyframes tunnel-pan{from{transform:scale(1.12) translateY(-3%)}to{transform:scale(1.12) translateY(3%)}}}
+}
+@media(prefers-reduced-motion:reduce){.scroll-cue,.about-player>div{transition:none}}

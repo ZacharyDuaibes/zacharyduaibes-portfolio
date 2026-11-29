@@ -23,7 +23,7 @@ export function Highlights() {
         <div className="highlights-board mt-10 lg:mt-12">
           <div className="pitch-col">
             <div className="flex items-center justify-between gap-4 pb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              <span>Team sheet</span>
+              <span>Lineup</span>
               <span className="formation-labels inline-grid text-right" aria-hidden>
                 {projects.map((project, i) => (
                   <span key={project.id} data-formation-label={i} className="formation-label [grid-area:1/1]">
@@ -33,7 +33,7 @@ export function Highlights() {
               </span>
             </div>
 
-            <Pitch />
+            <Pitch /><p className="mt-2 text-xs text-muted">Solid · component &nbsp; Dashed · planned &nbsp; Gold 16 · my role</p>
 
             <nav aria-label="Projects" className="mt-3 sm:mt-4">
               <ol className="grid grid-cols-3 gap-2">

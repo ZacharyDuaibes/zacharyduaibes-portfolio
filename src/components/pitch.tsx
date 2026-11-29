@@ -34,16 +34,16 @@ function positions(project: Project) {
   const place = (slot: Slot) => {
     const line = lines[LINE_ORDER.indexOf(slot.line)];
     const k = line.indexOf(slot);
-    // Stagger crowded lines and make room around the keeper on the shorter pitch.
-    const stagger = line.length >= 4 ? (k % 2 ? 1 : -1) : 0;
-    const mobileStagger = slot.line === "defence" && stagger < 0 ? -5 : stagger * 7;
-    const width = 8 + ((k + 0.5) / line.length) * 84;
-    const centreBackOffset = slot.line === "defence" && line.length === 4 ? [0, -5, 5.5, 0][k] : 0;
+    const template = line.length === 4
+      ? (slot.line === "defence" ? [12,37,63,88] : [14,38,62,86])
+      : line.length === 3 ? (slot.line === "attack" ? [20,50,80] : [24,50,76])
+      : line.length === 2 ? [36,64] : [50];
+    const width = template[k] ?? (k+.5)*100/line.length;
     return {
       ...slot,
-      d: DEPTH[slot.line] + stagger * (slot.me ? 2 : 4),
-      mobileDepth: Math.max(9, DEPTH[slot.line] + mobileStagger),
-      mobileWidth: width + centreBackOffset,
+      d: DEPTH[slot.line],
+      mobileDepth: DEPTH[slot.line],
+      mobileWidth: width,
       w: width,
     };
   };
@@ -116,7 +116,7 @@ export function Pitch() {
               <button
                 type="button"
                 data-dot
-                data-refs={boards.map((b) => b[i].ref).join("|")}
+                data-refs={boards.map((b) => (/^(bullet|stat):/.test(b[i].ref) ? "tagline" : b[i].ref)).join("|")}
                 className={`pitch-dot ${me ? "pitch-dot--me" : ""}`}
               >
                 <span className="pitch-dot__mark" aria-hidden>

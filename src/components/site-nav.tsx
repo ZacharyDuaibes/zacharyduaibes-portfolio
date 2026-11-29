@@ -1,5 +1,3 @@
-import { profile } from "@/content/profile";
-import { DownloadIcon } from "./icons";
 import { MobileMenu } from "./mobile-menu";
 import { SoccerBall } from "./soccer-ball";
 import { ViewToggle } from "./view-toggle";
@@ -9,6 +7,7 @@ export const navLinks = [
   { href: "#season", label: "Experience" },
   { href: "#highlights", label: "Projects" },
   { href: "#squad", label: "Skills" },
+  { href: "#matchday", label: "Matchday" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -35,7 +34,7 @@ export function SiteNav() {
 
           <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
-              <li key={link.href}>
+              <li key={link.href} data-room-link={link.href === "#matchday" || undefined}>
                 <a
                   href={link.href}
                   data-nav-link={link.href.slice(1)}
@@ -49,14 +48,6 @@ export function SiteNav() {
 
           <div className="flex items-center gap-2">
             <ViewToggle />
-            <a
-              href={profile.links.resume}
-              download
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-rm-blue px-3 text-xs font-semibold text-white ring-gold transition-[transform,box-shadow] duration-200 hover:ring-2 active:scale-95 sm:px-4 sm:text-sm"
-            >
-              <DownloadIcon width={16} height={16} className="hidden sm:block" />
-              Résumé
-            </a>
             <MobileMenu links={navLinks} />
           </div>
         </nav>

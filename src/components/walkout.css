@@ -162,9 +162,6 @@
 @media (min-width:768px) { .walkout-stage { align-items:flex-end; margin-bottom:.8rem; } }
 @media (max-width:767px) { .walkout-switches { gap:.45rem; } .walkout-toprail { padding-block:.45rem; } }
 html:not([data-view="room"]) .site-nav nav { height:3.1rem; }
-html:not([data-view="room"]) .scroll-progress { height:1.4rem; background:var(--bg); --ball:16px; --inset:26px; }
-html:not([data-view="room"]) .scroll-progress__rider { top:2px; flex-direction:row; justify-content:center; gap:2px; }
-html:not([data-view="room"]) .scroll-progress__minute { margin:0; }
 
 .walkout-counter > span { display: inline-block; width: 1ch; text-align: center; }
 

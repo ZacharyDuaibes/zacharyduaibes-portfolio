@@ -35,7 +35,7 @@ export function Season() {
           <ol data-season-track className="season-track">
             {experience.map((role, i) => {
               const matchday = String(i + 1).padStart(2, "0");
-              const current = role.period.includes("Present");
+
               return (
                 <li
                   key={role.id}
@@ -47,21 +47,11 @@ export function Season() {
                   <div className="career-stop" aria-hidden>
                     <span data-stop-node className="career-stop__node" />
                     <span className="career-stop__label">
-                      {role.period.split(" – ")[0]}
-                      <span className="text-band-muted/70"> · {role.org}</span>
+                      {role.period}
                     </span>
                   </div>
                   <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
                     <header className="flex items-start justify-between gap-4">
-                      <p className="font-mono text-xs uppercase tracking-[0.16em] text-band-muted">
-                        Matchday {matchday}
-                        <span className="mt-1 flex items-center gap-2 text-gold">
-                          {role.period}
-                          {current ? (
-                            <span className="live-dot size-1.5 rounded-full bg-rm-red" role="img" aria-label="Current role" />
-                          ) : null}
-                        </span>
-                      </p>
                       <MiniKit
                         kit="home"
                         number={matchday}
@@ -79,7 +69,7 @@ export function Season() {
                     <p className="mt-1 text-sm text-band-muted">{role.location}</p>
 
                     <ul className="mt-5 flex flex-col gap-3 text-[15px] leading-relaxed text-band-ink/90">
-                      {role.points.map((point) => (
+                      {role.points.slice(0,2).map((point) => (
                         <li key={point} className="relative pl-5">
                           <span className="absolute left-0 top-[0.62em] size-1.5 rounded-full bg-gold" aria-hidden />
                           {point}
@@ -105,7 +95,7 @@ export function Season() {
                         >
                           Live site
                           <ArrowUpRightIcon width={16} height={16} />
-                          <span className="sr-only">(opens {role.org} in a new tab)</span>
+                          <span className="sr-only">(opens in a new tab)</span>
                         </a>
                       ) : null}
                     </div>

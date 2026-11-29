@@ -107,6 +107,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         start: 0,
         end: "max",
         onUpdate: (self) => {
+          progress.toggleAttribute("data-end",self.progress > .9);
           progress.style.setProperty("--p", self.progress.toFixed(4));
           if (self.scroll() > 8) root.dataset.scrolled = "";
           else delete root.dataset.scrolled;
@@ -170,19 +171,6 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
 
         const hero = $("[data-hero]");
         const clearWalkout = hero?.hasAttribute("data-intro-done") ? buildWalkoutScroll(gsap, ScrollTrigger, hero, heroDesktop) : null;
-        if (hero) {
-          // The player-card shirt turns to show the name and number as you leave the hero.
-          gsap.fromTo(
-            $$("[data-shirt-3d]", hero),
-            { "--scroll-flip": "0deg" },
-            {
-              "--scroll-flip": "180deg",
-              ease: "none",
-              scrollTrigger: { trigger: hero, start: "top top", end: "45% top", scrub: 0.5 },
-            }
-          );
-        }
-
         // About: words light up one by one as the paragraph scrolls through.
         $$("[data-scrub-text]").forEach((para) => {
           gsap.fromTo(
@@ -248,29 +236,30 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           const pathBall = $("[data-path-ball]");
           const rollPathBall = ballRoller(ball, $<SVGSVGElement>("[data-ball='season']"));
           const last = stops.length - 1;
-          const state = { x: 0, y: 0 };
+          let active = 0, startX = 0, startY = 0, height = 38;
+          const flight = { progress: 1 };
+          let pass: ReturnType<Gsap["to"]> | null = null;
           const render = () => {
-            if (pathBall) pathBall.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
-            rollPathBall(state.x / 14);
+            if (!pathBall) return;
+            const offset = Number(gsap.getProperty(track, "x")) || 0;
+            const p = flight.progress;
+            const x = (1-p)*(startX-offset) + p*stopX(active);
+            const y = (1-p)*startY - 4*height*p*(1-p);
+            gsap.set(pathBall,{x,y});
+            rollPathBall(x/14);
           };
-          let active = -1;
-          let pass: ReturnType<Gsap["timeline"]> | null = null;
-
-          const passTo = (i: number, instant = false) => {
-            active = i;
-            markStops(i, i);
+          const passTo = (i:number, instant=false) => {
+            const skip = Math.abs(active-i)>1;
+            startX = Number(gsap.getProperty(track,"x")) + Number(pathBall && gsap.getProperty(pathBall,"x"));
+            startY = Number(pathBall && gsap.getProperty(pathBall,"y"));
+            const length = Math.abs(stopX(i)-stopX(active));
+            height = skip ? Math.min(80,Math.max(48,.14*length)) : 38;
+            active=i;
+            markStops(i,i);
             pass?.kill();
-            if (instant) {
-              state.x = stopX(i);
-              state.y = 0;
-              render();
-            } else {
-              pass = gsap
-                .timeline({ onUpdate: render })
-                .to(state, { x: stopX(i), duration: 0.8, ease: "power2.inOut" }, 0)
-                .to(state, { y: -38, duration: 0.4, ease: "power2.out" }, 0)
-                .to(state, { y: 0, duration: 0.4, ease: "power2.in" }, 0.4);
-            }
+            flight.progress=instant?1:0;
+            render();
+            if(!instant) pass=gsap.to(flight,{progress:1,duration:skip?.74:.8,ease:"none",onUpdate:render});
           };
 
           const seasonTl = gsap.timeline({
@@ -283,12 +272,15 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
               scrub: 0.8,
               invalidateOnRefresh: true,
               anticipatePin: 1,
-              onRefresh: () => active >= 0 && passTo(active, true),
+              onRefresh: () => passTo(active,true),
+              onUpdate: self => {
+                const raw = lenis?.targetScroll ?? self.scroll();
+                const fraction = Math.max(0, Math.min(1,(raw-self.start)/(self.end-self.start)));
+                const i=Math.round(fraction*last);
+                if(i!==active)passTo(i);
+              },
             },
-            onUpdate() {
-              const i = Math.min(last, Math.floor(this.progress() * last + 0.15));
-              if (i !== active) passTo(i);
-            },
+            onUpdate:render,
           });
           seasonTl.to(track, { x: () => -distance() }, 0).to("[data-season-progress]", { scaleX: 1 }, 0);
           passTo(0, true);

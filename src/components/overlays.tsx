@@ -18,7 +18,7 @@ const external = (href: string) => () => window.open(href, "_blank", "noopener,n
 
 function commands(): Command[] {
   return [
-    ...sections.map((s, i) => ({
+    ...(getView()==="room" ? [...sections.slice(0,4),{key:"matchday",label:"The Tunnel"},sections[4]] : sections).map((s, i) => ({
       id: `section-${s.key}`,
       group: "Sections" as const,
       label: s.label,
@@ -39,7 +39,7 @@ function commands(): Command[] {
       hint: project.badge ?? project.date,
       run: () => goToItem("project", i, project.id),
     })),
-    { id: "link-resume", group: "Links", label: "Download résumé (PDF)", run: () => window.open(profile.links.resume, "_blank") },
+    { id: "link-resume", group: "Links", label: "Download Resume (PDF)", run: () => window.open(profile.links.resume, "_blank") },
     { id: "link-github", group: "Links", label: "GitHub", hint: "github.com/ZacharyDuaibes", run: external(profile.links.github) },
     { id: "link-linkedin", group: "Links", label: "LinkedIn", run: external(profile.links.linkedin) },
     { id: "link-email", group: "Links", label: `Email ${profile.email}`, run: () => (window.location.href = `mailto:${profile.email}`) },
@@ -84,7 +84,7 @@ function commands(): Command[] {
 const SHORTCUTS: [string, string][] = [
   ["K", "Kick off: send the ball into play"],
   ["D", "Switch between the Pitch and the Dressing room"],
-  ["1 – 5", "Jump to About, Experience, Projects, Skills, Contact"],
+  ["1 – 5 / 6", "Jump to a section in page order (six in the Room)"],
   ["F", "Flip the open shirt"],
   ["Ctrl / ⌘ K", "Command palette"],
   ["Esc", "Close panels and dialogs"],

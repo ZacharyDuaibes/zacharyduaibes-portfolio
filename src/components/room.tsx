@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { currentRoles, experience, profile, projects, skills, type Project, type Role } from "@/content/profile";
+import { Tunnel } from "./tunnel";
 import { EVENTS, markRoomRendered, setUrl, trapTab } from "@/lib/view";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { ProjectCardBody } from "./project-card-body";
@@ -173,7 +174,7 @@ export function Room() {
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Links">
               <li>
                 <a href={profile.links.resume} download className="room-link room-link--primary">
-                  <DownloadIcon /> Résumé
+                  <DownloadIcon /> Resume
                 </a>
               </li>
               <li>
@@ -284,6 +285,7 @@ export function Room() {
         </section>
       </div>
 
+      <Tunnel />
       <dialog
         ref={dialog}
         data-lenis-prevent
@@ -355,7 +357,7 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
         </div>
         <div>
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted">
-            Matchday {String(index + 1).padStart(2, "0")}
+            {role.period}
             {isCurrent(role) ? <span className="live-dot size-1.5 rounded-full bg-rm-red" aria-hidden /> : null}
           </p>
           <h2 id="room-panel-title" className="mt-1 font-display text-[clamp(1.75rem,8vw,2.25rem)] font-black uppercase leading-[0.9] text-heading">
@@ -366,7 +368,7 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
             {role.team ? <span className="text-muted"> · {role.team}</span> : null}
           </p>
           <p className="mt-0.5 text-sm text-muted">
-            {role.period} · {role.location}
+            {role.location}
           </p>
           <button type="button" onClick={onFlip} aria-pressed={flipped} className="room-link mt-3 h-10 text-sm">
             Flip shirt
@@ -375,7 +377,7 @@ function RolePanel({ role, index, flipped, onFlip }: { role: Role; index: number
       </div>
 
       <ul className="mt-6 flex flex-col gap-3 border-t border-line pt-5 text-[15px] leading-relaxed">
-        {role.points.map((point) => (
+        {role.points.slice(0,2).map((point) => (
           <li key={point} className="relative pl-5">
             <span className="absolute left-0 top-[0.62em] size-2 rounded-full bg-rm-blue" aria-hidden />
             {point}

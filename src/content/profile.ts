@@ -1,5 +1,5 @@
 // All facts below come from Zachary_Duaibes_Resume.pdf (public/Zachary_Duaibes_Resume.pdf).
-// Anything the résumé doesn't state is marked TODO rather than invented.
+// Anything the Resume doesn't state is marked TODO rather than invented.
 
 export const profile = {
   name: "Zachary Duaibes",
@@ -25,7 +25,7 @@ export const profile = {
     gpa: "3.90/4.00",
     coop: true,
     standing: "Fourth-Year Standing",
-    // TODO: the résumé PDF in public/ still lists "Apr 2028"; replace it with an updated copy.
+    // TODO: the Resume PDF in public/ still lists "Apr 2028"; replace it with an updated copy.
     period: "Sep 2023 – Dec 2027",
     location: "Ottawa, ON",
   },
@@ -83,7 +83,7 @@ export const experience: Role[] = [
     short: "ZMWebdevs",
     org: "ZMWebdevs",
     title: "Co-Founder & Web Consultant",
-    // TODO: add the start month — the résumé only lists "2026 – Present".
+    // TODO: add the start month — the Resume only lists "2026 – Present".
     period: "2026 – Present",
     location: "Remote",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -146,7 +146,7 @@ export type Project = {
   points: string[];
   href: string;
   badge?: string;
-  /** Qualitative "match rating" strip: résumé facts only, no invented scores. */
+  /** Qualitative "match rating" strip: Resume facts only, no invented scores. */
   rating: { label: string; value: string }[];
   /** The role highlighted by the gold 16 dot. */
   role: string;
@@ -172,7 +172,7 @@ export const projects: Project[] = [
       { label: "CLI", line: "attack", ref: "tagline" },
     ],
     name: "AI Terminal Assistant",
-    tagline: "Command assistance inside the terminal.",
+    tagline: "ata suggests shell commands inside zsh.",
     date: "Sep 2026",
     stack: ["Python", "zsh", "SQLite", "Groq API"],
     points: [
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       { label: "Go/gRPC", line: "attack", ref: "chip:Go/gRPC", planned: true },
     ],
     name: "Stock Decision Engine",
-    tagline: "Portfolio analysis from the command line.",
+    tagline: "The Stock Decision Engine analyses portfolios from the command line.",
     date: "In progress",
     stack: ["Python"],
     planned: ["FastAPI", "PostgreSQL", "Redis", "Docker", "Go/gRPC"],
@@ -236,14 +236,14 @@ export const projects: Project[] = [
       { label: "Live demo", line: "attack", ref: "bullet:1" },
     ],
     name: "Polaris",
-    tagline: "Shared infrastructure for commercial drone fleets.",
+    tagline: "Polaris coordinates shared infrastructure for commercial drone fleets.",
     date: "Mar 2026",
     stack: ["React", "TypeScript", "Express.js", "MongoDB"],
     points: [
       "Supports multi-company routing, a charging marketplace, and simulated Solana fees.",
       "Presented the AeroPitch business case in a live demo.",
     ],
-    // TODO: the résumé links the `fix/local-auth-sim-map` branch; confirm whether the repo root is the right target.
+    // TODO: the Resume links the `fix/local-auth-sim-map` branch; confirm whether the repo root is the right target.
     href: "https://github.com/ZacharyDuaibes/Polaris",
     badge: "Top 3 · McGill AeroHacks",
     rating: [
@@ -274,7 +274,7 @@ export const skills: { group: string; items: string[] }[] = [
 
 const internships = experience.filter((role) => /intern/i.test(role.title)).length;
 
-// Player-card stats, all taken from the résumé.
+// Player-card stats, all taken from the Resume.
 export const playerStats = [
   { label: "GPA", value: profile.education.gpa.split("/")[0] },
   { label: "Internships", value: String(internships) },

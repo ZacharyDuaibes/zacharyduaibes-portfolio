@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
 import { KickButton, Walkout } from "./hero-ball";
-import { PlayerCard } from "./player-card";
+
 import "./walkout.css";
 
 const links = [
@@ -39,7 +39,7 @@ export function Hero() {
             <div className="walkout-actions">
               <KickButton />
               <a className="walkout-resume" href={profile.links.resume} download>
-                <DownloadIcon width={16} height={16} /> Résumé
+                <DownloadIcon width={16} height={16} /> Resume
               </a>
               <ul aria-label="Contact links" className="walkout-social">
                 {links.map(({ href, label, Icon, external }) => (
@@ -51,7 +51,7 @@ export function Hero() {
             </div>
           </div>
         }
-        card={<PlayerCard />}
+
       />
     </>
   );

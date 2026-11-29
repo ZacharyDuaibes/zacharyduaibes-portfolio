@@ -1,14 +1,6 @@
 import type { Project } from "@/content/profile";
 import { ArrowUpRightIcon, GitHubIcon } from "./icons";
 import { formationName } from "./pitch";
-import { DashboardMock, FleetMapMock, TerminalMock } from "./project-visuals";
-
-const VISUALS: Record<string, () => React.JSX.Element> = {
-  "terminal-ai": TerminalMock,
-  "stock-engine": DashboardMock,
-  polaris: FleetMapMock,
-};
-
 /**
  * The one project card layout, used by the Pitch highlights and the Dressing
  * Room panel. Elements carry data-ref so pitch dots can highlight them.
@@ -24,7 +16,7 @@ export function ProjectCardBody({
   heading?: "h2" | "h3";
   titleId?: string;
 }) {
-  const Visual = VISUALS[project.id];
+
   const number = String(index + 1).padStart(2, "0");
   return (
     <div className="flex min-w-0 flex-col">
@@ -55,31 +47,9 @@ export function ProjectCardBody({
           16
         </span>
         <span>
-          <span className="font-semibold text-ink">My role:</span> {project.role}
+          <span className="font-semibold text-ink">Role:</span> {project.role}
         </span>
       </p>
-
-      <ul className="mt-4 flex flex-col gap-2 text-[15px] leading-relaxed text-ink-soft">
-        {project.points.map((point, i) => (
-          <li key={point} data-ref={`bullet:${i}`} className="ref-target relative pl-5">
-            <span className="absolute left-0 top-[0.62em] size-2 rounded-full bg-rm-blue" aria-hidden />
-            {point}
-          </li>
-        ))}
-      </ul>
-
-      <div data-visual className="card-visual mt-5" aria-hidden>
-        <Visual />
-      </div>
-
-      <dl className="mt-5 grid auto-cols-fr grid-flow-col gap-3 border-y border-line py-3">
-        {project.rating.map((r) => (
-          <div key={r.label} data-ref={`stat:${r.label}`} className="ref-target flex min-w-0 flex-col-reverse">
-            <dt className="mt-0.5 whitespace-nowrap font-mono text-xs uppercase tracking-[0.08em] text-muted">{r.label}</dt>
-            <dd className="font-display text-lg font-extrabold uppercase leading-tight tracking-wide text-ink">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
 
       <div className="flex flex-wrap items-end justify-between gap-4 pt-4">
         <ul className="flex flex-wrap items-center gap-1.5" aria-label="Tech stack">

@@ -1,66 +1,30 @@
-import { profile } from "@/content/profile";
+"use client";
+
+import Image from "next/image";
+import { setView } from "@/lib/view";
 import { SectionHeading } from "./section-heading";
 
-const intro =
-  "I study Computer Science at Carleton and specialize in AI/ML. I enjoy building the infrastructure behind software, from transport layers to storage. I care about systems that behave predictably.";
-
-const facts = [
-  { label: "School", value: profile.education.school },
-  { label: "Degree", value: profile.education.degree },
-  { label: "Concentration", value: profile.education.concentration },
-  { label: "GPA", value: profile.education.gpa },
-  { label: "Standing", value: `${profile.education.standing} · Co-op` },
-  { label: "Education dates", value: profile.education.period },
+const proof = [
+  ["Now","TA for COMP 2404 at Carleton, co-founder of ZMWebdevs."],
+  ["This year","Software Engineer Intern at Ross Video."],
+  ["Before","Linux Systems Engineer Intern at Ribbon Communications; intern at the Government of Canada."],
+  ["Also","Top 3 overall at McGill AeroHacks (Polaris), built ata, an AI terminal assistant for zsh."],
 ];
 
 export function About() {
-  const words = intro.split(" ");
-  return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="relative px-5 py-24 sm:px-8 sm:py-32 lg:py-40"
-    >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading index="01" label="About" title="Off the ball" id="about-title" />
-
-        <div className="mt-12 grid gap-16 lg:mt-20 lg:grid-cols-12 lg:gap-12">
-          <p
-            data-scrub-text
-            className="text-[clamp(1.6rem,3.6vw,3rem)] font-medium leading-[1.18] tracking-[-0.01em] lg:col-span-8"
-          >
-            {words.map((word, i) => (
-              <span key={i} className="scrub-word">
-                {word}
-                {i < words.length - 1 ? " " : ""}
-              </span>
-            ))}
-          </p>
-
-          <div className="flex flex-col gap-10 lg:col-span-4">
-            <dl data-fade className="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6">
-              {facts.map((fact) => (
-                <div key={fact.label}>
-                  <dt className="font-mono text-xs uppercase tracking-[0.16em] text-muted">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-1 font-medium leading-snug">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <aside data-fade aria-label="Outside of code" className="card group relative rounded-2xl p-6">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted">When the laptop closes</p>
-              <p className="mt-3 text-lg leading-relaxed">
-                I&apos;m a Madridista. If Real Madrid is playing, I&apos;m watching.
-              </p>
-              <p className="mt-4 w-fit font-display text-3xl font-extrabold uppercase tracking-tight text-heading underline decoration-gold decoration-4 underline-offset-[6px] transition-transform duration-300 group-hover:translate-x-1">
-                Hala Madrid.
-              </p>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  return <section id="about" aria-labelledby="about-title" className="px-5 py-24 sm:px-8 sm:py-32">
+    <div className="mx-auto max-w-7xl"><SectionHeading index="01" label="About" title="Off the ball" id="about-title"/>
+      <div className="mt-12 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
+        <div><p className="max-w-[30ch] text-[clamp(1.6rem,3.6vw,3rem)] font-medium leading-tight">I&apos;m a fourth-year Computer Science co-op student at Carleton. I work on backend, infrastructure and machine learning.</p>
+        <dl className="mt-9">{proof.map(([label,value])=><div key={label} className="grid grid-cols-[6rem_1fr] gap-3 border-t border-line py-4"><dt className="font-mono text-xs uppercase tracking-wider">{label}</dt><dd>{value}</dd></div>)}</dl></div>
+        <div><div className="about-player" onPointerMove={e=>{
+          if(e.pointerType==="touch"||!matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches)return;
+          const el=e.currentTarget,r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+          el.style.setProperty("--rx",((.5-y)*16)+"deg");el.style.setProperty("--ry",((x-.5)*16)+"deg");el.style.setProperty("--shine",x*100+"%");
+        }} onPointerLeave={e=>e.currentTarget.removeAttribute("style")}>
+          <div><Image src="/images/player-card.webp" width={1001} height={1572} sizes="(max-width:600px) 65vw, 250px" alt="Zachary Duaibes FC26 TOTS-style player card: 16, SWE, GPA 3.90, 4th year, Carleton University"/></div>
+        </div><aside className="card mt-6 rounded-2xl p-5"><h3 className="font-display text-xl font-bold">Off the clock</h3>
+        <ul className="my-3 flex flex-wrap gap-2">{["Cooking & baking","Gym","Swimming","Gaming","Playing soccer"].map(h=><li className="chip" key={h}>{h}</li>)}</ul>
+        <p>Real Madrid whenever they&apos;re on. <a href="?view=room" onClick={e=>{e.preventDefault();void setView("room")}} className="underline">More in the Room →</a></p></aside></div>
+      </div></div></section>;
 }

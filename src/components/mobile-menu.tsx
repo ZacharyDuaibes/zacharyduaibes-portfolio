@@ -47,7 +47,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
       >
         <ul className="flex flex-col">
           {links.map((link, i) => (
-            <li key={link.href}>
+            <li key={link.href} data-room-link={link.href === "#matchday" || undefined}>
               <a
                 href={link.href}
                 data-nav-link={link.href.slice(1)}

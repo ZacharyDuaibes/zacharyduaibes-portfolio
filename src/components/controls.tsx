@@ -55,8 +55,11 @@ export function Controls() {
         window.dispatchEvent(new Event(EVENTS.flip));
       } else if (e.key === "?") {
         open("shortcuts");
-      } else if (/^[1-5]$/.test(e.key)) {
-        jumpToSection(SECTION_KEYS[Number(e.key) - 1]);
+      } else if (/^[1-6]$/.test(e.key)) {
+        const keys = getView() === "room" ? [...SECTION_KEYS.slice(0,4),"matchday","contact"] : SECTION_KEYS;
+        const id=keys[Number(e.key)-1];
+        if(!id)return;
+        jumpToSection(id);
       } else {
         return;
       }

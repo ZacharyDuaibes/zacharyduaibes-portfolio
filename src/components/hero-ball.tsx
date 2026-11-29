@@ -36,7 +36,7 @@ export function KickButton() {
   </button>;
 }
 
-export function Walkout({ name, details, card }: { name: ReactNode; details: ReactNode; card: ReactNode }) {
+export function Walkout({ name, details }: { name: ReactNode; details: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
   const audio = useRef<AudioContext | null>(null);
   const audible = useRef(false);
@@ -175,7 +175,7 @@ export function Walkout({ name, details, card }: { name: ReactNode; details: Rea
               </div>
             </div>
           </div>
-          <div className="walkout-lower">{details}<div className="walkout-card">{card}</div></div>
+          <div className="walkout-lower">{details}<span aria-hidden className="scroll-cue">Scroll<i /></span></div>
           <div className="walkout-foot walkout-hud"><OttawaClock /><span>Hala Madrid</span></div>
         </div>
       </section>
