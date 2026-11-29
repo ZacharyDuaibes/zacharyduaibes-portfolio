@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 
 const host = "https://www.youtube-nocookie.com";
-const plates = ["Madridista since [YEAR]","Favourite player: [PLAYER]","Favourite match: [MATCH]","[NUMBER] [LABEL]"];
+const plates = ["Madridista since 2005","Favourite player: Cristiano Ronaldo","Favourite match: whenever we beat barcelona","15 Champions Leagues"];
 
 export function Tunnel(){
   const [started,setStarted]=useState(false);
