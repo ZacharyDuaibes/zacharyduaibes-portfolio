@@ -1057,11 +1057,11 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .anthem-player { margin-top:1.75rem; position:relative; width:min(100%,356px); height:200px; overflow:hidden; border-radius:20px; background:var(--card); }
 .anthem-player iframe,.anthem-player > button { width:100%; height:100%; }
 .anthem-player > button { position:absolute; inset:0; background:var(--card); color:var(--ink); }
-#anthem-control button { width:44px; height:44px; border:1px solid var(--line); border-radius:50%; color:var(--accent); }
 
-.anthem-pill { display:flex; align-items:center; padding:2px; border:1px solid var(--line-strong); border-radius:999px; background:var(--card); color:var(--ink); box-shadow:0 4px 18px #0004; }
-#anthem-control .anthem-pill button { min-width:44px; min-height:44px; border:0; }
-@media(min-width:1024px) {
-  #anthem-control:has(.anthem-pill) { position:fixed; right:1.25rem; bottom:1.25rem; }
-  .site-nav__bar:has(.anthem-pill) { backdrop-filter:none; background:var(--bg); }
-}
+.anthem-pill {
+  position:fixed;
+  right:1.25rem;
+  bottom:calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index:60;
+  display:flex; align-items:center; padding:2px; border:1px solid var(--line-strong); border-radius:999px; background:var(--card); color:var(--ink); box-shadow:0 4px 18px #0004; }
+.anthem-pill button { width:44px; height:44px; border:0; border-radius:50%; color:var(--accent); }

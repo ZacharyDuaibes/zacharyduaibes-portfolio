@@ -46,12 +46,11 @@ export function Anthem() {
   }, [loaded]);
   if (!loaded) return <button className="anthem" onClick={() => { setState(-1); setLoaded(true); }}>▶ Hala Madrid y nada más</button>;
   const playing = state === 1 || state === 3;
-  const dock = document.getElementById("anthem-control");
   return <div className="anthem-player">
     <div ref={host} className="size-full" />
     {state === 0 && <button onClick={() => { player.current?.seekTo(0,true); player.current?.playVideo(); }}>Replay anthem</button>}
     {state === -2 && <button onClick={() => setLoaded(false)}>Player unavailable · Close</button>}
-    {dock && createPortal(<div className="anthem-pill" role="group" aria-label="Anthem controls">
+    {createPortal(<div className="anthem-pill" role="group" aria-label="Anthem controls">
       <button disabled={state < 0 && state !== -1} aria-label={playing ? "Pause anthem" : "Play anthem"} onClick={() => {
         if (playing) player.current?.pauseVideo();
         else {
@@ -60,6 +59,6 @@ export function Anthem() {
         }
       }}>{playing ? "Ⅱ" : "▶"}</button>
       <button aria-label="Stop and close anthem" onClick={() => setLoaded(false)}>×</button>
-    </div>, dock)}
+    </div>, document.body)}
   </div>;
 }
