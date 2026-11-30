@@ -29,7 +29,12 @@ npm run build && npm run start
 
 ## Deploy
 
-Import the repo into [Vercel](https://vercel.com/new). The defaults work with no extra configuration. Set `siteUrl` in `src/content/profile.ts` to the production domain. That URL is used for canonical, Open Graph, and sitemap links.
+The site deploys to Cloudflare Workers with OpenNext. In the Worker build settings use:
+
+- Build command: `npx @opennextjs/cloudflare build`
+- Deploy command: `npx @opennextjs/cloudflare deploy`
+
+The Worker name in `wrangler.jsonc` is `zacharyduaibes-portfolio`, and the `WORKER_SELF_REFERENCE` binding uses that same name. Set `siteUrl` in `src/content/profile.ts` to the production domain. That URL is used for canonical, Open Graph, and sitemap links.
 
 ## Updating content
 
