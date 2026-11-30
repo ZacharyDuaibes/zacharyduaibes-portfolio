@@ -13,8 +13,7 @@ export const profile = {
     linkedin: "https://linkedin.com/in/zachary-duaibes",
     resume: "/Zachary_Duaibes_Resume.pdf",
   },
-  // TODO: replace with the production domain once the site is deployed.
-  siteUrl: "https://zacharyduaibes-portfolio.vercel.app",
+  siteUrl: "https://zacharyduaibes.com",
   shirtNumber: "16",
   position: "Backend / Infra / ML",
   club: "Carleton CS",

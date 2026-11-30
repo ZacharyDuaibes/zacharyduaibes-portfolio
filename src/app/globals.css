@@ -21,7 +21,8 @@
   --action: #00529f;
   --gold-ink: #8a5f00;
   --on-gold: #0d0f14;
-  --link: #00529f;
+  --focus: #00529f;
+  --link: var(--ink);
   --live: #c8102e;
   --heading: var(--ink);
   --ink-soft: var(--muted);
@@ -45,7 +46,7 @@
   --muted: #9a9ca5;
   --action: #1f6fc9;
   --gold-ink: #febe10;
-  --link: #6aa6ea;
+  --focus: #6aa6ea;
   --live: #ff5c73;
 }
 
@@ -59,11 +60,11 @@
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #5a5e68; }
 @property --action { syntax: "<color>"; inherits: true; initial-value: #00529f; }
 @property --gold-ink { syntax: "<color>"; inherits: true; initial-value: #8a5f00; }
-@property --link { syntax: "<color>"; inherits: true; initial-value: #00529f; }
+@property --focus { syntax: "<color>"; inherits: true; initial-value: #00529f; }
 @property --live { syntax: "<color>"; inherits: true; initial-value: #c8102e; }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme-transition] {
-    transition-property: --bg, --surface, --card, --line, --line-strong, --ink, --muted, --action, --gold-ink, --link, --live;
+    transition-property: --bg, --surface, --card, --line, --line-strong, --ink, --muted, --action, --gold-ink, --focus, --live;
     transition-duration: 320ms;
     transition-timing-function: ease;
   }
@@ -122,7 +123,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--link);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -967,7 +968,7 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .about-player{width:min(86vw,340px);max-width:100%}
 @media(min-width:1024px){.about-player{width:min(38vw,460px);margin:0 0 0 auto}}
 .pitch-dot__label{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12}
-.pitch-dot:focus-visible{outline:3px solid var(--link);outline-offset:4px;border-radius:6px}
+.pitch-dot:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}
 .formation-tab>span:first-child{white-space:nowrap}
 .season[data-horizontal="true"] .career-card>h3{margin-top:0}
 
@@ -1095,4 +1096,12 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .season-card[data-active="true"] .career-card { border-color:var(--gold-ink); }
 .contact-panel a:not(.bg-action), .site-nav a, .walkout-kick, .anthem { color:var(--link); }
 
+.career-stop .live-badge { --live: var(--gold-ink); }
+.contact-panel a:not(.bg-action):is(:hover,:focus-visible),
+.site-nav a:not(.sr-only):is(:hover,:focus-visible),
+.walkout-kick:is(:hover,:focus-visible), .anthem:is(:hover,:focus-visible),
+.anthem-pill button:is(:hover,:focus-visible), .editorial-link:is(:hover,:focus-visible),
+.project-link:is(:hover,:focus-visible), .season .career-stack a:is(:hover,:focus-visible) {
+  color:var(--gold-ink);
+}
 .scroll-progress__line, .nav-link::after { background-color:var(--gold-ink); }

@@ -30,12 +30,12 @@ export function Contact() {
             {emailUser}
             <wbr />@{emailDomain}
             <span
-              className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 bg-link transition-transform duration-500 ease-out group-hover:scale-x-100"
+              className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-out group-hover:scale-x-100"
               aria-hidden
             />
           </span>
           <ArrowUpRightIcon
-            className="size-[0.6em] shrink-0 text-link transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            className="size-[0.6em] shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
             strokeWidth={2.4}
           />
         </a>
@@ -46,7 +46,7 @@ export function Contact() {
               href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-link hover:text-link"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent-ink"
             >
               <LinkedInIcon /> LinkedIn
             </a>
@@ -56,7 +56,7 @@ export function Contact() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-link hover:text-link"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-accent-ink"
             >
               <GitHubIcon /> GitHub
             </a>

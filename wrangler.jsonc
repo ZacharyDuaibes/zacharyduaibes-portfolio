@@ -4,7 +4,10 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-27",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "build": { "command": "node scripts/stage-static-routes.mjs" },
   "assets": {
+    "run_worker_first": false,
+    "html_handling": "auto-trailing-slash",
     "directory": ".open-next/assets",
     "binding": "ASSETS",
   },
