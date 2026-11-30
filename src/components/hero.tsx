@@ -29,7 +29,7 @@ export function Hero() {
         }
         details={
           <div className="walkout-details">
-            <p className="walkout-tagline">Computer Science at Carleton. Open to Summer 2027 internships.</p>
+            <p className="walkout-tagline">Building backend systems and developer tools.</p>
             <div className="walkout-actions">
               <a className="walkout-resume" href={profile.links.resume} download>
                 <DownloadIcon width={16} height={16} /> Resume
