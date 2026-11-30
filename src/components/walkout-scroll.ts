@@ -166,6 +166,7 @@ export function buildWalkoutScroll(
           );
           setGround({ opacity: 1 - clamp((f - 16) / 12) });
           const fade = clamp((f / (frames - 1) - 0.74) / 0.26);
+          track.toggleAttribute("data-pass-through", fade > 0.05);
           setHero({ opacity: 1 - fade });
           setAbout?.({ opacity: fade, y: 24 * (1 - fade) });
         }
@@ -254,6 +255,7 @@ export function buildWalkoutScroll(
     tl.revert();
     disposed = true;
     restore();
+    track.removeAttribute("data-pass-through");
     hero.removeAttribute("data-shooting");
     track.style.removeProperty("height");
   };

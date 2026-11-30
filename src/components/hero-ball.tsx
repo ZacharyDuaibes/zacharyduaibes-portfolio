@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { EVENTS, jumpToSection } from "@/lib/view";
 import { WalkoutIntro } from "./walkout-intro";
 import { WalkoutBall } from "./walkout-ball";
-import { playWalkoutSound } from "./walkout-sound";
 
 import { PLAY_WALKOUT } from "./walkout-scroll";
 
@@ -17,9 +16,6 @@ export function KickButton() {
 
 export function Walkout({ name, details }: { name: ReactNode; details: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
-  const audio = useRef<AudioContext | null>(null);
-  const audible = useRef(false);
-  const [sound, setSound] = useState(false);
   const [entered, setEntered] = useState(false);
   const entrance = useRef<Animation[]>([]);
   const [hovered, setHovered] = useState(false);
@@ -44,20 +40,9 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
         { duration: 550, delay: 1100, fill: "backwards" }
       ));
     }
-    if (audible.current && audio.current) playWalkoutSound(audio.current, "crowd");
   }, []);
 
   useEffect(() => () => entrance.current.forEach(animation => animation.cancel()), []);
-  const toggleSound = async () => {
-    const next = !audible.current;
-    audible.current = next;
-    setSound(next);
-    if (!next) return;
-    try {
-      audio.current ??= new AudioContext();
-      await audio.current.resume();
-    } catch { audible.current = false; setSound(false); }
-  };
 
   useEffect(() => {
     const section = hero.current!;
@@ -71,7 +56,6 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
       root.classList.toggle(IN_PLAY, window.scrollY > 3 && (!!section.closest(".pin-spacer") || section.getBoundingClientRect().bottom <= 72));
     };
     const kick = () => {
-      if (audible.current && audio.current) playWalkoutSound(audio.current, "kick");
       if (section.dispatchEvent(new Event(PLAY_WALKOUT, { cancelable: true }))) jumpToSection("about");
     };
     const media = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
@@ -115,22 +99,17 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
       section.removeEventListener("pointerleave", center);
       cancelAnimationFrame(glide);
       media.removeEventListener("change", center);
-      void audio.current?.close();
-      audio.current = null;
     };
   }, []);
 
   return <>
-    <WalkoutIntro sound={sound} toggleSound={toggleSound} onFinish={finish} onReveal={reveal} />
+    <WalkoutIntro onFinish={finish} onReveal={reveal} />
     <div className="walkout-track">
       <section ref={hero} id="top" data-hero className="walkout"
         data-entered={entered || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
         <div className="walkout-frame">
           <div className="walkout-toprail walkout-hud">
             <span className="walkout-minute">MIN 0&apos;</span>
-            <div className="walkout-switches">
-              <button type="button" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? "on" : "off"}</button>
-            </div>
           </div>
           <div className="walkout-stage">
             <div className="walkout-number-scroll" aria-hidden><div className="walkout-number-depth"><span className="walkout-number">16</span></div></div>

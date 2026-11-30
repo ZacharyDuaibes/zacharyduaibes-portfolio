@@ -38,10 +38,10 @@
 .walkout-toprail { border-bottom: 1px solid var(--rule); padding-bottom: .55rem; }
 .walkout-minute { display: flex; align-items: center; gap: .7rem; }
 .walkout-minute::before { content: ""; width: 1.45rem; height: .25rem; background: #febe10; }
-.walkout-switches { display: flex; align-items: center; gap: .35rem; }
-.walkout-switches button { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem .65rem; border-radius: .25rem; letter-spacing: .04em; }
-.walkout-switches button:last-child { border-left: 1px solid var(--rule); padding-left: .95rem; }
-.walkout-switches button:hover, .walkout-switches button[aria-pressed="true"] { background: color-mix(in srgb, var(--type) 9%, transparent); }
+
+
+
+
 .walkout-stage {
   position: relative;
   display: flex;
@@ -128,8 +128,8 @@
 @media (max-width: 767px) {
   .walkout-frame { padding: 5.6rem 1.25rem 1.25rem; }
   .walkout-toprail { padding-bottom: .25rem; }
-  .walkout-switches { gap: 0; }
-  .walkout-switches button { padding: .55rem .4rem; }
+
+
   .walkout-stage { display: block; flex: none; margin: 1.5rem 0 .8rem; min-height: 0; padding-bottom: clamp(6.8rem, 27vw, 11rem); }
   .walkout-eyebrow { margin-bottom: .75rem; }
   .walkout-name { font-size: clamp(4rem, 21vw, 8.4rem); }
@@ -156,7 +156,7 @@
 .walkout:not([data-night]) .walkout-hud { color: rgb(0 39 76 / 70%); }
 .walkout-hud button { letter-spacing: .12em; }
 @media (min-width:768px) { .walkout-stage { align-items:flex-end; margin-bottom:.8rem; } }
-@media (max-width:767px) { .walkout-switches { gap:.45rem; } .walkout-toprail { padding-block:.45rem; } }
+@media (max-width:767px) { .walkout-toprail { padding-block:.45rem; } }
 
 
 .walkout-counter > span { display: inline-block; width: 1ch; text-align: center; }
@@ -228,3 +228,6 @@
   .walkout-orb { left: 0; width: var(--diameter); --diameter: inherit; translate: none; margin-top: calc(var(--diameter) * -.44); }
   .walkout-name-scroll { margin-left: calc(var(--diameter) + 1.5rem); }
 }
+
+.walkout-track[data-pass-through],
+.walkout-track[data-pass-through] * { pointer-events: none !important; }

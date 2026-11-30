@@ -6,11 +6,9 @@ import { reducedMotion } from "@/lib/view";
 interface Props {
   onReveal: () => void;
   onFinish: () => void;
-  sound: boolean;
-  toggleSound: () => void;
 }
 
-export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) {
+export function WalkoutIntro({ onReveal, onFinish }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const skipRef = useRef<() => void>(() => {});
@@ -115,7 +113,6 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
         <span ref={counterRef} className="walkout-counter" aria-hidden><span>0</span><span>0</span></span>
       </div>
       <div className="walkout-intro-controls">
-        <button type="button" onClick={toggleSound} aria-pressed={sound}>Sound {sound ? "on" : "off"}</button>
         <button type="button" autoFocus onClick={() => skipRef.current()}>Skip</button>
       </div>
     </dialog>
