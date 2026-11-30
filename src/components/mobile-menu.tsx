@@ -47,7 +47,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
         className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(0_39_76/0.35)]"
       >
         <ul className="flex flex-col">
-          {links.map((link, i) => (
+          {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -55,9 +55,6 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
                 onClick={() => setOpen(false)}
                 className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-extrabold uppercase tracking-tight"
               >
-                <span className="font-mono text-xs font-normal text-accent-ink">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 {link.label}
               </a>
             </li>

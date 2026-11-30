@@ -15,7 +15,7 @@ export function Contact() {
 
 
       <div className="site-container contact-panel">
-        <SectionHeading tone="band" index="06" label="Contact" title="Final whistle" id="contact-title" />
+        <SectionHeading tone="band" title="Final whistle" id="contact-title" />
 
         <p data-fade className="mt-8 max-w-xl text-lg leading-relaxed text-band-muted sm:text-xl">
           Let’s talk roles, projects, or soccer.
@@ -24,18 +24,18 @@ export function Contact() {
         <a
           data-fade
           href={`mailto:${profile.email}`}
-          className="group mt-12 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.5rem,5vw,4.5rem)] font-black uppercase leading-none tracking-[-0.01em] text-band-ink [overflow-wrap:anywhere] lg:whitespace-nowrap"
+          className="group mt-12 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.5rem,5vw,4.5rem)] font-black lowercase leading-none tracking-[-0.01em] text-link [overflow-wrap:anywhere] lg:whitespace-nowrap"
         >
           <span className="relative min-w-0">
             {emailUser}
             <wbr />@{emailDomain}
             <span
-              className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-x-100"
+              className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 bg-link transition-transform duration-500 ease-out group-hover:scale-x-100"
               aria-hidden
             />
           </span>
           <ArrowUpRightIcon
-            className="size-[0.6em] shrink-0 text-gold transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+            className="size-[0.6em] shrink-0 text-link transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
             strokeWidth={2.4}
           />
         </a>
@@ -46,7 +46,7 @@ export function Contact() {
               href={profile.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-link hover:text-link"
             >
               <LinkedInIcon /> LinkedIn
             </a>
@@ -56,7 +56,7 @@ export function Contact() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-band-line px-5 text-sm font-semibold transition-[transform,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-link hover:text-link"
             >
               <GitHubIcon /> GitHub
             </a>
@@ -65,7 +65,7 @@ export function Contact() {
             <a
               href={profile.links.resume}
               download
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-rm-navy transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-110"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-action px-5 text-sm font-semibold text-white transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-95"
             >
               <DownloadIcon /> Download Resume
             </a>
@@ -83,7 +83,6 @@ export function SiteFooter() {
         <p>
           {profile.name} · {profile.location}
         </p>
-        <p className="font-mono text-xs uppercase tracking-[0.16em]">Hala Madrid y nada más</p>
         <a href="#top" className="inline-flex min-h-11 items-center hover:text-band-ink">
           Back to top ↑
         </a>

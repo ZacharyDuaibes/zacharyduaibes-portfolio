@@ -48,8 +48,8 @@ export function Anthem() {
   const playing = state === 1 || state === 3;
   return <div className="anthem-player">
     <div ref={host} className="size-full" />
-    {state === 0 && <button onClick={() => { player.current?.seekTo(0,true); player.current?.playVideo(); }}>Replay anthem</button>}
-    {state === -2 && <button onClick={() => setLoaded(false)}>Player unavailable · Close</button>}
+    {state === 0 && <button onClick={() => { player.current?.seekTo(0,true); player.current?.playVideo(); }}>Replay</button>}
+    {state === -2 && <button onClick={() => setLoaded(false)}>Couldn&apos;t load the video. Close</button>}
     {createPortal(<div className="anthem-pill" role="group" aria-label="Anthem controls">
       <button disabled={state < 0 && state !== -1} aria-label={playing ? "Pause anthem" : "Play anthem"} onClick={() => {
         if (playing) player.current?.pauseVideo();

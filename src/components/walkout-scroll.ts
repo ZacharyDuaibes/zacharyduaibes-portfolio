@@ -47,7 +47,7 @@ export function buildWalkoutScroll(
         const launch = find(".walkout-launch");
         const extras = Array.from(
           hero.querySelectorAll<HTMLElement>(
-            ".walkout-hud,.walkout-details,.walkout-card,.walkout-eyebrow,.walkout-underline",
+            ".walkout-hud,.walkout-details,.walkout-card,.walkout-underline",
           ),
         );
         const movers = [

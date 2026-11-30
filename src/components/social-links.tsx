@@ -11,7 +11,7 @@ export function SocialLinks() {
   return <ul aria-label="Contact links" className="flex items-center">
     {links.map(({ href, label, Icon, external }) => (
       <li key={label}>
-        <a href={href} aria-label={label} title={label} className="grid size-11 place-items-center rounded-full hover:text-accent-ink"
+        <a href={href} aria-label={label} title={label} className="grid size-11 place-items-center rounded-full text-link"
           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
           <Icon width={18} height={18} />
         </a>

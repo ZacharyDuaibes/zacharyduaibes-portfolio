@@ -89,11 +89,9 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
   window.addEventListener(EVENTS.scrollLock, lock);
   window.addEventListener(EVENTS.scrollUnlock, unlock);
 
-  // Ball-roll progress indicator and match clock in the nav: one CSS variable
+  // Ball-roll progress indicator in the nav: one CSS variable
   // plus a repaint of the ball so it rolls (distance / radius) as it travels.
   const progress = $("[data-scroll-progress]");
-  const clock = $("[data-match-clock]");
-  let minute = 0;
   const rollNavBall = reduceMotion ? () => {} : ballRoller(ball, $<SVGSVGElement>("[data-ball='nav']"));
   const progressTrigger = progress
     ? ScrollTrigger.create({
@@ -105,11 +103,6 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
           if (self.scroll() > 8) root.dataset.scrolled = "";
           else delete root.dataset.scrolled;
           rollNavBall((self.progress * (progress.offsetWidth - 46)) / 11);
-          const m = Math.round(self.progress * 90);
-          if (clock && m !== minute) {
-            minute = m;
-            clock.textContent = `${m}'`;
-          }
         },
       })
     : null;
@@ -201,13 +194,11 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         const pin = $("[data-season-pin]");
         const track = $("[data-season-track]");
         const stops = $$("[data-stop]");
-        const progressDots = $$("[data-season-dot]");
         const markStops = (reached: number, active: number) => {
           stops.forEach((stop, i) => {
             stop.dataset.reached = String(i <= reached);
             stop.dataset.active = String(i === active);
           });
-          progressDots.forEach((dot, i) => dot.toggleAttribute("data-current", i === active));
           if (season) season.toggleAttribute("data-at-end", active === stops.length - 1);
         };
 
@@ -267,7 +258,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             },
             onUpdate:render,
           });
-          seasonTl.to(track, { x: () => -distance() }, 0).to("[data-season-progress]", { scaleX: 1 }, 0);
+          seasonTl.to(track, { x: () => -distance() }, 0);
           passTo(0, true);
 
           $$("[data-season-card]", track).forEach((card) => {

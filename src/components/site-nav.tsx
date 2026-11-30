@@ -51,14 +51,11 @@ export function SiteNav() {
         </nav>
       </div>
 
-      {/* Progress line: JS sets --p (0–1). The ball carries the match minute with it. */}
+      {/* Progress line: JS sets --p (0–1). The ball follows the line. */}
       <div data-scroll-progress className="scroll-progress pointer-events-none" aria-hidden>
         <div className="scroll-progress__line bg-gold" />
         <div className="scroll-progress__rider">
           <SoccerBall id="nav" className="scroll-progress__ball" />
-          <span data-match-clock className="scroll-progress__minute">
-            0&apos;
-          </span>
         </div>
       </div>
     </header>

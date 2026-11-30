@@ -22,7 +22,7 @@ export function OffPitch() {
     <div className="site-container">
       <div className="off-pitch-grid">
         <div>
-          <SectionHeading index="05" label="Off the Pitch" title="Madrid & me" id="off-pitch-title" />
+          <SectionHeading title="Off the Pitch" id="off-pitch-title" />
           <p className="mt-6 text-lg text-ink-soft">I&apos;m a Madridista. When Madrid play, I watch.</p>
           <Anthem />
         </div>

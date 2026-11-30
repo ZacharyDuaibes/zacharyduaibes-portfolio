@@ -17,8 +17,6 @@ export function Season() {
         <div className="site-container w-full">
           <SectionHeading
             tone="band"
-            index="02"
-            label="Experience"
             id="season-title"
             title={
               <>
@@ -33,7 +31,7 @@ export function Season() {
 
         <div className="season-track-frame relative mt-12 lg:mt-14">
           <ol data-season-track className="season-track">
-            {experience.map((role, i) => {
+            {experience.map((role) => {
 
 
               return (
@@ -44,18 +42,14 @@ export function Season() {
                   data-stop
                   className="season-card"
                 >
-                  <div className="career-stop" aria-hidden>
+                  <div className="career-stop">
                     <span data-stop-node className="career-stop__node" />
                     <span className="career-stop__label">
                       {role.period}
+                      {role.period.endsWith("Present") && <small className="live-badge ml-2"><span className="sr-only">Current</span></small>}
                     </span>
                   </div>
                   <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
-
-
-                    <div className="club-id"><span>{["GC","RB","ZM","RV","CU"][i]}</span>
-                      {role.period.endsWith("Present") && <small className="live-badge">Current</small>}
-                    </div>
                     <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
                       {role.org}
                     </h3>
@@ -88,7 +82,7 @@ export function Season() {
                           href={role.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ml-auto inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold underline-offset-4 hover:underline"
+                          className="ml-auto inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-link underline-offset-4 hover:underline"
                         >
                           Live site
                           <ArrowUpRightIcon width={16} height={16} />
@@ -106,19 +100,6 @@ export function Season() {
           </ol>
 
           <div className="season-edge" aria-hidden />
-        </div>
-        <div className="site-container season-meter mt-6 w-full">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-medium text-band-muted">Scroll to explore <span aria-hidden>→</span></p>
-            <div className="flex items-center gap-2" aria-hidden>
-              {experience.map((role) => (
-                <span key={role.id} data-season-dot className="season-dot" />
-              ))}
-            </div>
-          </div>
-          <div className="relative h-px bg-band-line" aria-hidden>
-            <div data-season-progress className="absolute inset-y-0 left-0 w-full origin-left scale-x-0 bg-gold" />
-          </div>
         </div>
       </div>
     </section>

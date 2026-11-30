@@ -22,19 +22,9 @@ export function Highlights() {
 
         <div className="highlights-board">
           <div className="pitch-col">
-            <SectionHeading index="03" label="Projects" title="Highlights" id="highlights-title" />
-            <div className="flex items-center justify-between gap-4 pb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-              <span>Lineup</span>
-              <span className="formation-labels inline-grid text-right" aria-hidden>
-                {projects.map((project, i) => (
-                  <span key={project.id} data-formation-label={i} className="formation-label [grid-area:1/1]">
-                    {project.short} · <span className="font-semibold text-heading">{formationName(project)}</span>
-                  </span>
-                ))}
-              </span>
-            </div>
+            <SectionHeading title="Highlights" id="highlights-title" />
 
-            <Pitch /><p className="mt-2 text-xs text-muted">Solid · component &nbsp; Dashed · planned &nbsp; 16 · my role</p>
+            <Pitch /><p className="mt-2 text-xs text-muted">Dashed outline = planned</p>
 
             <nav aria-label="Projects" className="mt-3 sm:mt-4">
               <ol className="grid grid-cols-3 gap-2">
@@ -47,7 +37,7 @@ export function Highlights() {
                       className="formation-tab flex h-full min-h-12 flex-col justify-center rounded-xl border border-line bg-card px-3 py-2 transition-[border-color,background-color] duration-200 hover:border-rm-blue"
                     >
                       <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                        {String(i + 1).padStart(2, "0")} · {formationName(project)}
+                        {formationName(project)}
                       </span>
                       <span className="text-sm font-semibold leading-tight text-heading">{project.short}</span>
                     </a>

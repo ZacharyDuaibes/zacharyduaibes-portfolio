@@ -1,6 +1,5 @@
 import type { Project } from "@/content/profile";
 import { ArrowUpRightIcon, GitHubIcon } from "./icons";
-import { formationName } from "./pitch";
 /**
  * The one project card layout, used by the Pitch highlights and the Dressing
  * Room panel. Elements carry data-ref so pitch dots can highlight them.
@@ -20,9 +19,8 @@ export function ProjectCardBody({
     <div className="flex min-w-0 flex-col">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">
-          <span>{formationName(project)}</span>
           <span>{project.date}</span>
-          {project.id === "stock-engine" && <small className="live-badge">Current</small>}
+          {project.id === "stock-engine" && <small className="live-badge"><span className="sr-only">Current</span></small>}
         </div>
       </div>
 
@@ -52,9 +50,8 @@ export function ProjectCardBody({
             </li>
           ))}
           {project.planned?.map((tech) => (
-            <li key={tech} data-ref={`chip:${tech}`} className="ref-target chip chip--planned" title="Planned">
-              <span className="sr-only">Planned: </span>
-              {tech}
+            <li key={tech} data-ref={`chip:${tech}`} className="ref-target chip chip--planned">
+              {tech}<span className="sr-only"> (planned)</span>
             </li>
           ))}
         </ul>
@@ -62,7 +59,7 @@ export function ProjectCardBody({
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full project-link px-4 text-sm font-semibold ring-gold ring-offset-2 ring-offset-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:ring-2 active:translate-y-0"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full project-link px-4 text-sm font-semibold ring-link ring-offset-2 ring-offset-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:ring-2 active:translate-y-0"
         >
           <GitHubIcon />
           GitHub

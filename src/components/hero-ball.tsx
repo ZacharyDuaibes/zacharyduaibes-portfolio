@@ -108,9 +108,6 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
       <section ref={hero} id="top" data-hero className="walkout"
         data-entered={entered || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
         <div className="walkout-frame">
-          <div className="walkout-toprail walkout-hud">
-            <span className="walkout-minute">MIN 0&apos;</span>
-          </div>
           <div className="walkout-stage">
             <div className="walkout-number-scroll" aria-hidden><div className="walkout-number-depth"><span className="walkout-number">16</span></div></div>
             <div className="walkout-name-scroll">{name}</div>
@@ -124,7 +121,7 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
               </div>
             </div>
           </div>
-          <div className="walkout-lower">{details}<span aria-hidden className="scroll-cue">Scroll<i /></span></div>
+          <div className="walkout-lower">{details}</div>
           <dl className="hero-stats walkout-hud">
             <div><dt>Carleton</dt><dd>3.90 GPA</dd></div>
             <div><dt>Since 2024</dt><dd>5 roles</dd></div>

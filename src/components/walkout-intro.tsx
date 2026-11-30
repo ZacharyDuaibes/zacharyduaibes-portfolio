@@ -109,7 +109,6 @@ export function WalkoutIntro({ onReveal, onFinish }: Props) {
       <div className="walkout-curtain white" aria-hidden />
       <div className="walkout-curtain navy" aria-hidden />
       <div className="walkout-intro-center">
-        <p className="walkout-intro-caption">Carleton CS · Walkout</p>
         <span ref={counterRef} className="walkout-counter" aria-hidden><span>0</span><span>0</span></span>
       </div>
       <div className="walkout-intro-controls">

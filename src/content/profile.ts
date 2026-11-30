@@ -25,8 +25,7 @@ export const profile = {
     gpa: "3.90/4.00",
     coop: true,
     standing: "Fourth-Year Standing",
-    // TODO: the Resume PDF in public/ still lists "Apr 2028"; replace it with an updated copy.
-    period: "Sep 2023 – Dec 2027",
+    period: "Sep 2023 – Apr 2028",
     location: "Ottawa, ON",
   },
 } as const;

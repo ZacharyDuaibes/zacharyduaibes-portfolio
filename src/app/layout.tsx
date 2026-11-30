@@ -26,7 +26,7 @@ const mono = JetBrains_Mono({
 
 const title = "Zachary Duaibes — Backend, Infrastructure & ML Engineer";
 const description =
-  "Zachary Duaibes is a backend, infrastructure and ML engineer studying Computer Science (AI/ML) at Carleton University, with internships at Ross Video, Ribbon and the Government of Canada.";
+  "Zachary Duaibes is a backend, infrastructure and ML engineer studying Computer Science (AI/ML) at Carleton University, with internships at Ross Video, Ribbon and the Government of Canada. Expected graduation is April 2028.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
@@ -63,6 +63,7 @@ const jsonLd = {
   url: profile.siteUrl,
   email: `mailto:${profile.email}`,
   jobTitle: "Software Engineer",
+  description,
   alumniOf: { "@type": "CollegeOrUniversity", name: profile.education.school },
   sameAs: [profile.links.github, profile.links.linkedin],
 };

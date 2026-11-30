@@ -98,7 +98,7 @@ export function Pitch() {
         </g>
       </svg>
 
-      <ul className="pitch-field" aria-label="Lineup: what the project is built from">
+      <ul className="pitch-field" aria-label="Tech stack">
         {Array.from({ length: SLOT_COUNT }, (_, i) => {
           const vars: Record<string, string> = {};
           boards.forEach((board, p) => {
@@ -123,7 +123,6 @@ export function Pitch() {
                   <span
                     key={p}
                     data-p={p}
-                    title={board[i].planned ? "Planned" : undefined}
                     className={`pitch-dot__label pitch-dot__label--${board[i].line} ${board[i].planned ? "is-planned" : ""}`}
                   >
                     {board[i].label}

@@ -11,7 +11,6 @@ export function Hero() {
       <Walkout
         name={
           <div className="walkout-name-depth">
-            <p className="walkout-eyebrow">Backend · Infra · ML</p>
             <h1 id="hero-title" className="walkout-name">
               <span className="sr-only">{profile.name}</span>
               {[profile.firstName, profile.lastName].map((word, line) => (
