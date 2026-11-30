@@ -22,6 +22,7 @@ export function ProjectCardBody({
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-muted">
           <span>{formationName(project)}</span>
           <span>{project.date}</span>
+          {project.id === "stock-engine" && <small className="live-badge">Current</small>}
         </div>
       </div>
 

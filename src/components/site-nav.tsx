@@ -46,6 +46,7 @@ export function SiteNav() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <span id="anthem-control" className="empty:hidden" />
             <ThemeToggle />
             <MobileMenu links={navLinks} />
           </div>

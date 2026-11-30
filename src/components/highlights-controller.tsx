@@ -19,7 +19,7 @@ export function HighlightsController() {
     const dots = [...section.querySelectorAll<HTMLElement>("[data-dot]")];
     const wide = window.matchMedia("(min-width: 1024px)");
     let active = 0;
-    let lockUntil = 0;
+    let frame = 0;
 
     const clearHot = () => section.querySelectorAll(`[${HOT}]`).forEach((el) => el.removeAttribute(HOT));
     const refOf = (dot: HTMLElement) => dot.dataset.refs?.split("|")[active] ?? "";
@@ -39,19 +39,24 @@ export function HighlightsController() {
     const goTo = (i: number) => {
       setActive(i);
       if (!wide.matches) return;
-      lockUntil = performance.now() + 1400;
-      scrollToTarget(cards[i]);
+      centreCard(i);
     };
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (performance.now() < lockUntil) return;
-        const hit = entries.find((e) => e.isIntersecting);
-        if (hit) setActive(cards.indexOf(hit.target as HTMLElement));
-      },
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    cards.forEach((card) => io.observe(card));
+    function centreCard(i: number) {
+      const rect = cards[i].getBoundingClientRect();
+      scrollToTarget(scrollY + rect.top + (rect.height - innerHeight) / 2);
+    }
+    function measure() {
+      frame = 0;
+      const bounds = cards.map(card => card.getBoundingClientRect());
+      if (!wide.matches && bounds[0].top > innerHeight / 2) return;
+      const distances = bounds.map(rect => Math.abs(rect.top + rect.height / 2 - innerHeight / 2));
+      setActive(distances.indexOf(Math.min(...distances)));
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(measure); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    measure();
 
     const onTab = (e: MouseEvent) => {
       const tab = (e.target as HTMLElement).closest<HTMLElement>("[data-formation-tab]");
@@ -87,8 +92,8 @@ export function HighlightsController() {
     const onGoto = (e: Event) => {
       const i = Number((e as CustomEvent<number>).detail);
       setActive(i);
-      lockUntil = performance.now() + 1400;
-      scrollToTarget(wide.matches ? cards[i] : section);
+      if (wide.matches) centreCard(i);
+      else scrollToTarget(section);
     };
 
     section.addEventListener("click", onTab);
@@ -99,7 +104,9 @@ export function HighlightsController() {
     section.addEventListener("focusout", onOut);
     window.addEventListener(EVENTS.highlightsGoto, onGoto);
     return () => {
-      io.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
       section.removeEventListener("click", onTab);
       pitch.removeEventListener("click", onDotClick);
       section.removeEventListener("pointerover", onOver);

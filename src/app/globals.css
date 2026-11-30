@@ -942,7 +942,7 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .scroll-progress__minute,.scroll-progress[data-end] .scroll-progress__minute{left:100%;right:auto;transform:translateX(3px);transition:transform .18s ease}
 .scroll-progress[data-end] .scroll-progress__minute{transform:translateX(calc(-100% - var(--ball) - 3px))}
 .about-player{width:min(86vw,340px);max-width:100%}
-@media(min-width:1024px){.about-player{width:min(38vw,460px);margin:-5rem 0 0 auto}}
+@media(min-width:1024px){.about-player{width:min(38vw,460px);margin:0 0 0 auto}}
 .pitch-dot__label{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12}
 .pitch-dot:focus-visible{outline:3px solid #FEBE10;outline-offset:4px;border-radius:6px}
 .formation-tab>span:first-child{white-space:nowrap}
@@ -990,7 +990,7 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .about-player::before { content:""; position:absolute; inset:-5%; z-index:-1; background:radial-gradient(ellipse, rgb(0 82 159 / .23), transparent 68%); pointer-events:none; }
 .club-id { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
 .club-id > span { display:grid; place-items:center; width:2.7rem; height:2.7rem; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); color:var(--ink); font:750 1.35rem/1 var(--font-display); }
-.club-id small::before { content:""; display:inline-block; width:7px; height:7px; margin-right:.5rem; border-radius:50%; background:var(--live); }
+.live-badge::before { content:""; display:inline-block; width:7px; height:7px; margin-right:.5rem; border-radius:50%; background:var(--live); }
 .season-card[data-active="true"] .career-card { border-color:var(--line-strong); box-shadow:none; }
 .season-track-frame { container-type: inline-size; --rail-inset: max(var(--gutter), calc((100cqw - var(--site-width)) / 2 + var(--gutter))); }
 .season .career-stack a { color:var(--link); }
@@ -1031,3 +1031,32 @@ html[data-scrolled] .scroll-cue { opacity:0; }
   .pitch-dot__label { overflow-wrap: anywhere; }
 }
 .anthem-embed { display:block; margin-top:1.75rem; width:min(100%, 28rem); height:80px; border:0; border-radius:12px; }
+
+.live-badge { display:inline-flex; align-items:center; color:var(--muted); font:500 .75rem var(--font-mono); text-transform:uppercase; }
+@media(prefers-reduced-motion:no-preference) {
+  .live-badge::before { animation:live-ping 1.8s ease-out infinite; }
+  @keyframes live-ping { 0% {box-shadow:0 0 0 0 var(--live)} 75%,100% {box-shadow:0 0 0 6px transparent} }
+}
+.pitch-col > [data-fade] { margin-bottom:1rem; }
+@media(min-width:1024px) {
+  .pitch-col h2 { font-size:clamp(2.75rem,5.5svh,4.75rem); }
+  .pitch-col .pitch { max-height: max(10rem,calc(100svh - 23rem)); }
+  .project-stack { padding-block:12svh 24svh; }
+  .project-slot { display:grid; align-items:center; min-height:58svh; }
+}
+.highlights[data-active] .project-slot article { opacity:.58; transition:opacity .2s,box-shadow .2s; }
+.highlights[data-active="0"] [data-project-card="0"] article,
+.highlights[data-active="1"] [data-project-card="1"] article,
+.highlights[data-active="2"] [data-project-card="2"] article { opacity:1; border-color:var(--accent); box-shadow:0 6px 24px color-mix(in srgb,var(--accent) 12%,transparent); }
+.highlights[data-active] .project-slot:is(:hover,:focus-within) article { opacity:1; }
+.squad-badge:not([data-captain]) { position:relative; isolation:isolate; background:color-mix(in srgb,var(--ink) 46%,var(--surface)); }
+.squad-badge:not([data-captain])::before { content:""; position:absolute; inset:1.2px; clip-path:inherit; background:color-mix(in srgb,var(--ink) 24%,var(--surface)); z-index:-1; }
+@media(max-width:375px) {
+  .pitch-dot__label { overflow-wrap:normal; word-break:normal; padding-inline:1px; }
+  .pitch-dot { width:23cqw; }
+  .pitch { height:25rem; }
+}
+.anthem-player { margin-top:1.75rem; position:relative; width:min(100%,356px); height:200px; overflow:hidden; border-radius:20px; background:var(--card); }
+.anthem-player iframe,.anthem-player > button { width:100%; height:100%; }
+.anthem-player > button { position:absolute; inset:0; background:var(--card); color:var(--ink); }
+#anthem-control button { width:44px; height:44px; border:1px solid var(--line); border-radius:50%; color:var(--accent); }

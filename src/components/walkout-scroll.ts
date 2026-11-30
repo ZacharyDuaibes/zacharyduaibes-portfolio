@@ -166,7 +166,7 @@ export function buildWalkoutScroll(
           );
           setGround({ opacity: 1 - clamp((f - 16) / 12) });
           const fade = clamp((f / (frames - 1) - 0.74) / 0.26);
-          setHero({ autoAlpha: 1 - fade });
+          setHero({ opacity: 1 - fade });
           setAbout?.({ opacity: fade, y: 24 * (1 - fade) });
         }
         tl.to(proxy, {

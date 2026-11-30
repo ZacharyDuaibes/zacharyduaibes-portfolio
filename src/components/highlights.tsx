@@ -18,10 +18,11 @@ export function Highlights() {
       className="highlights relative py-24 sm:py-32"
     >
       <div className="site-container">
-        <SectionHeading index="03" label="Projects" title="Highlights" id="highlights-title" />
 
-        <div className="highlights-board mt-10 lg:mt-12">
+
+        <div className="highlights-board">
           <div className="pitch-col">
+            <SectionHeading index="03" label="Projects" title="Highlights" id="highlights-title" />
             <div className="flex items-center justify-between gap-4 pb-3 font-mono text-xs uppercase tracking-[0.14em] text-muted">
               <span>Lineup</span>
               <span className="formation-labels inline-grid text-right" aria-hidden>

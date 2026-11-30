@@ -54,7 +54,7 @@ export function Season() {
 
 
                     <div className="club-id"><span>{["GC","RB","ZM","RV","CU"][i]}</span>
-                      {role.period.endsWith("Present") && <small>Current</small>}
+                      {role.period.endsWith("Present") && <small className="live-badge">Current</small>}
                     </div>
                     <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
                       {role.org}

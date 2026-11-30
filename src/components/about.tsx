@@ -6,9 +6,10 @@ import { SectionHeading } from "./section-heading";
 
 export function About() {
   return <section id="about" aria-labelledby="about-title" className="py-24 sm:py-32">
-    <div className="site-container"><SectionHeading index="01" label="About" title="Off the ball" id="about-title"/>
-      <div className="mt-12 grid gap-12 items-center lg:grid-cols-[1.15fr_1fr]">
-        <div><p className="max-w-[45ch] text-lg leading-relaxed">I like building tools that take a repetitive job off someone&apos;s hands. My favourite part is figuring out what went wrong, then making the next run easier to understand.</p>
+    <div className="site-container">
+      <div className="grid gap-12 items-center lg:grid-cols-[1.15fr_1fr]">
+        <div><SectionHeading index="01" label="About" title="Off the ball" id="about-title"/>
+        <p className="mt-6 max-w-[45ch] text-lg leading-relaxed">I like building tools that take a repetitive job off someone&apos;s hands. My favourite part is figuring out what went wrong, then making the next run easier to understand.</p>
         <dl className="bio-meta">{[["School",profile.education.school],["Degree",profile.education.degree+" · "+profile.education.concentration],["Dates",profile.education.period]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
         </div>
         <div><div className="about-player" onPointerMove={e=>{
