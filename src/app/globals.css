@@ -221,7 +221,7 @@ html[data-scrolled] .site-nav__bar {
   display: grid;
   gap: 1.25rem;
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--site-width);
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -241,9 +241,9 @@ html[data-scrolled] .site-nav__bar {
   display: none;
 }
 .season[data-horizontal="true"] .season-pin {
-  min-height: min(100svh, 40rem);
-  justify-content: flex-start;
-  padding-block: clamp(5.5rem, 10vh, 7rem) clamp(2.5rem, 4vh, 3rem);
+  height: 100svh;
+  justify-content: center;
+  padding-block: 5.4rem 2rem;
 }
 .season[data-horizontal="true"] h2 {
   font-size: clamp(2.75rem, 5vw, 4.5rem);
@@ -256,7 +256,7 @@ html[data-scrolled] .site-nav__bar {
   width: max-content;
   max-width: none;
   margin-inline: 0;
-  padding-left: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+  padding-left: var(--rail-inset);
   padding-right: 10vw;
   align-items: stretch;
   gap: 1.25rem;
@@ -299,13 +299,10 @@ html[data-scrolled] .site-nav__bar {
 .season-track {
   position: relative;
   grid-template-columns: minmax(0, 1fr);
-  max-width: 56rem;
-  margin-inline: 0;
 }
 @media (min-width: 1024px) {
   .season-track {
     grid-template-columns: minmax(0, 1fr);
-    margin-inline: max(0rem, calc((100vw - 80rem) / 2));
   }
 }
 .season-card {
@@ -418,7 +415,7 @@ html[data-scrolled] .site-nav__bar {
   display: block;
   position: absolute;
   top: -7px;
-  left: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+  left: var(--rail-inset);
   width: 28px;
   height: 28px;
   margin-left: -7px;
@@ -496,12 +493,24 @@ html[data-scrolled] .site-nav__bar {
   }
 }
 @media (min-width: 1024px) {
+  .project-stack { padding-bottom: clamp(5rem, 16svh, 12rem); }
+  .highlights::before {
+    content: "";
+    position: sticky;
+    display: block;
+    top: 82px;
+    height: 1.5rem;
+    margin-block: -1.5rem 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(var(--bg), transparent);
+  }
   .pitch-col {
     position: sticky;
-    top: 5.5rem;
+    top: 6.75rem;
   }
   .pitch-col .pitch {
-    max-height: max(14rem, calc(100svh - 12rem));
+    max-height: max(14rem, calc(100svh - 16rem));
   }
 }
 @media (max-width: 639px) {
@@ -921,11 +930,9 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 }
 .anthem { margin-top:1.75rem; display:inline-flex; gap:.8rem; align-items:center; min-height:44px; padding:.5rem 1rem; border:1px solid #febe1088; border-radius:2rem; background:#072444; color:white; }
 .anthem i { width:26px;height:26px;border-radius:50%; background:radial-gradient(circle,#fff 3%,#febe10 5% 20%,transparent 23%),repeating-radial-gradient(circle,#171923 0 2px,#42434c 3px),#111; border-right:2px solid #667; }
-.anthem-floating { position:fixed; z-index:65; right:1rem; bottom:1rem; margin:0; }.anthem-floating button { min-height:44px; min-width:44px; }
 
 @media(prefers-reduced-motion:no-preference){
  .scroll-cue i {animation:cue-bob 1.6s ease-in-out infinite alternate;} @keyframes cue-bob {to {translate:0 4px}}
- .anthem i[data-playing="true"] { animation:record-spin 3s linear infinite; } @keyframes record-spin {to{transform:rotate(360deg)}}
 }
 @media(prefers-reduced-motion:reduce){.scroll-cue,.about-player>div{transition:none}}
 
@@ -939,14 +946,15 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .pitch-dot__label{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12}
 .pitch-dot:focus-visible{outline:3px solid #FEBE10;outline-offset:4px;border-radius:6px}
 .formation-tab>span:first-child{white-space:nowrap}
-.season[data-horizontal="true"] .season-pin{min-height:auto;padding-block:5.4rem 2rem}
 .season[data-horizontal="true"] .career-card>h3{margin-top:0}
-.anthem-embed{position:static;display:block;margin-top:1rem;width:min(100%,400px);height:auto;min-height:200px;aspect-ratio:16/9;border:1px solid #ffffff55}
 
 @media(prefers-reduced-motion:reduce){.scroll-progress__minute{transition:none}}
 
 /* One Match — shared surfaces */
-.max-w-7xl { max-width: 72rem; }
+:root { --site-width: 72rem; --gutter: 1.25rem; }
+@media (min-width: 640px) { :root { --gutter: 2rem; } }
+@media (min-width: 1600px) { :root { --site-width: 80rem; } }
+.site-container { width: 100%; max-width: var(--site-width); margin-inline: auto; padding-inline: var(--gutter); }
 .card, .contact-panel {
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -984,7 +992,7 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .club-id > span { display:grid; place-items:center; width:2.7rem; height:2.7rem; border:1px solid var(--line); border-radius:.75rem; background:var(--surface); color:var(--ink); font:750 1.35rem/1 var(--font-display); }
 .club-id small::before { content:""; display:inline-block; width:7px; height:7px; margin-right:.5rem; border-radius:50%; background:var(--live); }
 .season-card[data-active="true"] .career-card { border-color:var(--line-strong); box-shadow:none; }
-.season[data-horizontal="true"] .season-track { padding-left:max(2rem,calc((100vw - 72rem)/2 + 2rem)); }
+.season-track-frame { container-type: inline-size; --rail-inset: max(var(--gutter), calc((100cqw - var(--site-width)) / 2 + var(--gutter))); }
 .season .career-stack a { color:var(--link); }
 .pitch { border:1px solid var(--line); border-radius:20px; background:var(--surface); box-shadow:none; }
 .pitch-dot { color:var(--ink); }
@@ -997,7 +1005,7 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 [data-ref="role"] > span:first-child, #contact .bg-gold { color:var(--on-accent); }
 .squad-grid { border-radius:20px; overflow:hidden; background:var(--line); gap:1px; border:1px solid var(--line); }
 .squad-grid .card { border:0; border-radius:0; }
-.squad-badge { background:var(--surface); color:var(--muted); }
+.squad-badge { background:color-mix(in srgb, var(--surface) 80%, var(--ink)); color:var(--ink); }
 .squad-badge[data-captain] { background:var(--accent); color:var(--on-accent); }
 .off-pitch-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(2rem,6vw,6rem); }
 .off-pitch-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
@@ -1007,8 +1015,7 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .hobby-grid h3 { font:750 1.8rem/1 var(--font-display); }
 .hobby-grid p { margin-top:1rem; color:var(--muted); line-height:1.6; }
 .anthem { background:var(--card); border:1px solid var(--line-strong); color:var(--ink); }
-.anthem-embed { border-color:var(--line); }
-.contact-panel { padding:clamp(1.25rem,5vw,4.5rem); }
+.contact-panel { padding-block:clamp(1.25rem,5vw,4.5rem); border-inline:0; box-shadow:inset 1px 0 var(--line),inset -1px 0 var(--line); }
 .contact-panel a:not(.bg-gold) { border-color:var(--line-strong); }
 @media(max-width:767px) {
   .off-pitch-grid, .hobby-grid { grid-template-columns:1fr; }
@@ -1016,9 +1023,11 @@ html[data-scrolled] .scroll-cue { opacity:0; }
   .scroll-cue { align-self:flex-end; }
   .formation-tab { padding-inline:.45rem; }
 }
-#anthem-dock:empty { display:none; }
-.site-nav__bar:has(.anthem-floating) { backdrop-filter:none; background:var(--bg); }
-@media(max-width:767px) {
-  #anthem-dock .anthem-floating { position:static; padding:0 .35rem; gap:0; margin:0; min-height:36px; }
-  #anthem-dock button { min-width:32px; min-height:36px; font-size:.76rem; }
+@media (max-width: 375px) {
+  .formation-tab { padding-inline: .25rem; white-space: nowrap; }
+  .formation-tab span { font-size: .75rem; letter-spacing: normal; }
+  .pitch { height: 23rem; }
+  .pitch-dot { width: 22cqw; min-height: 44px; }
+  .pitch-dot__label { overflow-wrap: anywhere; }
 }
+.anthem-embed { display:block; margin-top:1.75rem; width:min(100%, 28rem); height:80px; border:0; border-radius:12px; }

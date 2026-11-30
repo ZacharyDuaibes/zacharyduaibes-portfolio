@@ -17,7 +17,7 @@ export function Highlights() {
       aria-labelledby="highlights-title"
       className="highlights relative py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="site-container">
         <SectionHeading index="03" label="Projects" title="Highlights" id="highlights-title" />
 
         <div className="highlights-board mt-10 lg:mt-12">

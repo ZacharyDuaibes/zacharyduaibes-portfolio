@@ -12,9 +12,9 @@ export function Squad() {
     <section
       id="squad"
       aria-labelledby="squad-title"
-      className="relative border-t border-line px-5 py-24 sm:px-8 sm:py-32"
+      className="relative border-t border-line py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="site-container">
         <SectionHeading index="04" label="Skills" title="The squad" id="squad-title" />
         <p data-fade className="mt-6 max-w-2xl text-ink-soft">
           A team sheet of languages, frameworks, and tools.
@@ -29,7 +29,9 @@ export function Squad() {
               <h3 className="mt-1 text-lg font-semibold">{group.group}</h3>
               <ol className="mt-4">
                 {group.items.map((item, ii) => {
-                  const number = String(offsets[gi] + ii + 1).padStart(2, "0");
+                  const position = offsets[gi] + ii + 1;
+                  const shirtNumber = item === "Python" ? 16 : position === 16 ? 1 : position;
+                  const number = String(shirtNumber).padStart(2, "0");
                   return (
                     <li
                       key={item}

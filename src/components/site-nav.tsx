@@ -21,15 +21,15 @@ export function SiteNav() {
         Skip to content
       </a>
       <div className="site-nav__bar bg-bg">
-        <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
-          <h1 aria-label="Zachary Duaibes"><a href="#top" className="group flex shrink-0 items-center">
+        <nav aria-label="Primary" className="site-container flex h-16 items-center justify-between gap-3 sm:gap-6">
+          <a href="#top" className="group flex shrink-0 items-center">
             <span className="sr-only">Zachary Duaibes, back to top</span>
             <svg aria-hidden viewBox="0 0 40 45" width="38" height="43" fill="none">
               <path d="M3 5 20 2l17 3v15c0 9-8 16-17 22C11 36 3 29 3 20Z" stroke="currentColor" strokeWidth="1.4"/>
               <path d="m11 8 9-1.5L29 8" stroke="var(--accent)" />
               <text x="20" y="29" textAnchor="middle" fill="currentColor" fontFamily="var(--font-display)" fontSize="23" fontWeight="800">ZD</text>
             </svg>
-          </a></h1>
+          </a>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
@@ -46,7 +46,6 @@ export function SiteNav() {
           </ul>
 
           <div className="flex items-center gap-2">
-            <span id="anthem-dock" />
             <ThemeToggle />
             <MobileMenu links={navLinks} />
           </div>

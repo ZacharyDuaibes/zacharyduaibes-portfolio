@@ -173,7 +173,7 @@ export const projects: Project[] = [
       { label: "CLI", line: "attack", ref: "tagline" },
     ],
     name: "AI Terminal Assistant",
-    tagline: "ata suggests shell commands inside zsh.",
+    tagline: "AI Terminal Assistant (ata) suggests shell commands inside zsh.",
     date: "Sep 2026",
     stack: ["Python", "zsh", "SQLite", "Groq API"],
     points: [

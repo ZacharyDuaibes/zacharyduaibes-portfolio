@@ -10,11 +10,11 @@ export function Contact() {
       id="contact"
       data-band
       aria-labelledby="contact-title"
-      className="relative isolate overflow-hidden bg-band px-5 py-24 text-band-ink sm:px-8 sm:py-32 lg:py-40"
+      className="relative isolate overflow-hidden bg-band py-24 text-band-ink sm:py-32 lg:py-40"
     >
 
 
-      <div className="contact-panel mx-auto max-w-7xl">
+      <div className="site-container contact-panel">
         <SectionHeading tone="band" index="06" label="Contact" title="Final whistle" id="contact-title" />
 
         <p data-fade className="mt-8 max-w-xl text-lg leading-relaxed text-band-muted sm:text-xl">
@@ -24,7 +24,7 @@ export function Contact() {
         <a
           data-fade
           href={`mailto:${profile.email}`}
-          className="group mt-12 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.5rem,6.2vw,5.5rem)] font-black uppercase leading-none tracking-[-0.01em] text-band-ink [overflow-wrap:anywhere]"
+          className="group mt-12 inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.5rem,5vw,4.5rem)] font-black uppercase leading-none tracking-[-0.01em] text-band-ink [overflow-wrap:anywhere] lg:whitespace-nowrap"
         >
           <span className="relative min-w-0">
             {emailUser}
@@ -78,8 +78,8 @@ export function Contact() {
 
 export function SiteFooter() {
   return (
-    <footer data-band className="bg-band px-5 pb-10 text-band-muted sm:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 border-t border-band-line pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <footer data-band className="bg-band pb-10 text-band-muted">
+      <div className="site-container flex flex-col gap-4 border-t border-band-line pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>
           {profile.name} · {profile.location}
         </p>

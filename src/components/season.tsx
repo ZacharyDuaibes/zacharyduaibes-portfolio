@@ -14,7 +14,7 @@ export function Season() {
       className="season relative overflow-hidden bg-band text-band-ink"
     >
       <div data-season-pin className="season-pin flex flex-col justify-center py-24 sm:py-32">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="site-container w-full">
           <SectionHeading
             tone="band"
             index="02"
@@ -107,7 +107,7 @@ export function Season() {
 
           <div className="season-edge" aria-hidden />
         </div>
-        <div className="season-meter mx-auto mt-6 w-full max-w-7xl px-8">
+        <div className="site-container season-meter mt-6 w-full">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-medium text-band-muted">Scroll to explore <span aria-hidden>→</span></p>
             <div className="flex items-center gap-2" aria-hidden>

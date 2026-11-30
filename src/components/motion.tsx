@@ -227,7 +227,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
             const p = flight.progress;
             const padding = stops[0].offsetLeft;
             const screenX = (1-p)*startX + p*(offset+stopX(active));
-            const x = Math.max(16,Math.min(innerWidth-16,padding+screenX))-padding-offset;
+            const x = Math.max(24,Math.min(innerWidth-24,padding+screenX))-padding-offset;
             const y = (1-p)*startY - 4*height*p*(1-p);
             gsap.set(pathBall,{x,y});
             rollPathBall(x/14);
