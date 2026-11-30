@@ -24,7 +24,7 @@ export function Season() {
               <>
                 The season{" "}
                 <span className="block text-[0.42em] leading-none tracking-[0.02em] text-gold">
-                  2024 — Present · {experience.length} matchdays
+                  2024 — Present
                 </span>
               </>
             }
@@ -33,7 +33,7 @@ export function Season() {
 
         <div className="season-track-frame relative mt-12 lg:mt-14">
           <ol data-season-track className="season-track">
-            {experience.map((role) => {
+            {experience.map((role, i) => {
 
 
               return (
@@ -53,6 +53,9 @@ export function Season() {
                   <article className="career-card card card--band group relative flex flex-col rounded-2xl p-6 transition-[border-color,box-shadow] duration-300 hover:border-gold/70 sm:p-7">
 
 
+                    <div className="club-id"><span>{["GC","RB","ZM","RV","CU"][i]}</span>
+                      {role.period.endsWith("Present") && <small>Current</small>}
+                    </div>
                     <h3 className="mt-5 font-display text-[2.1rem] font-extrabold uppercase leading-[0.95] tracking-tight sm:text-4xl">
                       {role.org}
                     </h3>

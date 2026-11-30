@@ -20,11 +20,10 @@ export function Squad() {
           A team sheet of languages, frameworks, and tools.
         </p>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <div className="squad-grid mt-12 grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {skills.map((group, gi) => (
             <div key={group.group} data-fade className="card rounded-2xl p-5 sm:p-6">
               <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent-ink">
-                <span className={`legend-swatch legend-swatch--${SQUAD_LINES[gi]}`} aria-hidden />
                 {SQUAD_LINES[gi]}
               </p>
               <h3 className="mt-1 text-lg font-semibold">{group.group}</h3>
@@ -36,7 +35,7 @@ export function Squad() {
                       key={item}
                       className="squad-row group relative flex items-center gap-3 border-b border-line py-2 last:border-b-0"
                     >
-                      <span className={`squad-badge squad-badge--${SQUAD_LINES[gi]}`} aria-hidden>
+                      <span className="squad-badge" data-captain={number === "16" || undefined} aria-hidden>
                         {number}
                       </span>
                       <span className="min-w-0 flex-1 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight transition-transform duration-300 ease-out group-hover:translate-x-1">

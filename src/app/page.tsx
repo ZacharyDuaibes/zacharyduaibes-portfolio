@@ -4,7 +4,7 @@ import { Controls } from "@/components/controls";
 import { Hero } from "@/components/hero";
 import { Highlights } from "@/components/highlights";
 import { Motion } from "@/components/motion";
-import { Room } from "@/components/room";
+import { OffPitch } from "@/components/off-pitch";
 import { Season } from "@/components/season";
 import { SiteNav } from "@/components/site-nav";
 import { Squad } from "@/components/squad";
@@ -14,16 +14,12 @@ export default function Home() {
     <>
       <SiteNav />
       <main id="main" tabIndex={-1} className="outline-none">
-        <div data-view-pitch>
-          <Hero />
-          <About />
-          <Season />
-          <Highlights />
-          <Squad />
-        </div>
-        <div data-view-room>
-          <Room />
-        </div>
+        <Hero />
+        <About />
+        <Season />
+        <Highlights />
+        <Squad />
+        <OffPitch />
         <Contact />
       </main>
       <SiteFooter />

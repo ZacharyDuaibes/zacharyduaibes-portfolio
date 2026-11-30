@@ -53,15 +53,12 @@ function positions(project: Project) {
 const boards = projects.map(positions);
 const SLOT_COUNT = boards[0].length;
 
-const LINE = "rgb(255 255 255 / 0.7)";
+const LINE = "var(--line-strong)";
 
 /** Regulation markings on a 105 × 68 m pitch, landscape. */
 function Markings() {
   return (
     <>
-      {Array.from({ length: 10 }, (_, i) => (
-        <rect key={i} x={i * 10.5} y="0" width="10.5" height="68" fill={i % 2 ? "rgb(255 255 255 / 0.035)" : "transparent"} />
-      ))}
       <g fill="none" stroke={LINE} strokeWidth="0.3">
         <rect x="0" y="0" width="105" height="68" />
         <line x1="52.5" y1="0" x2="52.5" y2="68" />

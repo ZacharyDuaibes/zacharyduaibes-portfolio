@@ -43,11 +43,11 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
       <div
         id={id}
         hidden={!open}
-        className="absolute inset-x-0 top-14 border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(0_39_76/0.35)]"
+        className="absolute inset-x-0 top-16 border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(0_39_76/0.35)]"
       >
         <ul className="flex flex-col">
           {links.map((link, i) => (
-            <li key={link.href} data-room-link={link.href === "#matchday" || undefined}>
+            <li key={link.href}>
               <a
                 href={link.href}
                 data-nav-link={link.href.slice(1)}
@@ -57,7 +57,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
                 <span className="font-mono text-xs font-normal text-accent-ink">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {link.href==="#squad" ? <><span data-view-pitch>Skills</span><span data-view-room>Personal</span></> : link.label}
+                {link.label}
               </a>
             </li>
           ))}

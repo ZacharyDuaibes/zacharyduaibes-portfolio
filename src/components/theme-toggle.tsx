@@ -1,26 +1,22 @@
 "use client";
 
-import { MoonIcon, SunIcon } from "./icons";
+import { useSyncExternalStore } from "react";
+
+function subscribe(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
 
 export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const next = !root.classList.contains("dark");
-    root.classList.toggle("dark", next);
-    try {
-      localStorage.setItem("theme", next ? "dark" : "light");
-    } catch {}
+  const dark = useSyncExternalStore(subscribe, () => document.documentElement.classList.contains("dark"), () => true);
+  function choose(value: "dark" | "light") {
+    document.documentElement.classList.toggle("dark", value === "dark");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", value === "dark" ? "#0A0B0F" : "#FAF9F6");
+    try { localStorage.setItem("theme", value); } catch {}
   }
-
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label="Toggle dark mode"
-      className="grid size-11 place-items-center rounded-full border border-line text-ink transition-[transform,background-color,border-color] duration-200 hover:border-gold hover:bg-surface active:scale-95"
-    >
-      <SunIcon className="hidden dark:block" />
-      <MoonIcon className="block dark:hidden" />
-    </button>
-  );
+  return <div role="group" aria-label="Colour theme" className="theme-pill">
+    <button type="button" aria-pressed={dark} onClick={() => choose("dark")}>Dark</button>
+    <button type="button" aria-pressed={!dark} onClick={() => choose("light")}>Light</button>
+  </div>;
 }

@@ -32,7 +32,7 @@ export const profile = {
 } as const;
 
 export type Role = {
-  /** Stable slug for deep links, e.g. /?view=room&item=ross-video. */
+  /** Stable slug for deep links, e.g. #role-ross-video. */
   id: string;
   /** Short label for pegs and the command palette. */
   short: string;
@@ -206,7 +206,7 @@ export const projects: Project[] = [
     ],
     name: "Stock Decision Engine",
     tagline: "The Stock Decision Engine analyses portfolios from the command line.",
-    date: "In progress",
+    date: "Nov 2026",
     stack: ["Python"],
     planned: ["FastAPI", "PostgreSQL", "Redis", "Docker", "Go/gRPC"],
     points: [
@@ -223,7 +223,7 @@ export const projects: Project[] = [
   {
     id: "polaris",
     short: "Polaris",
-    role: "Built the fleet dashboard",
+    role: "Built the React dashboard for monitoring drone fleets.",
     pitchRole: "Fleet dashboard",
     lineup: [
       { label: "TypeScript", line: "keeper", ref: "chip:TypeScript" },
@@ -274,29 +274,11 @@ export const skills: { group: string; items: string[] }[] = [
   },
 ];
 
-const internships = experience.filter((role) => /intern/i.test(role.title)).length;
-
-// Player-card stats, all taken from the Resume.
-export const playerStats = [
-  { label: "GPA", value: profile.education.gpa.split("/")[0] },
-  { label: "Internships", value: String(internships) },
-  { label: "AeroHacks", value: "Top 3" },
-];
-
-const current = experience.filter((role) => role.period.includes("Present"));
-
-// Current roles for the Dressing Room fact grid.
-export const currentRoles = [
-  ...[...current].reverse().map((role, i) => ({
-    label: i === 0 ? "Now playing" : "Also on",
-    value: `${role.title} · ${role.short}`,
-  })),
-];
-
 export const sections = [
   { key: "about", label: "About" },
   { key: "season", label: "Experience" },
   { key: "highlights", label: "Projects" },
   { key: "squad", label: "Skills" },
+  { key: "off-pitch", label: "Off the Pitch" },
   { key: "contact", label: "Contact" },
 ] as const;

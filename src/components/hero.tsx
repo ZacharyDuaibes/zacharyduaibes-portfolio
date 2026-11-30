@@ -37,10 +37,10 @@ export function Hero() {
           <div className="walkout-details">
             <p className="walkout-tagline">Computer Science at Carleton. Open to Summer 2027 internships.</p>
             <div className="walkout-actions">
-              <KickButton />
               <a className="walkout-resume" href={profile.links.resume} download>
                 <DownloadIcon width={16} height={16} /> Resume
               </a>
+              <KickButton />
               <ul aria-label="Contact links" className="walkout-social">
                 {links.map(({ href, label, Icon, external }) => (
                   <li key={label}><a href={href} aria-label={label} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

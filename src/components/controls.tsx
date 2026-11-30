@@ -3,15 +3,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   EVENTS,
-  getView,
   isTyping,
   jumpToSection,
   scrollToTarget,
   SECTION_KEYS,
   sectionTarget,
-  setView,
-  toggleView,
-  type View,
 } from "@/lib/view";
 
 const Overlays = lazy(() => import("./overlays"));
@@ -43,21 +39,16 @@ export function Controls() {
       }
       if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented || isTyping(e.target)) return;
       if (document.querySelector("dialog[open]")) {
-        if (e.key.toLowerCase() === "f") window.dispatchEvent(new Event(EVENTS.flip));
         return;
       }
       const key = e.key.toLowerCase();
       if (key === "k") {
-        if (getView() === "pitch") window.dispatchEvent(new Event(EVENTS.kick));
-      } else if (key === "d") {
-        void toggleView();
-      } else if (key === "f") {
-        window.dispatchEvent(new Event(EVENTS.flip));
+        window.dispatchEvent(new Event(EVENTS.kick));
+
       } else if (e.key === "?") {
         open("shortcuts");
       } else if (/^[1-6]$/.test(e.key)) {
-        const keys = getView() === "room" ? [...SECTION_KEYS.slice(0,4),"matchday","contact"] : SECTION_KEYS;
-        const id=keys[Number(e.key)-1];
+        const id=SECTION_KEYS[Number(e.key)-1];
         if(!id)return;
         jumpToSection(id);
       } else {
@@ -73,7 +64,7 @@ export function Controls() {
       const key = link?.getAttribute("href")?.slice(1);
       if (!link || !key || key === "main") return;
       e.preventDefault();
-      const target = key === "top" && getView() === "pitch" ? null : sectionTarget(key);
+      const target = key === "top" ? null : sectionTarget(key);
       if (target) {
         scrollToTarget(target);
         if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
@@ -91,24 +82,17 @@ export function Controls() {
       if (card) scrollToTarget(card);
     };
 
-    const onPop = () => {
-      const params = new URLSearchParams(location.search);
-      const view: View = params.get("view") === "room" ? "room" : "pitch";
-      const item = params.get("item") ?? undefined;
-      void setView(view, { history: "none", item });
-      if (!item) window.dispatchEvent(new CustomEvent(EVENTS.roomOpen, { detail: null }));
-    };
 
     window.addEventListener(EVENTS.overlay, onOverlay);
     window.addEventListener(EVENTS.seasonGoto, onSeasonGoto);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("popstate", onPop);
+
     document.addEventListener("click", onClick);
     return () => {
       window.removeEventListener(EVENTS.overlay, onOverlay);
       window.removeEventListener(EVENTS.seasonGoto, onSeasonGoto);
       window.removeEventListener("keydown", onKey);
-      window.removeEventListener("popstate", onPop);
+
       document.removeEventListener("click", onClick);
     };
   }, []);

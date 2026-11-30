@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { getView, reducedMotion } from "@/lib/view";
+import { reducedMotion } from "@/lib/view";
 
 interface Props {
   onReveal: () => void;
@@ -24,7 +24,7 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
       delete root.dataset.walkoutFirst;
       onFinish();
     };
-    if (getView() !== "pitch" || reducedMotion() || !root.hasAttribute("data-walkout-first")) {
+    if (reducedMotion() || !root.hasAttribute("data-walkout-first")) {
       enter();
       return;
     }
@@ -66,7 +66,10 @@ export function WalkoutIntro({ onReveal, onFinish, sound, toggleSound }: Props) 
     const frame = (now: number) => {
       const needsPin=matchMedia("(min-width:1024px) and (min-height:580px)").matches;
       const waiting=needsPin && !document.querySelector("[data-hero]")?.closest(".pin-spacer");
-      if(waiting && now-start>=total-wipeTime && now-start<4000){raf=requestAnimationFrame(frame);return;}
+      if (waiting && now-start >= total-wipeTime) {
+        if (now-start > 4000) { end(); return; }
+        raf=requestAnimationFrame(frame); return;
+      }
       const elapsed = now - start;
       const t = Math.min(1, elapsed / countTime);
       const value = Math.min(16, Math.floor(17 * (1 - Math.pow(1 - t, 1.65))));

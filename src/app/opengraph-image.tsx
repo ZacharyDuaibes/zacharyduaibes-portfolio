@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#00274c",
-          color: "#ffffff",
+          background: "#0A0B0F",
+          color: "#F3F1EA",
           position: "relative",
         }}
       >
@@ -29,7 +29,6 @@ export default function OpengraphImage() {
             fontSize: 560,
             fontWeight: 900,
             color: "#febe10",
-            WebkitTextStroke: "6px #00529f",
             lineHeight: 1,
             display: "flex",
           }}
@@ -46,7 +45,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 120, fontWeight: 900, lineHeight: 0.9, letterSpacing: -2 }}>
             DUAIBES
           </div>
-          <div style={{ marginTop: 28, fontSize: 34, color: "#bcd2e6", maxWidth: 820 }}>
+          <div style={{ marginTop: 28, fontSize: 34, color: "#9A9CA5", maxWidth: 820 }}>
             {profile.headline}
           </div>
         </div>

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const display = Big_Shoulders({
+const display = localFont({
+  src: "../../node_modules/@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-big-shoulders",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -47,18 +49,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#00182e" },
-  ],
-};
+export const viewport: Viewport = { themeColor: "#0A0B0F" };
 
-// Runs before first paint: applies the saved/system theme, flags motion support and
-// opens the Dressing Room for ?view=room deep links (the page itself is static).
-const bootScript = `(function(){try{var c=document.documentElement.classList;var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)c.add('dark');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('js-motion');if(new URLSearchParams(location.search).get('view')==='room')document.documentElement.dataset.view='room';}catch(e){}})();`;
+// Apply the stored palette before the browser paints the page.
+const bootScript = `(function(){var root=document.documentElement;var dark=true;try{dark=localStorage.getItem('theme')!=='light'}catch{}root.classList.toggle('dark',dark);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)root.classList.add('js-motion');document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#0A0B0F':'#FAF9F6')})();`;
 
-const firstVisit = `history.scrollRestoration="manual";try{if(!location.hash&&!scrollY&&new URLSearchParams(location.search).get('view')!=='room'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('walkout-seen')){document.documentElement.dataset.walkoutFirst='';setTimeout(()=>delete document.documentElement.dataset.walkoutFirst,3500)}}catch{}`;
+const firstVisit = `history.scrollRestoration="manual";try{if(!location.hash&&!scrollY&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('walkout-seen')){document.documentElement.dataset.walkoutFirst='';setTimeout(()=>delete document.documentElement.dataset.walkoutFirst,3500)}}catch{}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -76,10 +72,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
+      className={`dark ${display.variable} ${sans.variable} ${mono.variable} antialiased`}
     >
       <head>
-        <style>{`html[data-walkout-first] { background:#001d38; } html[data-walkout-first]:not(:has(.walkout-intro[open]))::after { content:""; position:fixed; inset:0; z-index:100; background:#001d38; pointer-events:none; }`}</style>
+        <style>{`html[data-walkout-first] { background:#0A0B0F; } html[data-walkout-first]:not(:has(.walkout-intro[open]))::after { content:""; position:fixed; inset:0; z-index:100; background:#0A0B0F; pointer-events:none; }`}</style>
         <script dangerouslySetInnerHTML={{ __html: firstVisit }} />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script

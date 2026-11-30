@@ -5,7 +5,7 @@ import type { ScrollTrigger as ScrollTriggerInstance } from "gsap/ScrollTrigger"
 import type LenisInstance from "lenis";
 import type { Vec } from "@/lib/soccer-ball";
 import { buildWalkoutScroll } from "./walkout-scroll";
-import { EVENTS, getView, sectionTarget } from "@/lib/view";
+import { EVENTS, sectionTarget } from "@/lib/view";
 
 type Gsap = typeof import("gsap").gsap;
 type ScrollTriggerStatic = typeof import("gsap/ScrollTrigger").ScrollTrigger;
@@ -147,18 +147,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
         const { motion, reduce, wide, heroDesktop } = ctx.conditions as Record<string, boolean>;
 
         // Fallback: plain opacity fades, no transforms, pinning or scrubbing.
-        if (reduce) {
-          $$("[data-fade]").forEach((el) => {
-            gsap.from(el, {
-              opacity: 0,
-              duration: 0.6,
-              ease: "none",
-              scrollTrigger: { trigger: el, start: "top 90%", once: true },
-            });
-          });
-          return;
-        }
-        if (!motion) return;
+        if (reduce || !motion) return;
 
         root.classList.add("motion-ready");
 
@@ -372,7 +361,7 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => {
       teardown();
-      if (getView() === "pitch") pitch = buildPitch();
+      pitch = buildPitch();
       shared = buildShared();
       ScrollTrigger.refresh();
     });
@@ -382,9 +371,9 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
   const onSeasonGoto = (e: Event) => {
     seasonGoto?.(Number((e as CustomEvent<number>).detail));
   };
-  window.addEventListener(EVENTS.view, setup);
 
-  window.addEventListener(EVENTS.roomRendered, setup);
+
+
   window.addEventListener(EVENTS.seasonGoto, onSeasonGoto);
 
   // Layout settles once web fonts load; re-measure pinned distances.
@@ -395,9 +384,9 @@ function init(gsap: Gsap, ScrollTrigger: ScrollTriggerStatic, Lenis: LenisCtor, 
     teardown();
     progressTrigger?.kill();
     visibility.disconnect();
-    window.removeEventListener(EVENTS.view, setup);
 
-    window.removeEventListener(EVENTS.roomRendered, setup);
+
+
     window.removeEventListener(EVENTS.seasonGoto, onSeasonGoto);
     window.removeEventListener(EVENTS.scrollLock, lock);
     window.removeEventListener(EVENTS.scrollUnlock, unlock);

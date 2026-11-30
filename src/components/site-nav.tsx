@@ -1,13 +1,13 @@
 import { MobileMenu } from "./mobile-menu";
 import { SoccerBall } from "./soccer-ball";
-import { ViewToggle } from "./view-toggle";
+import { ThemeToggle } from "./theme-toggle";
 
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#season", label: "Experience" },
   { href: "#highlights", label: "Projects" },
   { href: "#squad", label: "Skills" },
-  { href: "#matchday", label: "Matchday" },
+  { href: "#off-pitch", label: "Off the Pitch" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -21,33 +21,33 @@ export function SiteNav() {
         Skip to content
       </a>
       <div className="site-nav__bar bg-bg">
-        <nav aria-label="Primary" className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
+        <nav aria-label="Primary" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:gap-6 sm:px-8">
           <h1 aria-label="Zachary Duaibes"><a href="#top" className="group flex shrink-0 items-center">
             <span className="sr-only">Zachary Duaibes, back to top</span>
-            <span
-              aria-hidden
-              className="grid size-10 place-items-center rounded-full border-2 border-heading font-display text-lg font-extrabold leading-none tracking-tight text-heading transition-colors duration-200 group-hover:border-gold"
-            >
-              ZD
-            </span>
+            <svg aria-hidden viewBox="0 0 40 45" width="38" height="43" fill="none">
+              <path d="M3 5 20 2l17 3v15c0 9-8 16-17 22C11 36 3 29 3 20Z" stroke="currentColor" strokeWidth="1.4"/>
+              <path d="m11 8 9-1.5L29 8" stroke="var(--accent)" />
+              <text x="20" y="29" textAnchor="middle" fill="currentColor" fontFamily="var(--font-display)" fontSize="23" fontWeight="800">ZD</text>
+            </svg>
           </a></h1>
 
           <ul className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => (
-              <li key={link.href} data-room-link={link.href === "#matchday" || undefined}>
+              <li key={link.href}>
                 <a
                   href={link.href}
                   data-nav-link={link.href.slice(1)}
                   className="nav-link relative rounded-full px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-200 hover:text-heading after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
-                  {link.href==="#squad" ? <><span data-view-pitch>Skills</span><span data-view-room>Personal</span></> : link.label}
+                  {link.label}
                 </a>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center gap-2">
-            <ViewToggle />
+            <span id="anthem-dock" />
+            <ThemeToggle />
             <MobileMenu links={navLinks} />
           </div>
         </nav>

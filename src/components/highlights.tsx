@@ -33,7 +33,7 @@ export function Highlights() {
               </span>
             </div>
 
-            <Pitch /><p className="mt-2 text-xs text-muted">Solid · component &nbsp; Dashed · planned &nbsp; Gold 16 · my role</p>
+            <Pitch /><p className="mt-2 text-xs text-muted">Solid · component &nbsp; Dashed · planned &nbsp; 16 · my role</p>
 
             <nav aria-label="Projects" className="mt-3 sm:mt-4">
               <ol className="grid grid-cols-3 gap-2">
@@ -66,7 +66,7 @@ export function Highlights() {
                 className="project-slot"
               >
                 <article aria-labelledby={`project-title-${project.id}`} className="card rounded-[1.5rem] p-6 sm:p-7">
-                  <ProjectCardBody project={project} index={i} titleId={`project-title-${project.id}`} />
+                  <ProjectCardBody project={project} titleId={`project-title-${project.id}`} />
                 </article>
               </li>
             ))}

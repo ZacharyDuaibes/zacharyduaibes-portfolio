@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { EVENTS, getView, isTyping, jumpToSection } from "@/lib/view";
+import { EVENTS, jumpToSection } from "@/lib/view";
 import { WalkoutIntro } from "./walkout-intro";
 import { WalkoutBall } from "./walkout-ball";
 import { playWalkoutSound } from "./walkout-sound";
@@ -9,27 +9,6 @@ import { playWalkoutSound } from "./walkout-sound";
 import { PLAY_WALKOUT } from "./walkout-scroll";
 
 const IN_PLAY = "ball-in-play";
-const timeFormat = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-});
-
-function OttawaClock() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const update = () => setTime(timeFormat.format(new Date()));
-    update();
-    const timer = window.setInterval(update, 10000);
-    return () => clearInterval(timer);
-  }, []);
-  return <span>Ottawa · <time>{time || "––:––"}</time></span>;
-}
-
-function LightIcon() {
-  return <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <path d="m5 10 7-6 6 7-7 6zM9 18l-3 3m10-15 2-3m1 6 4-1m-4 5 3 2" />
-  </svg>;
-}
-
 export function KickButton() {
   return <button type="button" className="walkout-kick" onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
     Kick off
@@ -41,27 +20,34 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
   const audio = useRef<AudioContext | null>(null);
   const audible = useRef(false);
   const [sound, setSound] = useState(false);
-  const [held, setHeld] = useState(false);
-  const [lights, setLights] = useState(false);
   const [entered, setEntered] = useState(false);
-  const [revealed, setRevealed] = useState(false);
+  const entrance = useRef<Animation[]>([]);
   const [hovered, setHovered] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [seen, setSeen] = useState(false);
   const [resting, setResting] = useState(true);
-  const night = held || lights;
+
   const finish = useCallback(() => { setEntered(true); setIntroDone(true); }, []);
   const reveal = useCallback(() => {
     setEntered(true);
-    setRevealed(true);
+    // These animations belong to the elements themselves. A pin refresh can
+    // reparent the hero without restarting a CSS entrance animation.
+    if (hero.current && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const letters = [...hero.current.querySelectorAll<HTMLElement>(".walkout-letter")];
+      entrance.current = letters.map(letter => letter.animate(
+        [{ transform: "translateY(110%)" }, { transform: "none" }],
+        { duration: 900, delay: Number(letter.style.getPropertyValue("--i")) * 45, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" }
+      ));
+      const underline = hero.current.querySelector(".walkout-underline");
+      if (underline) entrance.current.push(underline.animate(
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { duration: 550, delay: 1100, fill: "backwards" }
+      ));
+    }
     if (audible.current && audio.current) playWalkoutSound(audio.current, "crowd");
   }, []);
 
-  useEffect(() => {
-    if(!revealed)return;
-    const timer=setTimeout(()=>setRevealed(false),1750);
-    return ()=>clearTimeout(timer);
-  },[revealed]);
+  useEffect(() => () => entrance.current.forEach(animation => animation.cancel()), []);
   const toggleSound = async () => {
     const next = !audible.current;
     audible.current = next;
@@ -81,22 +67,13 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
 
     const onScroll = () => {
       updateParallax();
-      if (getView() !== "pitch") return;
       setResting(window.scrollY <= 3);
       root.classList.toggle(IN_PLAY, window.scrollY > 3 && (!!section.closest(".pin-spacer") || section.getBoundingClientRect().bottom <= 72));
     };
     const kick = () => {
-      if (getView() !== "pitch") return;
       if (audible.current && audio.current) playWalkoutSound(audio.current, "kick");
       if (section.dispatchEvent(new Event(PLAY_WALKOUT, { cancelable: true }))) jumpToSection("about");
     };
-    const shift = (event: KeyboardEvent) => {
-      if (event.key !== "Shift" || isTyping(event.target) || getView() !== "pitch" || document.querySelector("dialog[open]")) return;
-      setHeld(true);
-    };
-    const release = () => setHeld(false);
-    const releaseShift = (e: KeyboardEvent) => { if (e.key === "Shift") release(); };
-    const onView = () => { release(); root.classList.remove(IN_PLAY); };
     const media = matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let x = 0, y = 0, targetX = 0, targetY = 0, glide = 0;
     let pointerX = 0, pointerY = 0;
@@ -127,20 +104,12 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
     section.addEventListener("pointerleave", center);
     media.addEventListener("change", center);
     window.addEventListener(EVENTS.kick, kick);
-    window.addEventListener(EVENTS.view, onView);
-    window.addEventListener("keydown", shift);
-    window.addEventListener("keyup", releaseShift);
-    window.addEventListener("blur", release);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => {
       observer.disconnect();
       root.classList.remove(IN_PLAY);
       window.removeEventListener(EVENTS.kick, kick);
-      window.removeEventListener(EVENTS.view, onView);
-      window.removeEventListener("keydown", shift);
-      window.removeEventListener("keyup", releaseShift);
-      window.removeEventListener("blur", release);
       window.removeEventListener("scroll", onScroll);
       section.removeEventListener("pointermove", parallax);
       section.removeEventListener("pointerleave", center);
@@ -154,13 +123,12 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
   return <>
     <WalkoutIntro sound={sound} toggleSound={toggleSound} onFinish={finish} onReveal={reveal} />
     <div className="walkout-track">
-      <section ref={hero} id="top" data-hero className="walkout" data-night={night || undefined}
-        data-entered={entered || undefined} data-revealed={revealed || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
+      <section ref={hero} id="top" data-hero className="walkout"
+        data-entered={entered || undefined} data-intro-done={introDone || undefined} aria-labelledby="hero-title">
         <div className="walkout-frame">
           <div className="walkout-toprail walkout-hud">
             <span className="walkout-minute">MIN 0&apos;</span>
             <div className="walkout-switches">
-              <button type="button" aria-pressed={night} onClick={() => setLights(!lights)}><LightIcon /> Floodlights</button>
               <button type="button" aria-pressed={sound} onClick={toggleSound}>Sound {sound ? "on" : "off"}</button>
             </div>
           </div>
@@ -172,13 +140,17 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
                 <div className="walkout-ground" aria-hidden />
                 <div className="walkout-squash"><div className="walkout-launch" aria-hidden onPointerEnter={event => setHovered(event.pointerType === "mouse")}
                   onPointerLeave={() => setHovered(false)} onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
-                  <WalkoutBall night={night} active={seen && resting && introDone} hovered={hovered} />
+                  <WalkoutBall night={false} active={seen && resting && introDone} hovered={hovered} />
                 </div></div>
               </div>
             </div>
           </div>
           <div className="walkout-lower">{details}<span aria-hidden className="scroll-cue">Scroll<i /></span></div>
-          <div className="walkout-foot walkout-hud"><OttawaClock /><nav className="pitch-map" aria-label="Pitch minimap">{["about","season","highlights","squad","contact"].map((id,i)=><a key={id} href={"#"+id} aria-label={["About","Experience","Projects","Squad","Contact"][i]} title={["About","Experience","Projects","Squad","Contact"][i]}>{i+1}</a>)}</nav></div>
+          <dl className="hero-stats walkout-hud">
+            <div><dt>Carleton</dt><dd>3.90 GPA</dd></div>
+            <div><dt>Since 2024</dt><dd>5 roles</dd></div>
+            <div><dt>Open to internships</dt><dd>Summer 2027</dd></div>
+          </dl>
         </div>
       </section>
     </div>

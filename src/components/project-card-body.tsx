@@ -7,17 +7,15 @@ import { formationName } from "./pitch";
  */
 export function ProjectCardBody({
   project,
-  index,
   heading: Heading = "h3",
   titleId,
 }: {
   project: Project;
-  index: number;
   heading?: "h2" | "h3";
   titleId?: string;
 }) {
 
-  const number = String(index + 1).padStart(2, "0");
+
   return (
     <div className="flex min-w-0 flex-col">
       <div className="flex items-start justify-between gap-4">
@@ -25,12 +23,6 @@ export function ProjectCardBody({
           <span>{formationName(project)}</span>
           <span>{project.date}</span>
         </div>
-        <span
-          className="font-display text-5xl font-black leading-[0.75] text-transparent [-webkit-text-stroke:1.5px_var(--heading)]"
-          aria-hidden
-        >
-          {number}
-        </span>
       </div>
 
       <Heading
@@ -69,7 +61,7 @@ export function ProjectCardBody({
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-rm-blue px-4 text-sm font-semibold text-white ring-gold ring-offset-2 ring-offset-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:ring-2 active:translate-y-0"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full project-link px-4 text-sm font-semibold ring-gold ring-offset-2 ring-offset-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:ring-2 active:translate-y-0"
         >
           <GitHubIcon />
           GitHub

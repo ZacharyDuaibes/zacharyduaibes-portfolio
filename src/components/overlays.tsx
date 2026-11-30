@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { experience, profile, projects, sections } from "@/content/profile";
-import { EVENTS, getView, goToItem, jumpToSection, setView, toggleView, trapTab } from "@/lib/view";
+import { EVENTS, goToItem, jumpToSection, trapTab } from "@/lib/view";
 
 type Mode = "palette" | "shortcuts" | null;
 
@@ -18,7 +18,7 @@ const external = (href: string) => () => window.open(href, "_blank", "noopener,n
 
 function commands(): Command[] {
   return [
-    ...(getView()==="room" ? [...sections.slice(0,4),{key:"matchday",label:"The Tunnel"},sections[4]] : sections).map((s, i) => ({
+    ...sections.map((s, i) => ({
       id: `section-${s.key}`,
       group: "Sections" as const,
       label: s.label,
@@ -30,26 +30,19 @@ function commands(): Command[] {
       group: "Experience" as const,
       label: `${role.org}: ${role.title}`,
       hint: role.period,
-      run: () => goToItem("role", i, role.id),
+      run: () => goToItem("role", i),
     })),
     ...projects.map((project, i) => ({
       id: `project-${project.id}`,
       group: "Projects" as const,
       label: project.name,
       hint: project.badge ?? project.date,
-      run: () => goToItem("project", i, project.id),
+      run: () => goToItem("project", i),
     })),
     { id: "link-resume", group: "Links", label: "Download Resume (PDF)", run: () => window.open(profile.links.resume, "_blank") },
     { id: "link-github", group: "Links", label: "GitHub", hint: "github.com/ZacharyDuaibes", run: external(profile.links.github) },
     { id: "link-linkedin", group: "Links", label: "LinkedIn", run: external(profile.links.linkedin) },
     { id: "link-email", group: "Links", label: `Email ${profile.email}`, run: () => (window.location.href = `mailto:${profile.email}`) },
-    {
-      id: "action-view",
-      group: "Actions",
-      label: getView() === "room" ? "Switch to the Pitch" : "Switch to the Dressing room",
-      hint: "D",
-      run: () => void toggleView(),
-    },
     {
       id: "action-theme",
       group: "Actions",
@@ -62,20 +55,12 @@ function commands(): Command[] {
       },
     },
     {
-      id: "action-flip",
-      group: "Actions",
-      label: "Flip shirt",
-      hint: "F",
-      run: () => window.dispatchEvent(new Event(EVENTS.flip)),
-    },
-    {
       id: "action-kick",
       group: "Actions",
       label: "Kick off",
       hint: "K",
       run: () => {
-        if (getView() === "pitch") window.dispatchEvent(new Event(EVENTS.kick));
-        else void setView("pitch");
+        window.dispatchEvent(new Event(EVENTS.kick));
       },
     },
   ];
@@ -83,9 +68,7 @@ function commands(): Command[] {
 
 const SHORTCUTS: [string, string][] = [
   ["K", "Kick off: send the ball into play"],
-  ["D", "Switch between the Pitch and the Dressing room"],
-  ["1 – 5 / 6", "Jump to a section in page order (six in the Room)"],
-  ["F", "Flip the open shirt"],
+  ["1 – 6", "Jump to a section in page order"],
   ["Ctrl / ⌘ K", "Command palette"],
   ["Esc", "Close panels and dialogs"],
   ["?", "This list"],
