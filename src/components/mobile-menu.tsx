@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialLinks } from "./social-links";
 import { useEffect, useId, useRef, useState } from "react";
 
 export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
@@ -43,7 +44,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
       <div
         id={id}
         hidden={!open}
-        className="absolute inset-x-0 top-16 border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(0_39_76/0.35)]"
+        className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-bg px-5 pb-6 pt-2 shadow-[0_24px_48px_-24px_rgb(0_39_76/0.35)]"
       >
         <ul className="flex flex-col">
           {links.map((link, i) => (
@@ -62,6 +63,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
             </li>
           ))}
         </ul>
+        <SocialLinks />
       </div>
     </div>
   );

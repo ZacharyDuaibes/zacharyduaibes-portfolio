@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { SocialLinks } from "./social-links";
 import { MobileMenu } from "./mobile-menu";
 import { SoccerBall } from "./soccer-ball";
 import { ThemeToggle } from "./theme-toggle";
@@ -22,13 +24,9 @@ export function SiteNav() {
       </a>
       <div className="site-nav__bar bg-bg">
         <nav aria-label="Primary" className="site-container flex h-16 items-center justify-between gap-3 sm:gap-6">
-          <a href="#top" className="group flex shrink-0 items-center">
-            <span className="sr-only">Zachary Duaibes, back to top</span>
-            <svg aria-hidden viewBox="0 0 40 45" width="38" height="43" fill="none">
-              <path d="M3 5 20 2l17 3v15c0 9-8 16-17 22C11 36 3 29 3 20Z" stroke="currentColor" strokeWidth="1.4"/>
-              <path d="m11 8 9-1.5L29 8" stroke="var(--accent)" />
-              <text x="20" y="29" textAnchor="middle" fill="currentColor" fontFamily="var(--font-display)" fontSize="23" fontWeight="800">ZD</text>
-            </svg>
+          <a href="#top" aria-label="Zachary Duaibes, back to top" className="flex shrink-0 items-center gap-2 font-display text-xl font-bold sm:text-2xl">
+            <Image src="/images/madrid-crest.png" width={32} height={44} alt="" className="h-9 w-auto sm:h-11" />
+            Zachary Duaibes
           </a>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -46,6 +44,7 @@ export function SiteNav() {
           </ul>
 
           <div className="flex items-center gap-2">
+            <div className="hidden lg:block"><SocialLinks /></div>
             <ThemeToggle />
             <MobileMenu links={navLinks} />
           </div>

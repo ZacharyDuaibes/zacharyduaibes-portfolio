@@ -1,15 +1,9 @@
 import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons";
+import { DownloadIcon } from "./icons";
 import { KickButton, Walkout } from "./hero-ball";
 
 import "./walkout.css";
-
-const links = [
-  { href: profile.links.github, label: "GitHub", Icon: GitHubIcon, external: true },
-  { href: profile.links.linkedin, label: "LinkedIn", Icon: LinkedInIcon, external: true },
-  { href: `mailto:${profile.email}`, label: "Email", Icon: MailIcon, external: false },
-];
 
 export function Hero() {
   return (
@@ -41,13 +35,6 @@ export function Hero() {
                 <DownloadIcon width={16} height={16} /> Resume
               </a>
               <KickButton />
-              <ul aria-label="Contact links" className="walkout-social">
-                {links.map(({ href, label, Icon, external }) => (
-                  <li key={label}><a href={href} aria-label={label} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    <Icon width={17} height={17} />
-                  </a></li>
-                ))}
-              </ul>
             </div>
           </div>
         }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SunIcon, MoonIcon } from "./icons";
 import { useSyncExternalStore } from "react";
 
 function subscribe(update: () => void) {
@@ -15,8 +16,10 @@ export function ThemeToggle() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", value === "dark" ? "#0A0B0F" : "#FAF9F6");
     try { localStorage.setItem("theme", value); } catch {}
   }
-  return <div role="group" aria-label="Colour theme" className="theme-pill">
-    <button type="button" aria-pressed={dark} onClick={() => choose("dark")}>Dark</button>
-    <button type="button" aria-pressed={!dark} onClick={() => choose("light")}>Light</button>
-  </div>;
+  const next = dark ? "light" : "dark";
+  const Icon = dark ? SunIcon : MoonIcon;
+  return <button type="button" aria-label={`Switch to ${next} mode`} onClick={() => choose(next)}
+    className="grid size-11 place-items-center rounded-full border border-line hover:border-gold">
+    <Icon width={18} height={18} aria-hidden />
+  </button>;
 }
