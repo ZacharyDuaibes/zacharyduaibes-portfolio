@@ -30,7 +30,7 @@ export function About() {
           const el=e.currentTarget,r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
           el.style.setProperty("--rx",((.5-y)*16)+"deg");el.style.setProperty("--ry",((x-.5)*16)+"deg");el.style.setProperty("--shine",x*100+"%");
         }} onPointerLeave={e=>e.currentTarget.removeAttribute("style")}>
-          <div><Image crossOrigin="anonymous" src="/images/player-card.webp" width={1001} height={1572} sizes="(max-width: 767px) min(86vw, 340px), (max-width: 1200px) 38vw, 460px" onLoad={e=>{const img=e.currentTarget;img.parentElement?.style.setProperty("--card-mask", 'url("'+img.currentSrc+'")')}} alt="Zachary Duaibes FC26 TOTS-style player card: 16, SWE, GPA 3.90, 4th year, Carleton University"/></div>
+          <div><Image crossOrigin="anonymous" src="/images/player-card.webp" width={1001} height={1572} sizes="(max-width: 1023px) min(73.1vw, 289px), min(32.3vw, 391px)" onLoad={e=>{const img=e.currentTarget;img.parentElement?.style.setProperty("--card-mask", 'url("'+img.currentSrc+'")')}} alt="Zachary Duaibes FC26 TOTS-style player card: 16, SWE, GPA 3.90, 4th year, Carleton University"/></div>
         </div></div>
       </div></div></section>;
 }

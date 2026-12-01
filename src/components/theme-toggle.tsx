@@ -21,7 +21,7 @@ export function ThemeToggle() {
   const Icon = dark ? SunIcon : MoonIcon;
   return <button type="button" aria-label={`Switch to ${next} mode`} onClick={() => choose(next)}
     className="grid size-11 place-items-center group rounded-full">
-    <span className="grid size-7 place-items-center rounded-full border border-line group-hover:border-link">
+    <span className="grid size-7 place-items-center rounded-full border border-line group-hover:border-accent-ink">
       <Icon width={18} height={18} aria-hidden />
     </span>
   </button>;

@@ -34,7 +34,7 @@ export function Highlights() {
                       href={`#project-${project.id}`}
                       data-formation-tab={i}
                       aria-current={i === 0 ? "true" : undefined}
-                      className="formation-tab flex h-full min-h-12 flex-col justify-center rounded-xl border border-line bg-card px-3 py-2 transition-[border-color,background-color] duration-200 hover:border-rm-blue"
+                      className="formation-tab flex h-full min-h-12 flex-col justify-center rounded-xl border border-line bg-card px-3 py-2 transition-[border-color,background-color] duration-200 hover:border-accent-ink"
                     >
                       <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                         {formationName(project)}

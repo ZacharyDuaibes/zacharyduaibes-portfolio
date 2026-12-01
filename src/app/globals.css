@@ -23,7 +23,7 @@
   --on-gold: #0d0f14;
   --focus: #00529f;
   --link: var(--ink);
-  --live: #c8102e;
+  --live: var(--gold-ink);
   --heading: var(--ink);
   --ink-soft: var(--muted);
   --gold: #febe10;
@@ -47,7 +47,6 @@
   --action: #1f6fc9;
   --gold-ink: #febe10;
   --focus: #6aa6ea;
-  --live: #ff5c73;
 }
 
 /* Animate the inherited palette so hover and scroll transitions keep their own timing. */
@@ -61,10 +60,9 @@
 @property --action { syntax: "<color>"; inherits: true; initial-value: #00529f; }
 @property --gold-ink { syntax: "<color>"; inherits: true; initial-value: #8a5f00; }
 @property --focus { syntax: "<color>"; inherits: true; initial-value: #00529f; }
-@property --live { syntax: "<color>"; inherits: true; initial-value: #c8102e; }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme-transition] {
-    transition-property: --bg, --surface, --card, --line, --line-strong, --ink, --muted, --action, --gold-ink, --focus, --live;
+    transition-property: --bg, --surface, --card, --line, --line-strong, --ink, --muted, --action, --gold-ink, --focus;
     transition-duration: 320ms;
     transition-timing-function: ease;
   }
@@ -965,8 +963,8 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .scroll-progress__rider{opacity:1}
 .scroll-progress__minute,.scroll-progress[data-end] .scroll-progress__minute{left:100%;right:auto;transform:translateX(3px);transition:transform .18s ease}
 .scroll-progress[data-end] .scroll-progress__minute{transform:translateX(calc(-100% - var(--ball) - 3px))}
-.about-player{width:min(86vw,340px);max-width:100%}
-@media(min-width:1024px){.about-player{width:min(38vw,460px);margin:0 0 0 auto}}
+.about-player{width:min(73.1vw,289px);max-width:100%}
+@media(min-width:1024px){.about-player{width:min(32.3vw,391px);margin:0 0 0 auto}}
 .pitch-dot__label{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.12}
 .pitch-dot:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:6px}
 .formation-tab>span:first-child{white-space:nowrap}
@@ -1094,14 +1092,21 @@ html[data-scrolled] .scroll-cue { opacity:0; }
 .career-stop__node { border-color:var(--gold-ink); }
 .season .career-stop__label, .season .text-gold { color:var(--gold-ink); }
 .season-card[data-active="true"] .career-card { border-color:var(--gold-ink); }
-.contact-panel a:not(.bg-action), .site-nav a, .walkout-kick, .anthem { color:var(--link); }
+.contact-panel a:not(.bg-action), .site-nav a, .anthem { color:var(--link); }
 
-.career-stop .live-badge { --live: var(--gold-ink); }
 .contact-panel a:not(.bg-action):is(:hover,:focus-visible),
 .site-nav a:not(.sr-only):is(:hover,:focus-visible),
-.walkout-kick:is(:hover,:focus-visible), .anthem:is(:hover,:focus-visible),
+.anthem:is(:hover,:focus-visible),
 .anthem-pill button:is(:hover,:focus-visible), .editorial-link:is(:hover,:focus-visible),
 .project-link:is(:hover,:focus-visible), .season .career-stack a:is(:hover,:focus-visible) {
   color:var(--gold-ink);
 }
 .scroll-progress__line, .nav-link::after { background-color:var(--gold-ink); }
+
+.site-nav :is(.header-resume, a[href="#top"], [data-nav-link]:not(.nav-link)):is(:hover,:focus-visible),
+footer a:is(:hover,:focus-visible) {
+  color:var(--gold-ink);
+  text-decoration:underline;
+  text-underline-offset:.22em;
+}
+.site-nav button:is(:hover,:focus-visible), .formation-tab:hover span { color:var(--gold-ink); }

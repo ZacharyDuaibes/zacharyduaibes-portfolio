@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
-import { DownloadIcon } from "./icons";
-import { KickButton, Walkout } from "./hero-ball";
+import { Walkout } from "./hero-ball";
 
 import "./walkout.css";
 
@@ -26,18 +25,6 @@ export function Hero() {
             <span className="walkout-underline" aria-hidden />
           </div>
         }
-        details={
-          <div className="walkout-details">
-            <p className="walkout-tagline">Building backend systems and developer tools.</p>
-            <div className="walkout-actions">
-              <a className="walkout-resume" href={profile.links.resume} download>
-                <DownloadIcon width={16} height={16} /> Resume
-              </a>
-              <KickButton />
-            </div>
-          </div>
-        }
-
       />
     </>
   );

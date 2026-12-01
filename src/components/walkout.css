@@ -85,17 +85,9 @@
 .walkout[data-night] .walkout-launch img { filter: drop-shadow(1px 0 2px #febe10a8); }
 .walkout[data-night] .walkout-ground { background: radial-gradient(ellipse closest-side, #0009, transparent); }
 .walkout-launch { height: 100%; cursor: pointer; transform-origin: center; }
-.walkout-lower { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; }
-.walkout-tagline { max-width: 37ch; font-size: clamp(1rem, 1.52vw, 1.65rem); line-height: 1.27; text-wrap: balance; }
-.walkout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: 1.25rem; }
-.walkout-kick, .walkout-resume { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .65rem 1.4rem; border-radius: 3rem; font-size: .9rem; font-weight: 650; }
-.walkout-kick { background: #00529f; color: white; }
-.walkout[data-night] .walkout-kick { background: #febe10; color: #00274c; }
-.walkout-resume { border: 1px solid var(--rule); }
 .walkout-social { display: inline-flex; margin-left: .35rem; }
 .walkout-social a { display: grid; place-items: center; width: 2.35rem; height: 2.5rem; border-radius: 50%; }
-.walkout-social a:hover, .walkout-resume:hover { background: color-mix(in srgb, var(--type) 8%, transparent); }
-.walkout-kick:hover { box-shadow: 0 0 0 2px #febe10; }
+.walkout-social a:hover { background: color-mix(in srgb, var(--type) 8%, transparent); }
 .walkout-card { width: clamp(15.6rem, 19vw, 20rem); flex-shrink: 0; }
 .walkout .player-card { --player-shirt: 2.85rem; padding: .8rem 1rem; border-radius: .65rem; box-shadow: none; }
 .walkout .player-card > div { grid-template-columns: var(--player-shirt) minmax(0,1fr) auto; gap: .65rem; }
@@ -136,14 +128,10 @@
   .walkout-number-scroll { left: auto; right: 19%; top: auto; bottom: 8%; translate: none; }
   .walkout-number { font-size: clamp(9.7rem, 50vw, 19rem); }
   .walkout-orb { left: auto; right: -1%; top: auto; bottom: 1%; translate: none; width: clamp(6.6rem, 28vw, 12.5rem); }
-  .walkout-lower { flex-direction: column; align-items: stretch; gap: 1.2rem; }
-  .walkout-actions { gap: .3rem; margin-top: .8rem; }
-  .walkout-kick, .walkout-resume { min-height: 2.75rem; padding-inline: 1.05rem; }
   .walkout-social { margin-left: 0; }
   .walkout-social a { width: 2.25rem; }
   .walkout-card { width: min(100%, 17.5rem); align-self: flex-end; }
   .walkout-foot { margin-top: 0; padding-top: .65rem; }
-  .walkout-lower { flex: 1; margin-bottom: 1rem; }
   .walkout-card { margin-top: auto; }
   .walkout-intro[data-wiping] .navy { animation-duration: .36s; }
   .walkout-intro[data-wiping] .white { animation-duration: .4s; animation-delay: .06s; }
@@ -155,7 +143,7 @@
 
 .walkout:not([data-night]) .walkout-hud { color: rgb(0 39 76 / 70%); }
 .walkout-hud button { letter-spacing: .12em; }
-@media (min-width:768px) { .walkout-stage { align-items:flex-end; margin-bottom:.8rem; } }
+@media (min-width:768px) { .walkout-stage { align-items:center; margin-bottom:.8rem; } }
 @media (max-width:767px) { .walkout-toprail { padding-block:.45rem; } }
 
 
@@ -203,12 +191,7 @@
 .walkout-number { color: var(--gold-ink); }
 .walkout-curtain.navy { background: radial-gradient(ellipse at 50% -35%, #21314c, #0a0b0f 70%); }
 .walkout-minute::before, .walkout-underline { background: var(--gold-ink); }
-.walkout-resume, .walkout-resume:hover { background: var(--action); color:white; border-color:transparent; }
-.walkout-kick { background:transparent; border:1px solid var(--line-strong); color:var(--ink); }
-.walkout-kick:hover { box-shadow:none; border-color:var(--link); }
 .walkout-social a { color:var(--muted); }
-.walkout-details { display:flex; align-items:center; flex-wrap:wrap; gap:1.5rem 2.5rem; }
-.walkout-actions { margin:0; }
 .hero-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid var(--line); margin-top:clamp(1rem,3.4vh,2.75rem); }
 .hero-stats div { display:flex; flex-direction:column-reverse; justify-content:end; gap:.45rem; padding:1rem clamp(.55rem,2vw,1.5rem); border-left:1px solid var(--line); }
 .hero-stats div:first-child { border:0; padding-left:0; }
@@ -216,8 +199,6 @@
 .hero-stats dt { font-family:var(--font-instrument-sans),sans-serif; color:var(--muted); text-transform:none; font-size:.72rem; line-height:1.35; letter-spacing:.08em; }
 @media(max-width:767px) {
   .walkout { background-position:center; }
-  .walkout-details { gap:.85rem; }
-  .walkout-lower { margin-bottom:0; flex:0; }
   .walkout-stage { margin-block:auto; }
   .hero-stats { margin-top:1rem; }
   .hero-stats dt { font-size:.67rem; }

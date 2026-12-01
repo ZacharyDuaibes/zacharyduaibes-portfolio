@@ -8,7 +8,11 @@ const links = [
 ];
 
 export function SocialLinks() {
-  return <ul aria-label="Contact links" className="flex items-center">
+  return <ul aria-label="Resume and contact links" className="flex items-center">
+    <li><a href={profile.links.resume} target="_blank" rel="noopener noreferrer"
+      className="header-resume inline-flex min-h-11 items-center px-2 text-sm font-medium">
+      Resume<span className="sr-only"> (opens in a new tab)</span>
+    </a></li>
     {links.map(({ href, label, Icon, external }) => (
       <li key={label}>
         <a href={href} aria-label={label} title={label} className="grid size-11 place-items-center rounded-full text-link"

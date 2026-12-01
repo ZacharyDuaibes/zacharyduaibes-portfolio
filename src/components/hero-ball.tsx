@@ -8,13 +8,7 @@ import { WalkoutBall } from "./walkout-ball";
 import { PLAY_WALKOUT } from "./walkout-scroll";
 
 const IN_PLAY = "ball-in-play";
-export function KickButton() {
-  return <button type="button" className="walkout-kick" onClick={() => window.dispatchEvent(new Event(EVENTS.kick))}>
-    Kick off
-  </button>;
-}
-
-export function Walkout({ name, details }: { name: ReactNode; details: ReactNode }) {
+export function Walkout({ name }: { name: ReactNode }) {
   const hero = useRef<HTMLElement>(null);
   const [entered, setEntered] = useState(false);
   const entrance = useRef<Animation[]>([]);
@@ -121,7 +115,6 @@ export function Walkout({ name, details }: { name: ReactNode; details: ReactNode
               </div>
             </div>
           </div>
-          <div className="walkout-lower">{details}</div>
           <dl className="hero-stats walkout-hud">
             <div><dt>Carleton</dt><dd>3.90 GPA</dd></div>
             <div><dt>Since 2024</dt><dd>5 roles</dd></div>
