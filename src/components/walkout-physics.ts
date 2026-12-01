@@ -114,13 +114,10 @@ export function bake(
         letters.findIndex((el) => el.parentElement !== letters[0].parentElement)
       ].y) /
     2;
-  // Aim the ball's centre at the seam at first contact, accounting for its
-  // radius and the live ink bounds on both rows. Keep the wind-up offset.
-  const contactX = Math.min(...ink.map(({ x, y, w, h }) => {
-    const gap = Math.max(0, Math.abs(y - seam) - h / 2);
-    return gap < radius ? x - w / 2 - Math.sqrt(radius ** 2 - gap ** 2) : Infinity;
-  }));
-  const slope = (seam - ball.position.y) / Math.max(1, contactX - ball.position.x);
+  const slope = Math.min(
+    -0.015,
+    Math.max(-0.16, (seam - start.y) / (ink[0].x - ball.position.x)),
+  );
 
   const stride = 3 * (1 + bodies.length) + 7;
   const data = new Float32Array(frames * stride);
